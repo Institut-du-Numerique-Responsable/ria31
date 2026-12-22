@@ -9,7 +9,7 @@ Cette page liste les corrections des brouillons de la V2 depuis leur reprise du 
 
 ## Numéros des critères
 
-Un numéro publié dans la V1 garde son sens dans la V2. Un nouveau critère reçoit un numéro libre. Chaque fiche de la V2 indique le critère de la V1 dont elle est issue.
+Un numéro publié dans la V1 garde son sens dans la V2. Un nouveau critère reçoit un numéro libre. Quand une fiche de la V2 vient de la V1, elle indique le critère d'origine.
 
 Le 22 décembre 2026, quatre brouillons ont échangé leur numéro pour respecter cette règle :
 
