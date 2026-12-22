@@ -5,7 +5,7 @@ Les corrections déjà faites sont dans le [journal public](https://ref-ia.isit-
 ### Test ou argumentaire sans rapport avec la question
 
 - CAD-6.01 traite des biais depuis le 22 décembre 2026, mais sa recommandation CAD-6 s'intitule « Maîtriser les impacts environnementaux des données de l'IA ». Sa place serait dans CAD-5, sous un code comme CAD-5.02. Ses thèmes et ses ODD sont à compléter.
-- Aucune fiche ne demande plus d'appliquer un référentiel d'hébergement ni de vérifier la localisation des données (RGPD, SecNumCloud). CAD-6.02 couvre la documentation des impacts de l'hébergement.
+- CAD-6.05 (hébergement), ajouté le 22 décembre 2026 : test et premier indicateur à valider ; difficulté, récurrence et acteurs à compléter.
 - CAD-6.03 (supprimer les données obsolètes) : test et indicateurs portent sur la documentation de l'hébergement, comme CAD-6.02.
 - STR-6.07 et STR-6.08 : le pourquoi et les limites restent ceux de STR-6.06 (GPEC).
 - STR-5.02 (objectifs) et STR-5.03 (risques) : test de STR-5.01, « Les usages sont définis ».

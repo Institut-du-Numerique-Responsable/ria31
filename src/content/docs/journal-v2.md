@@ -35,8 +35,16 @@ Le 22 décembre 2026. La question portait sur l'hébergement. Le pourquoi, le te
 - **Question avant** : Les recommandations des référentiels traitant des hébergements (par exemple la famille HEBERGEMENT du RGESN) sont-elles appliquées aux stockages et manipulations de données du système d'IA ?
 - **Question après** : Les jeux de données du système d'IA sont-ils contrôlés pour détecter les biais ?
 - **Données retirées** : thèmes Green IT et Conformité réglementaire, ODD 7, 9 et 13, AFNOR SPEC BP5 et BP10.
-- **Question Green IT retirée** : Les recommandations de la famille HÉBERGEMENT du RGESN ou d'un référentiel équivalent sont-elles appliquées aux infrastructures de stockage et de manipulation des données du système d'IA afin de limiter leur impact environnemental, notamment via des indicateurs tels que le PUE ?
-- **Question Conformité réglementaire retirée** : Les configurations d'hébergement et de stockage des données du système d'IA sont-elles conformes aux exigences réglementaires applicables, notamment le RGPD sur la localisation des données et les exigences de souveraineté numérique telles que SecNumCloud ?
+- **Questions par thème retirées** : Green IT et Conformité réglementaire, reprises mot pour mot dans [CAD-6.05](/v2/cad-6-05/).
+
+## CAD-6.05 : nouveau critère sur l'hébergement
+
+Le 22 décembre 2026. [CAD-6.05](/v2/cad-6-05/) reprend la question d'hébergement de l'ancien CAD-6.01. La V2 passe de 77 à 78 critères. CAD-6.02 demande de documenter les impacts de l'hébergement, CAD-6.05 demande d'appliquer les recommandations.
+
+- **Repris de l'ancien CAD-6.01** : question raccourcie, questions par thème, ODD et AFNOR SPEC.
+- **Repris de CAD-6.02** : pourquoi adapté, PUE, WUE et CUE, limites, impact Planète.
+- **Nouveau** : le test et l'indicateur « Part des recommandations d'hébergement appliquées ».
+- **À compléter** : difficulté, fréquence de vérification et acteurs.
 
 ## Tests, indicateurs et définitions
 
