@@ -1,0 +1,60 @@
+---
+title: Proposer ou modifier un critère
+description: "Guide pour corriger un critère du RIA31, en proposer un nouveau ou traduire une fiche, avec ou sans compte GitHub."
+editUrl: false
+tableOfContents: false
+---
+
+Tout le monde peut proposer un changement sur la V2. Le groupe de travail IA de l'INR lit chaque proposition et décide. La V1 est figée : signalez ses erreurs, le groupe de travail en tiendra compte dans la V2.
+
+## Sans compte
+
+Écrivez à gtia (@) institutnr (.) org avec :
+
+- le code du critère, par exemple `STR-1.04` ;
+- le texte actuel et votre proposition ;
+- la raison du changement, et votre source si vous citez un chiffre ou une loi.
+
+## Corriger une fiche avec GitHub
+
+Vous avez besoin d'un compte GitHub gratuit.
+
+1. Ouvrez la fiche sur ce site, puis choisissez **Modifier cette page** en bas de page.
+2. GitHub vous propose de créer votre copie du projet (*fork*). Acceptez.
+3. Corrigez le texte, puis choisissez **Commit changes**.
+4. Expliquez votre changement en une phrase, puis envoyez la *pull request*.
+
+Des contrôles automatiques vérifient votre proposition en une minute environ. Un membre du groupe de travail la relit ensuite. Le site se met à jour après son accord.
+
+## Proposer un nouveau critère
+
+[Ouvrez une proposition sur GitHub](https://github.com/Institut-du-Numerique-Responsable/ria31/issues/new?template=proposition.yml) ou écrivez au groupe de travail. Indiquez :
+
+| Élément | Ce qu'il contient |
+|---|---|
+| Question | Une seule question, de 150 caractères au plus, à laquelle on répond par oui ou par non |
+| Pourquoi | Le risque ou le bénéfice, avec une source |
+| Comment tester | La vérification à faire, propre à cette question |
+| Indicateurs | La mesure à suivre |
+| Limites | Les cas où le critère ne s'applique pas |
+
+Le groupe de travail attribue le code du critère.
+
+## Changer les données d'une fiche
+
+Chaque critère a deux fichiers du même nom :
+
+- le texte, dans `src/content/docs/v2/`, par exemple `str-1-04.md` ;
+- la difficulté, les acteurs, les thèmes et les ODD, dans `src/content/criteres/v2/`, par exemple `str-1-04.yaml`.
+
+Laissez vide un champ que vous ne connaissez pas. Ne changez pas le statut : le groupe de travail s'en charge.
+
+## Traduire une fiche
+
+Copiez la fiche française dans `src/content/docs/en/v2/`, sous le même nom, puis traduisez le texte. Une fiche sans traduction s'affiche en français avec un avertissement.
+
+## Vos droits
+
+Vous publiez votre contribution sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). GitHub affiche publiquement votre pseudo et l'adresse e-mail de vos commits, sauf si vous la masquez dans vos réglages.
+
+Vous pouvez demander à figurer sur la [page des contributeurs](/contributeurs/).

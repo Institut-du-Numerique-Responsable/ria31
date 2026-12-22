@@ -6,7 +6,7 @@ const LICENCE = 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr';
 const INR = { '@type': 'Organization', '@id': 'https://institutnr.org/#organisation', name: 'Institut du Numérique Responsable', alternateName: 'INR', url: 'https://institutnr.org/' };
 
 /** Données schema.org : seulement des faits visibles sur le site. */
-export function donneesStructurees(p: { chemin: string; titre: string; description: string; langue: 'fr' | 'en'; critere?: { code: string; famille: string } }) {
+export function donneesStructurees(p: { chemin: string; titre: string; description: string; langue: 'fr' | 'en'; critere?: { code: string; famille: string }; faq?: string }) {
   const url = SITE + p.chemin;
   const site = { '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'RIA31', alternateName: 'Référentiel IA éthique et responsable', url: `${SITE}/`, publisher: { '@id': INR['@id'] } };
   const page = {
@@ -18,5 +18,13 @@ export function donneesStructurees(p: { chemin: string; titre: string; descripti
     '@type': 'BreadcrumbList',
     itemListElement: [['RIA31', '/'], ['Critères', '/v1/'], [p.critere.code, p.chemin]].map(([name, c], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + c })),
   };
-  return JSON.stringify({ '@context': 'https://schema.org', '@graph': [INR, site, page, ...(fil ? [fil] : [])] }).replaceAll('<', '\\u003c');
+  // Questions et réponses, reprises du texte affiché.
+  const faq = p.faq && {
+    '@type': 'FAQPage', '@id': `${url}#faq`, inLanguage: p.langue,
+    mainEntity: p.faq.split(/^## /m).slice(1).map((bloc) => {
+      const [question, ...reponse] = bloc.trim().split('\n');
+      return { '@type': 'Question', name: question, acceptedAnswer: { '@type': 'Answer', text: reponse.join('\n').trim().replace(/\[([^\]]+)\]\([^)]+\)/g, '$1') } };
+    }),
+  };
+  return JSON.stringify({ '@context': 'https://schema.org', '@graph': [INR, site, page, ...(fil ? [fil] : []), ...(faq ? [faq] : [])] }).replaceAll('<', '\\u003c');
 }

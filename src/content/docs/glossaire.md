@@ -1,6 +1,7 @@
 ---
 title: Glossaire
 description: "Définitions des sigles et termes employés dans le RIA31, le référentiel IA éthique et responsable de l'INR."
+tableOfContents: false
 ---
 
 ## CCDC
@@ -17,7 +18,7 @@ Gestion Prévisionnel des Emplois & Compétences est une gestion anticipative et
 
 ## Green Claim
 
-https://environment.ec.europa.eu/topics/circular-economy-topics/green-claims_en
+Allégation environnementale : affirmation d'une entreprise sur l'effet d'un produit, d'un service ou de son activité sur l'environnement. La Commission européenne a présenté une [proposition de directive](https://environment.ec.europa.eu/topics/circular-economy-topics/green-claims_en) à ce sujet en mars 2023.
 
 ## IA Act
 
@@ -29,7 +30,7 @@ Intelligence Artificielle Réferent qui est en chagre des projets et sujets IA d
 
 ## NFR
 
-No Functonial Requirement (exigences non fonctionnelles ) spécifient les normes et les qualités qu'un système doit respecter pour fonctionner efficacement
+Non-Functional Requirement : une exigence non fonctionnelle spécifie les normes et les qualités qu'un système doit respecter pour fonctionner efficacement.
 
 ## NR
 
@@ -49,7 +50,7 @@ Proof Of Concept est une démonstration de faisabilité, c'est à dire une réal
 
 ## PUE
 
-Power Usage Effectiveness qui permet la perfomance d'un data center entre comparant l'electrique entrante et la consommation réelle des serveurs
+Power Usage Effectiveness : rapport entre l'électricité totale consommée par un data center et celle consommée par ses seuls équipements informatiques. Plus il est proche de 1, plus le data center est efficace.
 
 ## RACI
 

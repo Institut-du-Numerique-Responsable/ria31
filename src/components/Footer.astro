@@ -3,8 +3,7 @@ import Pagination from '@astrojs/starlight/components/Pagination.astro';
 
 const { locale, editUrl, id } = Astro.locals.starlightRoute;
 const t = (fr: string, en: string) => (locale === 'en' ? en : fr);
-// Passer à true quand le dépôt GitHub sera public : le lien de modification remplacera l'adresse de contact.
-const DEPOT_PUBLIC = false;
+const p = locale === 'en' ? '/en' : '';
 const v2 = /^(en\/)?v2\/./.test(id);
 ---
 
@@ -12,9 +11,8 @@ const v2 = /^(en\/)?v2\/./.test(id);
   {editUrl && (
     <p class="proposer">
       <span>{v2 ? t('Une erreur, une meilleure formulation ? Le groupe de travail relit chaque proposition.', 'Found a mistake, or a clearer wording? The working group reviews each proposal.') : t('Une erreur dans cette page ?', 'Found a mistake on this page?')}</span>
-      {DEPOT_PUBLIC
-        ? <a class="ria-bouton" href={editUrl}>{t('Modifier cette page', 'Edit this page')}</a>
-        : <strong>{t('Écrivez à gtia (@) institutnr (.) org', 'Write to gtia (@) institutnr (.) org')}</strong>}
+      <a href={`${p}/contribuer/`}>{t('Comment proposer', 'How to contribute (in French)')}</a>
+      <a class="ria-bouton" href={editUrl}>{t('Modifier cette page', 'Edit this page')}</a>
     </p>
   )}
   <Pagination />
@@ -25,6 +23,7 @@ const v2 = /^(en\/)?v2\/./.test(id);
     <p>
       {t('Textes sous licence', 'Text licensed under')} <a rel="license" href={`https://creativecommons.org/licenses/by-sa/4.0/${t('deed.fr', 'deed.en')}`}>CC BY-SA 4.0</a>{t(' : citez l’INR et partagez vos adaptations sous la même licence. Les logos et les icônes de l’ONU n’en font pas partie.', ': credit the INR and share your adaptations under the same licence. Logos and UN icons are not included.')}
     </p>
+    <p class="liens"><a href={`${p}/contributeurs/`}>{t('Contributeurs', 'Contributors')}</a> <a href={`${p}/mentions-legales/`}>{t('Mentions légales et données personnelles', 'Legal notice and personal data (in French)')}</a></p>
   </div>
 </footer>
 
@@ -35,4 +34,5 @@ const v2 = /^(en\/)?v2\/./.test(id);
   .signature { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; border-top: 1px solid var(--ria-trait); padding-top: 1.5rem; font-size: var(--sl-text-sm); }
   .signature img { height: 2.5rem; width: auto; }
   .signature p { flex: 1 1 100%; }
+  .liens { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; }
 </style>

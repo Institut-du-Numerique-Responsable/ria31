@@ -35,6 +35,8 @@ export default defineConfig({
         { label: 'V2 en préparation', translations: { en: 'V2 in progress' }, slug: 'v2' },
         { label: 'Méthode', translations: { en: 'Method' }, slug: 'methode' },
         { label: 'Glossaire', translations: { en: 'Glossary' }, slug: 'glossaire' },
+        { label: 'Questions fréquentes', translations: { en: 'FAQ' }, slug: 'faq' },
+        { label: 'Contribuer', translations: { en: 'Contribute' }, slug: 'contribuer' },
       ],
     }),
     planDuSite(),

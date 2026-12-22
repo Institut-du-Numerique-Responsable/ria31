@@ -1,0 +1,21 @@
+name: Proposer un changement ou un critère
+description: Correction d'une fiche de la V2 ou nouveau critère.
+body:
+  - type: input
+    id: code
+    attributes:
+      label: Code du critère
+      description: Par exemple STR-1.04. Laissez vide pour un nouveau critère.
+  - type: textarea
+    id: proposition
+    attributes:
+      label: Votre proposition
+      description: Pour un nouveau critère, donnez la question, le pourquoi, le test et l'indicateur.
+    validations:
+      required: true
+  - type: textarea
+    id: raison
+    attributes:
+      label: Raison et sources
+    validations:
+      required: true

@@ -145,3 +145,19 @@ V1 : 13 recommandations, 41 critères. V2 : 23 recommandations, 77 critères, 16
 - Licence : CC BY-SA 4.0 retenue le 22 décembre 2026. Le pied de page de l'ancien site indique encore la Licence Ouverte 2.0 d'Etalab, à corriger s'il reste en ligne.
 - La méthode cite les contributeurs. Leurs noms ne sont pas repris sans leur accord.
 - Les descriptions anglaises des cinq familles, sur l'accueil, restent à relire.
+
+## Oublis de l'import de la V2
+
+- BCK-4, proposition de critère non reprise : « Choisir un language de programmation efficient énergétiquement ».
+- Six listes de mots-clés associées aux thèmes, non reprises. Exemple : « confidentialité, intégrité, protection, prévention risques, robustesse ».
+
+## Relecture des textes (audit du 22 décembre 2026)
+
+- UX-1.03-1 à UX-1.03-4 : même « Pourquoi » et même test (« Ce code de bonnes conduites existe-t-il ? »), sans rapport direct avec les questions.
+- BCK-2.03 : l'indicateur « Indice de complexité » ne mesure pas l'équilibre des langues.
+- FRT-1.04 : la limite reprend celle de FRT-1.03.
+- CAD-2.01-1 et CAD-2.01-2 : la réglementation européenne y est « à venir » ; le règlement sur l'IA est en vigueur depuis août 2024.
+- V1 : 15 critères partagent leur « Pourquoi » avec un autre critère, 12 leur « Comment tester ».
+- V1 : 19 questions dépassent 150 caractères.
+- Glossaire : NFR (« No Functonial Requirement ») et PUE sont à réécrire ; « Green Claim » n'a pas de définition.
+- Orthographe : environ 25 mots fautifs dans la V1, 39 dans la V2, 10 dans le glossaire.

@@ -1,6 +1,8 @@
 ---
 import Odd from './Odd.astro';
-import { getEntry } from 'astro:content';
+import { getEntry, render } from 'astro:content';
+import { termesPresents } from '../lib/glossaire.ts';
+import { referencesCitees } from '../lib/references.ts';
 import { libelle, type Langue } from '../lib/vocabulaire.ts';
 import recommandations from '../data/recommandations.json';
 
@@ -21,6 +23,13 @@ const champs: [string, string][] = critere
       ...(critere.afnor_spec ? [['AFNOR SPEC', critere.afnor_spec] as [string, string]] : []),
     ]
   : [];
+const p = langue === 'en' ? '/en' : '';
+const glossaire = critere ? (await render((await getEntry('docs', 'glossaire'))!)).headings : [];
+const texte = `${route.entry.data.title}\n${route.entry.body ?? ''}`;
+const termes = termesPresents(texte, glossaire);
+const references = critere ? referencesCitees(`${texte}${critere.ia_act ? ' IA Act' : ''}${critere.afnor_spec ? ' AFNOR SPEC' : ''}`) : [];
+// Sommaire sans script pour les deux longues pages.
+const sommaire = ['methode', 'glossaire', 'faq', 'contribuer'].includes(id) ? (await render(route.entry)).headings.filter((h) => h.depth === 2) : [];
 ---
 
 {
@@ -51,12 +60,35 @@ const champs: [string, string][] = critere
           <dt>{t('Objectifs de développement durable', 'Sustainable Development Goals')}</dt>
           <dd>{critere.odd.length ? <Odd odd={critere.odd} version={critere.version} langue={langue} /> : <em>{t('À compléter', 'To be completed')}</em>}</dd>
         </div>
+        {references.length > 0 && (
+          <div class="large">
+            <dt>{t('Documents de référence', 'Reference documents')}</dt>
+            <dd class="termes">{references.map(({ nom, url }) => <a href={url}>{nom[langue === 'en' ? 1 : 0]}</a>)}</dd>
+          </div>
+        )}
+        {termes.length > 0 && (
+          <div class="large">
+            <dt>{t('Dans le glossaire', 'In the glossary')}</dt>
+            <dd class="termes">{termes.map(({ text, slug }) => <a href={`${p}/glossaire/#${slug}`}>{text}</a>)}</dd>
+          </div>
+        )}
       </dl>
     </>
   )
 }
 
+{sommaire.length > 0 && (
+  <nav class="sommaire" aria-label={t('Sur cette page', 'On this page')}>
+    <ul>{sommaire.map(({ text, slug }) => <li><a href={`#${slug}`}>{text}</a></li>)}</ul>
+  </nav>
+)}
+
 <style>
+  .termes { display: flex; flex-wrap: wrap; gap: 0.25rem 1.25rem; }
+  .termes a, .sommaire a { color: var(--sl-color-text-accent); }
+  .sommaire { margin-top: 1.5rem; }
+  .sommaire ul { columns: 13rem; list-style: none; padding: 0; }
+  .sommaire li { padding-block: 0.2rem; break-inside: avoid; }
   h1 { font-size: var(--sl-text-4xl); line-height: 1.2; font-weight: 700; color: var(--sl-color-white); }
   .ria-question { font-size: clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem); line-height: 1.3; text-wrap: pretty; }
   .ria-code { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 0.75rem; }

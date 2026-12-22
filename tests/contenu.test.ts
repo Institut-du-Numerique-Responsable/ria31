@@ -19,7 +19,7 @@ test('codes uniques dans la V2', () => {
 });
 test('fiche STR-1.04', () => {
   const h = lire('v2/str-1-04');
-  for (const t of ['STR-1.04', 'Brouillon', 'Travail en cours', 'Moyen', 'ODD 5 : Égalité entre les sexes', '/v2/?odd=17', '/v2/#str-1', 'content="Critère STR-1.04, Stratégie : ', 'Écrivez à gtia']) assert.ok(h.includes(t), t);
+  for (const t of ['STR-1.04', 'Brouillon', 'Travail en cours', 'Moyen', 'ODD 5 : Égalité entre les sexes', '/v2/?odd=17', '/v2/#str-1', 'content="Critère STR-1.04, Stratégie : ', 'ria31/edit/main/src/content/docs/v2/str-1-04.md']) assert.ok(h.includes(t), t);
   assert.equal(h.match(/<h1/g)?.length, 1);
 });
 test('fiche anglaise non traduite : avertissement, texte français, libellés anglais', () => {
@@ -49,10 +49,7 @@ test('la licence figure sur chaque type de page', () => {
 });
 test('moteurs de recherche : V1 visible, brouillons et pages non traduites masqués', () => {
   for (const p of ['', 'v1', 'v1/str-1-04', 'methode', 'en']) assert.ok(!lire(p).includes('noindex'), p);
-  for (const p of ['v2/str-1-04', 'en/v2/str-1-04', 'en/v1/str-1-04', 'en/methode']) assert.ok(lire(p).includes('noindex'), p);
-});
-test('aucun lien vers le dépôt privé', () => {
-  for (const p of ['', 'v2/str-1-04', 'glossaire']) assert.ok(!lire(p).includes('github.com'), p);
+  for (const p of ['v2/str-1-04', 'en/v2/str-1-04', 'en/v1/str-1-04', 'en/methode', 'en/v1', 'en/v2']) assert.ok(lire(p).includes('noindex'), p);
 });
 test('référencement : titres, descriptions, plan du site et données structurées', () => {
   const plan = [...readFileSync('dist/sitemap-0.xml', 'utf8').matchAll(/<loc>https:\/\/[^/]+\/(.*?)<\/loc>/g)].map((m) => m[1].replace(/\/$/, ''));
@@ -75,4 +72,36 @@ test('référencement : titres, descriptions, plan du site et données structur�
 test('llms.txt : les 41 critères publiés, aucun brouillon', () => {
   const liens = [...readFileSync('dist/llms.txt', 'utf8').matchAll(/\/(v[12])\/[a-z][^/]*\//g)].map((m) => m[1]);
   assert.deepEqual([liens.length, liens.includes('v2')], [41, false]);
+});
+test('mentions légales accessibles depuis chaque type de page', () => {
+  for (const p of ['', 'v1', 'v1/str-1-04', 'v2/str-1-04', 'glossaire', 'en']) assert.match(lire(p), /href="(\/en)?\/mentions-legales\/"/, p);
+  for (const t of ['848 096 111', 'Directeur de la publication', 'OVH SAS', 'dpo@institutnr.org']) assert.ok(lire('mentions-legales').includes(t), t);
+});
+test('les liens vers le glossaire ont une cible', () => {
+  const cible = lire('glossaire');
+  let fiches = 0;
+  for (const v of ['v1', 'v2']) {
+    for (const f of noms(`src/content/docs/${v}`, '.md')) {
+      const ancres = [...lire(`${v}/${f}`).matchAll(/href="\/glossaire\/#([^"]+)"/g)].map((m) => m[1]);
+      if (ancres.length) fiches++;
+      for (const a of ancres) assert.ok(cible.includes(`id="${a}"`), `${f} ${a}`);
+    }
+  }
+  assert.ok(fiches > 50, `${fiches} fiches liées`);
+});
+test('FAQ : questions affichées et données structurées identiques', () => {
+  const h = lire('faq');
+  const donnees = JSON.parse(h.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)![1]);
+  const faq = donnees['@graph'].find((x: any) => x['@type'] === 'FAQPage');
+  assert.equal(faq.mainEntity.length, h.match(/<h2 id=/g)!.length - (h.includes('starlight__on-this-page') ? 1 : 0));
+  for (const q of faq.mainEntity) assert.ok(q.acceptedAnswer.text.length > 40 && !q.acceptedAnswer.text.includes(']('), q.name);
+});
+test('documents de référence cités par les critères', () => {
+  for (const [p, t] of [['v1/cad-2-01-1', 'eli/reg/2024/1689'], ['v1/ux-1-03-1', 'CNPEN_avis7'], ['v2/frt-2-01', 'accessibilite.numerique.gouv.fr'], ['v2/str-2-01-1', 'eli/reg/2023/2854']]) assert.ok(lire(p).includes(t), p);
+});
+test('questions de la V2 : 150 caractères au plus', () => {
+  for (const f of noms('src/content/docs/v2', '.md')) {
+    const titre = readFileSync(`src/content/docs/v2/${f}.md`, 'utf8').match(/^title: "(.*)"$/m)![1];
+    assert.ok(titre.replaceAll('\\"', '"').length <= 150, f);
+  }
 });

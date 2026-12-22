@@ -2,7 +2,7 @@
 title: Méthode
 description: "Mode d'emploi du RIA31 : structure du référentiel, lecture d'un critère, calcul du score de conformité."
 editUrl: false
-tableOfContents: { maxHeadingLevel: 3 }
+tableOfContents: false
 ---
 
 :::note

@@ -72,9 +72,10 @@ const descriptions: Record<string, [string, string]> = {
     <h2>{t('Participez à la V2', 'Help write V2')}</h2>
     <p>{t('Le groupe de travail prépare 77 critères. Il ajoute la gouvernance, l’hébergement, l’accessibilité et les effets de l’IA sur le travail. Lisez les brouillons et proposez vos corrections.', 'The working group is drafting 77 criteria. It adds governance, hosting, accessibility and the effects of AI on work. Read the drafts and suggest corrections.')}</p>
     <a class="ria-bouton" href={`${p}/v2/`}>{t('Lire les brouillons', 'Read the drafts')}</a>
+    <a class="guide" href={`${p}/contribuer/`}>{t('Comment proposer un changement', 'How to suggest a change (in French)')}</a>
   </section>
 
-  <p>{t('Un sigle inconnu ?', 'Unknown acronym?')} <a href={`${p}/glossaire/`}>{t('Consultez le glossaire', 'Check the glossary')}</a> {t('Besoin du mode d’emploi ?', 'Need the instructions?')} <a href={`${p}/methode/`}>{t('Lisez la méthode', 'Read the method')}</a></p>
+  <p>{t('Un sigle inconnu ?', 'Unknown acronym?')} <a href={`${p}/glossaire/`}>{t('Consultez le glossaire', 'Check the glossary')}</a> {t('Besoin du mode d’emploi ?', 'Need the instructions?')} <a href={`${p}/methode/`}>{t('Lisez la méthode', 'Read the method')}</a> {t('Une autre question ?', 'Another question?')} <a href={`${p}/faq/`}>{t('Consultez la FAQ', 'Check the FAQ (in French)')}</a></p>
 </div>
 
 <script>
@@ -123,6 +124,7 @@ const descriptions: Record<string, [string, string]> = {
   .familles strong { font-weight: 400; font-variant-numeric: tabular-nums; }
   .intro { max-width: 46rem; margin-bottom: 1rem; }
   .v2 { padding: 1.75rem; background: var(--ria-fond); border-radius: 0.25rem; }
+  .guide { display: inline-block; margin: 0.75rem 1.25rem 0; color: var(--sl-color-text-accent); }
   .v2 p { max-width: 42rem; margin-bottom: 1.25rem; }
   @media (min-width: 50rem) {
     .tete { grid-template-columns: 1.4fr 1fr; padding-block: 4rem; }

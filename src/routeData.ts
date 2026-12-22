@@ -9,20 +9,21 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   const en = route.locale === 'en';
   const id = route.id.replace(/^en\//, '');
   // Brouillons de la V2 et pages non traduites : hors des moteurs de recherche, pour ne pas concurrencer la V1.
-  const masquee = /^v2\/./.test(id) || route.isFallback;
+  // Les listes anglaises affichent encore les questions en français.
+  const masquee = /^v2\/./.test(id) || route.isFallback || (en && /^v[12]$/.test(id));
   if (masquee) {
     route.head.push({ tag: 'meta', attrs: { name: 'robots', content: 'noindex, follow' }, content: '' });
   }
   const titres = new Map((await getCollection('docs')).map((d) => [d.id, d.data.title]));
   // Pas de lien hreflang vers une page anglaise qui affiche le texte français.
   const accueil = id === '' || id === 'index' || id === 'en';
-  if (!accueil && !titres.has(`en/${id}`)) route.head = route.head.filter(({ attrs }) => !attrs?.hreflang);
+  if (!accueil && (/^v[12]$/.test(id) || !titres.has(`en/${id}`))) route.head = route.head.filter(({ attrs }) => !attrs?.hreflang);
   const decrire = (titre: string, description: string, critere?: { code: string; famille: string }) => {
     for (const { attrs } of route.head) {
       if (attrs?.name === 'description' || attrs?.property === 'og:description') attrs.content = court(description, 155);
     }
     if (!masquee) {
-      const donnees = donneesStructurees({ chemin: context.url.pathname.replace(/\/?$/, '/'), titre, description, langue: en ? 'en' : 'fr', critere });
+      const donnees = donneesStructurees({ chemin: context.url.pathname.replace(/\/?$/, '/'), titre, description, langue: en ? 'en' : 'fr', critere, faq: id === 'faq' ? route.entry.body : undefined });
       route.head.push({ tag: 'script', attrs: { type: 'application/ld+json' }, content: donnees });
     }
   };

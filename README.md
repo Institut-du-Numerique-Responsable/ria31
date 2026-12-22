@@ -1,17 +1,38 @@
 # RIA31 : référentiel IA éthique et responsable
 
-L'Institut du Numérique Responsable (INR) et son groupe de travail IA publient le site [ref-ia.isit-europe.org](https://ref-ia.isit-europe.org).
+L'Institut du Numérique Responsable (INR) et son groupe de travail IA publient le RIA31 sur **[ref-ia.isit-europe.org](https://ref-ia.isit-europe.org)**. Vous concevez, achetez ou évaluez un service d'IA ? Le RIA31 vous donne des critères à vérifier et des tests pour le faire.
 
-**État : en ligne depuis le 22 décembre 2026.** Les critères de la V1 et de la V2 sont importés. Il reste les contributions, les traductions et les exports.
+- **V1** : 41 critères publiés. Cette version est figée.
+- **V2** : 77 critères en brouillon, ouverts à vos propositions.
 
-Vous concevez, achetez ou évaluez un service d'IA ? Le RIA31 vous donne des critères à vérifier et des tests pour le faire. Écrivez au groupe de travail pour proposer un changement.
+## Collaborer
 
-| Document | Contenu |
+Le [guide de contribution](https://ref-ia.isit-europe.org/contribuer/) décrit chaque étape. En bref :
+
+| Vous voulez | Faites ceci |
 |---|---|
-| [Conception](docs/2026-12-22-refonte-ria31-conception.md) | Raisons, choix et étapes |
-| [Spécifications](docs/specifications.md) | Règles, données, pages et contrôles |
-| [Plan de la maquette](docs/plans/2026-12-22-maquette.md) | Tâches de la première étape |
-| [AGENTS.md](AGENTS.md) | Consignes pour les outils d'IA |
+| Corriger une fiche de la V2 | Ouvrez-la sur le site, choisissez « Modifier cette page », puis envoyez une *pull request* |
+| Proposer un critère | [Ouvrez une proposition](https://github.com/Institut-du-Numerique-Responsable/ria31/issues/new?template=proposition.yml) |
+| Participer sans compte GitHub | Écrivez à gtia (@) institutnr (.) org |
+
+Un membre du groupe de travail relit chaque proposition. Lui seul peut valider un critère.
+
+## Comment le site est produit
+
+1. **Les textes** sont des fichiers Markdown dans ce dépôt. Un fichier YAML porte les données de chaque critère : difficulté, acteurs, thèmes, ODD.
+2. **[Astro](https://astro.build) et [Starlight](https://starlight.astro.build)** transforment ces fichiers en pages HTML statiques. Le site n'a ni base de données, ni cookie, ni service tiers.
+3. **GitHub** construit et teste chaque proposition : champs, liens, titres, redirections des anciennes adresses.
+4. **La publication** part vers l'hébergement de l'INR quand un changement arrive sur `main` et que les tests passent. Sinon, la version en ligne reste en place.
+
+La V1 vient des données de l'ancien site et la V2 du classeur du groupe de travail. `scripts/importer.py` a fait cette reprise une seule fois : ne le relancez pas, il écraserait les fiches.
+
+| Dossier | Contenu |
+|---|---|
+| `src/content/docs/` | Textes des fiches et des pages, en français. L'anglais est dans `en/` |
+| `src/content/criteres/` | Données de chaque critère |
+| `src/components/`, `src/lib/` | Accueil, filtres, glossaire, références, données pour les moteurs de recherche |
+| `tests/` | Contrôles lancés avant chaque publication |
+| `docs/` | [Conception](docs/2026-12-22-refonte-ria31-conception.md), [spécifications](docs/specifications.md), [corrections de la V2 à valider](docs/corrections-v2-a-valider.md), [points relevés pendant l'import](docs/import-points-a-verifier.md) |
 
 ## Lancer le site en local
 
@@ -23,27 +44,20 @@ npm run dev                    # http://localhost:4321
 npm run build && npm test
 ```
 
-## Mettre en ligne
+## Publier et revenir en arrière
 
-Le workflow `.github/workflows/publier.yml` construit et teste chaque proposition. Quand un changement arrive sur `main`, il publie le site si les tests passent. Il lui faut deux secrets GitHub : `OVH_CLE_SSH` et `OVH_COMPTE`.
+Le workflow [`publier.yml`](.github/workflows/publier.yml) a besoin de deux secrets GitHub : `OVH_CLE_SSH` et `OVH_COMPTE`. Pour annuler un changement, annulez son commit sur `main` : le site précédent repart en ligne.
 
-Pour publier à la main : hébergement OVH de l'INR, alias SSH `ovh-cluster127`. `sh scripts/configurer-ssh.sh` crée l'accès.
+Pour publier à la main, créez l'accès SSH avec `scripts/configurer-ssh.sh`, puis :
 
 ```sh
-npm run build && npm test
 CIBLE=inr_guide_IA/html sh scripts/deployer.sh              # essai à blanc
 CIBLE=inr_guide_IA/html sh scripts/deployer.sh --appliquer  # envoi réel
 ```
 
-L'ancien site est conservé hors du web dans `~/inr_guide_IA/html_2024`, avec une archive dans `~/archives-ref-ia`. Pour y revenir :
+## Contributeurs
 
-```sh
-ssh ovh-cluster127 'cd inr_guide_IA && mv html html_2026 && mv html_2024 html'
-```
-
-Le GT doit relire les [points relevés pendant l'import](docs/import-points-a-verifier.md).
-
-Contact : gtia (@) institutnr (.) org
+[gridboy](https://github.com/gridboy) et le groupe de travail IA de l'INR. La [page des contributeurs](https://ref-ia.isit-europe.org/contributeurs/) remercie les personnes qui ont donné leur accord.
 
 ## Licence
 
