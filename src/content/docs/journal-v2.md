@@ -567,6 +567,89 @@ Le 22 décembre 2026. Nous avons réécrit 5 fiches : question, pourquoi, exempl
 
 </details>
 
+## Famille Socle technologique en langage simple
+
+Le 22 décembre 2026. Nous avons réécrit 7 fiches : question, pourquoi, exemple et test. Nous avons aussi simplifié les questions par thème, les indicateurs et les limites de la famille. Les exemples sont inventés.
+
+| Fiche | Avant | Après |
+|---|---|---|
+| [BCK-1.01](/v2/bck-1-01/) | Fournit-on aux développeurs des outils et méthodes pour évaluer la sécurité et la robustesse des applications d'IA face aux menaces ? | Donne-t-on aux développeurs des outils pour tester la sécurité et la solidité de l'IA ? |
+| [BCK-1.02](/v2/bck-1-02/) | Privilégie-t-on les langages et frameworks qui limitent les impacts environnementaux ? | Choisit-on des langages et des outils de développement qui consomment moins ? |
+| [BCK-2.01](/v2/bck-2-01/) | Allège-t-on les modèles autant que possible et utilise-t-on, si possible, des algorithmes pré-entraînés aux impacts vérifiés ? | Prend-on le modèle le plus léger possible, si possible déjà entraîné ? |
+| [BCK-2.02](/v2/bck-2-02/) | A t'on validé la qualité du corpus d'apprentissage de l'IA, notamment pour les résultats provenant d'une autre IA ? | Vérifie-t-on la qualité des données d'entraînement, surtout celles produites par une autre IA ? |
+| [BCK-2.03](/v2/bck-2-03/) | Le corpus d'apprentissage respecte-t-il un équilibre entre les langues, pour un modèle multilingue et pluriculturel ? | Les langues et les cultures des utilisateurs sont-elles assez présentes dans les données d'entraînement ? |
+| [BCK-4.01](/v2/bck-4-01/) | Toutes les sources utilisées pour construire l'IA sont-elles tracées, et les composants tiers vérifiés ? | Garde-t-on la trace de toutes les sources de l'IA, et vérifie-t-on les composants extérieurs ? |
+| [BCK-5.01](/v2/bck-5-01/) | Les données utiles sont-elles cartographiées et réduites au nécessaire sur l'ensemble du cycle de vie ? | Sait-on quelles données l'IA utilise, et les limite-t-on au nécessaire ? |
+
+**Rubriques retirées**, car copiées d'une autre fiche, sans rapport avec la question ou remplacées par l'exemple : [BCK-3.01.2](/v2/bck-3-01-2/) (limites).
+
+<details>
+<summary>Textes d'origine de la famille Socle technologique</summary>
+
+### BCK-1.01
+
+- **Pourquoi** : L'algorithme est-il cohérent par rapport à son objectif, l'algorithme répond-il aux normes de sécurité pour limiter la manipulation des modèles ?
+- **Comment tester** : Les outils d'évaluation disposant de notoriété reconnue sont mis à disposition et utilisés, les règles d'évaluation encadrées
+- **Questions par thème** : **Sécurité :** Ces outils permettent-ils de détecter, prévenir et corriger efficacement les vulnérabilités et menaces potentielles sur les applications IA ? **Green IT :** L’usage de ces outils prend-il en compte l’impact environnemental des tests et évaluations (consommation énergétique, ressources) ?
+- **Indicateurs** : Nombre d'outils mis à disposition pour la sécurité et nombre d'outils pour la robustesse
+- **Limites** : La R&D pure sans objectif de production n'est pas concernée.
+
+### BCK-1.02
+
+- **Pourquoi** : La conception responsable est-elle adressée y compris dans le choix des solutions et entrainement des modèles disponibles ?
+- **Comment tester** : La disponibilité d'une mesure fiable
+- **Questions par thème** : **Sécurité :** Le choix technologique prend-il en compte la sécurité et la robustesse des systèmes tout en minimisant l’impact environnemental ? **Green IT :** Les langages et frameworks sélectionnés permettent-ils effectivement de réduire la consommation énergétique et l’empreinte carbone des systèmes IA ?
+- **Indicateurs** : Cumul des impacts sur période, ressources consommées (CPU, GPU, ...)
+- **Limites** : La maturité scientifique est en devenir
+
+### BCK-2.01
+
+- **Pourquoi** : La simplicité des modèles est-elle prioritaire, et si ce n'est pas possible les algorithmes sont-ils choisis en fonction de leurs impacts réduits ?
+- **Comment tester** : Les données sont "proches" de leurs utilisations (Dév, entrainement), indice de complexité des modèles. Quelle taille de modèle répond le mieux au besoin. Les optimisations pour gagner le dernier milième de précission sont souvent les plus coûteuses.
+- **Questions par thème** : **Utilité :** L’allègement des modèles améliore-t-il l’efficacité, la rapidité et l’accessibilité des systèmes IA sans dégrader la qualité des résultats ? **Green IT :** L’application de techniques d’allègement (pruning, distillation, TinyML…) contribue-t-elle à réduire l’empreinte énergétique et la consommation de ressources du système IA ? **Apprentissage :** Les méthodes de réduction et de transfert learning sont-elles intégrées dès la phase d’apprentissage pour optimiser la performance tout en contrôlant les biais et la qualité des données ?
+- **Indicateurs** : Indice de complexité
+
+### BCK-2.02
+
+- **Pourquoi** : Les informations fausses ou imprécises produites par les systèmes d’IA pourraient être utilisées afin de nourrir les corpus d’apprentissage de nouveaux modèles de langage
+- **Comment tester** : Les procédures de validations sont explicites et controlées ?
+- **Questions par thème** : **Explicabilité :** Les critères et méthodes de validation de la qualité du corpus sont-ils documentés et compréhensibles pour les parties prenantes ? **Apprentissage :** Le corpus d’apprentissage, y compris les données issues d’autres IA, est-il soumis à une évaluation systématique de sa qualité avant l’entraînement du modèle ?
+
+### BCK-2.03
+
+- **Pourquoi** : Les données utilisées pour l’apprentissage des systèmes d’IA sont généralement multilingues. Mais les corpus d’apprentissage automatique pour le pré-entrainement des modèles de langage contiennent une proportion de données en anglais bien plus forte que celles des données d’une autre langue. Cela entraine des biais de représentation culturelles
+- **Comment tester** : Y a t'il une distribution linguistique du corpus accessible à tous ?
+- **Questions par thème** : **Utilité :** La prise en compte d’une proportionnalité de langues et d’un modèle pluriculturel apporte-t-elle une valeur ajoutée en améliorant la pertinence et l’équité des résultats produits par l’IA ? **Explicabilité :** Les choix linguistiques et culturels du corpus d’apprentissage sont-ils documentés et compréhensibles pour expliquer les limites ou les comportements du modèle ? **Apprentissage :** Le corpus d’apprentissage est-il construit avec une répartition équilibrée des langues et des contextes culturels dès la phase de conception et d’entraînement du modèle ?
+
+### BCK-3.01.1
+
+- **Questions par thème** : **Explicabilité :** Les modèles, données et corpus mis à disposition sont-ils suffisamment documentés pour permettre leur compréhension, leur réutilisation et leur évaluation par des tiers ? **Apprentissage :** Les modèles et jeux de données publiés ont-ils été vérifiés pour garantir la qualité, la représentativité et l’absence de biais dans les phases d’apprentissage ?
+- **Indicateurs** : Oui/non
+- **Limites** : Type de licence associé à l'open source qui peut être restrictif. Difficultés de récupérer les données. Restrictions commerciales
+
+### BCK-3.01.2
+
+- **Questions par thème** : **Green IT :** L’empreinte énergétique du système IA est-elle évaluée, suivie et documentée afin d’en réduire l’impact environnemental ? **Socio-éthique :** La documentation contribue-t-elle à garantir que le système IA respecte les valeurs éthiques, la durabilité, l’équité et la responsabilité sociétale ?
+- **Indicateurs** : Oui/non
+- **Limites** : Type de licence associé à l'open source qui peut être restrictif. Difficultés de récupérer les données. restrictions commerciales
+
+### BCK-4.01
+
+- **Pourquoi** : Les sources documentées des composants d'une IA, d'un point de vue éthique et responsable sont-elles disponibles et vérifiées / vérifiables ?
+- **Comment tester** : Est-ce vérifiable et vérifié ?
+- **Questions par thème** : **Sécurité :** Ces pratiques permettent-elles de prévenir les risques liés à l’intégration de composants malveillants, vulnérables ou non fiables dans les systèmes IA ? **Green IT :** a gestion des sources et composants tiers prend-elle en compte l’impact environnemental des dépendances et de leur utilisation dans le système IA ?
+- **Limites** : Les restrictions d'accès aux codes sources sont fréquentes, cela devrait au moins être signalé
+
+### BCK-5.01
+
+- **Pourquoi** : Les volumétries et qualités des données sont-elles anticipées pour limiter l'empreinte des données (environnement et données personnelles) ?
+- **Comment tester** : Calcul du ratio volume de data / Usages
+- **Questions par thème** : **Sécurité :** Ces pratiques contribuent-elles à réduire les risques liés à la sécurité et à la confidentialité des données sur l’ensemble du cycle de vie ? **Green IT :** La minimisation et l’optimisation des données permettent-elles de réduire l’empreinte environnementale liée au stockage, transport et traitement des données ?
+- **Indicateurs** : Ratio volume / usage
+- **Limites** : Le seuil de volume de données est difficile à appréhender pour l'impact sur l'amélioration de la qualité du résultat.
+
+</details>
+
 ## Doublons retirés dans onze groupes
 
 Le 22 décembre 2026. Dans le classeur, plusieurs fiches partageaient le même pourquoi, le même test ou le même cas d'usage. Chacune a maintenant les siens, avec un exemple. La V2 passe de 84 à 82 critères.

@@ -18,6 +18,7 @@ Les corrections déjà faites sont dans le [journal public](https://ref-ia.isit-
 - CAD-9 demande d'« éviter d'imposer des spécifications additionnelles ». Ses deux critères portent sur un référentiel d'impacts et sur des modules.
 - Famille Interface utilisateur réécrite en langage simple le 22 décembre 2026 : questions, exemples et tests à valider.
 - Famille Expérience utilisateur réécrite en langage simple le 22 décembre 2026 : questions et exemples à valider.
+- Famille Socle technologique réécrite en langage simple le 22 décembre 2026 : questions, exemples et tests à valider.
 
 ### Faits à vérifier
 
@@ -40,5 +41,4 @@ Les corrections déjà faites sont dans le [journal public](https://ref-ia.isit-
 
 ### Restes de saisie visibles en ligne
 
-- BCK-4.01 : « a gestion » au lieu de « La gestion ».
 - Termes à unifier : IA Act et AI Act, SIA et système d'IA, Shadow AI et Shadow IA.
