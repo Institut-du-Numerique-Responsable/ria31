@@ -55,6 +55,22 @@ Le 22 décembre 2026. [BCK-5.02](/v2/bck-5-02/) demande qu'un agent IA efface de
 - **À valider** : tout le texte est nouveau.
 - **À compléter** : difficulté, fréquence de vérification, acteurs et ODD.
 
+## STR-3.03 à STR-3.07 : IA maîtrisée, d'après l'ANSSI
+
+Le 22 décembre 2026. La V2 demandait de définir des critères de sécurité, sans dire lesquels. Cinq critères reformulent des recommandations de l'ANSSI. Nous avons gardé celles qui touchent au numérique responsable : protection des données des personnes, contrôle humain, transparence et continuité du service. La V2 passe de 79 à 84 critères.
+
+| Fiche | Question | IA générative | RAG | IA agentique |
+|---|---|---|---|---|
+| [STR-3.03](/v2/str-3-03/) | Le système d'IA respecte-t-il les droits d'accès de chaque utilisateur ? | R8, R10, R18 et R35 | R8 et R30 | principes 2 et 5 |
+| [STR-3.04](/v2/str-3-04/) | Une personne doit-elle approuver chaque action critique avant que le système d'IA l'exécute ? | R9 et R27 | R3 et R3+ | principe 3 |
+| [STR-3.05](/v2/str-3-05/) | Les traitements du système d'IA sont-ils enregistrés dans des journaux que l'IA ne peut pas modifier ? | R29 | R19 | principe 7 |
+| [STR-3.06](/v2/str-3-06/) | Peut-on arrêter le système d'IA en urgence et continuer l'activité sans lui ? | R15 | - | principe 6 |
+| [STR-3.07](/v2/str-3-07/) | Est-il interdit de saisir des données sensibles dans les outils d'IA grand public ? | R34 | - | - |
+
+- **Sources** : ANSSI, [IA générative](https://messervices.cyber.gouv.fr/documents-guides/Recommandations_de_s%C3%A9curit%C3%A9_pour_un_syst%C3%A8me_d_IA_g%C3%A9n%C3%A9rative.pdf) (29 avril 2024), [RAG](https://messervices.cyber.gouv.fr/documents-guides/Guide_Securisation_des_systemes_d_IA_generative_augmentee_par_recuperation.pdf) (13 octobre 2026), [IA agentique](https://messervices.cyber.gouv.fr/documents-guides/anssi_essentiels_ia-agentique_v1.0.pdf) (octobre 2026). Les deux guides sont sous Licence Ouverte 2.0.
+- **À valider** : tout le texte est nouveau. L'ANSSI n'a pas relu ces critères.
+- **À compléter** : difficulté, fréquence de vérification, impacts et ODD.
+
 ## Tests, indicateurs et définitions
 
 Le 22 décembre 2026.

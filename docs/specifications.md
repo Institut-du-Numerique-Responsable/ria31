@@ -32,7 +32,7 @@ Version du 22 décembre 2026. La [conception](2026-12-22-refonte-ria31-conceptio
 ## 3. Versions du référentiel
 
 - **Version 1** : 41 critères et 13 recommandations. Figée, affichée par défaut. Codes d'origine conservés.
-- **Version 2** : 79 critères et 23 recommandations. En préparation, avec un bandeau sur chaque fiche.
+- **Version 2** : 84 critères et 23 recommandations. En préparation, avec un bandeau sur chaque fiche.
 - L'adoption de la V2 par le GT inverse l'affichage par défaut. La version 1 reste en archive.
 
 ## 4. Données d'un critère

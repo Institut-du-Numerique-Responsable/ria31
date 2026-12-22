@@ -1,0 +1,9 @@
+code: "STR-3.05"
+version: "v2"
+famille: "strategie"
+recommandation: "STR-3"
+statut: "brouillon"
+themes: ["securite", "explicabilite"]
+acteurs: ["rssi", "dsi", "dev"]
+odd: []
+impacts: []
