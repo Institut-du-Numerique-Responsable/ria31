@@ -44,7 +44,16 @@ Le 22 décembre 2026. [CAD-6.05](/v2/cad-6-05/) reprend la question d'hébergeme
 - **Repris de l'ancien CAD-6.01** : question raccourcie, questions par thème, ODD et AFNOR SPEC.
 - **Repris de CAD-6.02** : pourquoi adapté, PUE, WUE et CUE, limites, impact Planète.
 - **Nouveau** : le test et l'indicateur « Part des recommandations d'hébergement appliquées ».
+- **Ajouté ensuite** : le test vérifie le pays où les données sont hébergées et stockées.
 - **À compléter** : difficulté, fréquence de vérification et acteurs.
+
+## BCK-5.02 : nouveau critère sur le droit à l'oubli des agents IA
+
+Le 22 décembre 2026. [BCK-5.02](/v2/bck-5-02/) demande qu'un agent IA efface de toutes ses mémoires les données d'une personne qui exerce ce droit. La V2 passe de 78 à 79 critères.
+
+- **Sources** : RGPD, [fiche de la CNIL sur les droits des personnes](https://www.cnil.fr/fr/ia-respecter-lexercice-des-droits-des-personnes), [note de la CNIL et du CIANum sur l'IA agentique](https://www.cnil.fr/sites/default/files/2026-07/ia-cianum-cnil.pdf) (juillet 2026).
+- **À valider** : tout le texte est nouveau.
+- **À compléter** : difficulté, fréquence de vérification, acteurs et ODD.
 
 ## Tests, indicateurs et définitions
 
