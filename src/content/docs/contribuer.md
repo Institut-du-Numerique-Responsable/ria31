@@ -34,6 +34,7 @@ Des contrôles automatiques vérifient votre proposition en une minute environ. 
 |---|---|
 | Question | Une seule question, de 150 caractères au plus, à laquelle on répond par oui ou par non |
 | Pourquoi | Le risque ou le bénéfice, avec une source |
+| Exemple | Une situation concrète, avec une personne et ce que l'IA fait ou ne doit pas faire |
 | Comment tester | La vérification à faire, propre à cette question |
 | Indicateurs | La mesure à suivre |
 | Limites | Les cas où le critère ne s'applique pas |

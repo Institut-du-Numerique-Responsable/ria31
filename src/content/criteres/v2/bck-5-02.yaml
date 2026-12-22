@@ -1,0 +1,9 @@
+code: "BCK-5.02"
+version: "v2"
+famille: "socle"
+recommandation: "BCK-5"
+statut: "brouillon"
+themes: ["securite", "conformite"]
+acteurs: []
+odd: []
+impacts: ["personnes"]

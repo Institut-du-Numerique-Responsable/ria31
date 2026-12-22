@@ -35,7 +35,9 @@ Le 22 décembre 2026. La question portait sur l'hébergement. Le pourquoi, le te
 - **Question avant** : Les recommandations des référentiels traitant des hébergements (par exemple la famille HEBERGEMENT du RGESN) sont-elles appliquées aux stockages et manipulations de données du système d'IA ?
 - **Question après** : Les jeux de données du système d'IA sont-ils contrôlés pour détecter les biais ?
 - **Données retirées** : thèmes Green IT et Conformité réglementaire, ODD 7, 9 et 13, AFNOR SPEC BP5 et BP10.
-- **Questions par thème retirées** : Green IT et Conformité réglementaire, reprises mot pour mot dans [CAD-6.05](/v2/cad-6-05/).
+- **Questions par thème retirées** : Green IT et Conformité réglementaire. [CAD-6.05](/v2/cad-6-05/) en reprend le fond. Textes d'origine :
+  - Les recommandations de la famille HÉBERGEMENT du RGESN ou d'un référentiel équivalent sont-elles appliquées aux infrastructures de stockage et de manipulation des données du système d'IA afin de limiter leur impact environnemental, notamment via des indicateurs tels que le PUE ?
+  - Les configurations d'hébergement et de stockage des données du système d'IA sont-elles conformes aux exigences réglementaires applicables, notamment le RGPD sur la localisation des données et les exigences de souveraineté numérique telles que SecNumCloud ?
 
 ## CAD-6.05 : nouveau critère sur l'hébergement
 
@@ -44,7 +46,32 @@ Le 22 décembre 2026. [CAD-6.05](/v2/cad-6-05/) reprend la question d'hébergeme
 - **Repris de l'ancien CAD-6.01** : question raccourcie, questions par thème, ODD et AFNOR SPEC.
 - **Repris de CAD-6.02** : pourquoi adapté, PUE, WUE et CUE, limites, impact Planète.
 - **Nouveau** : le test et l'indicateur « Part des recommandations d'hébergement appliquées ».
+- **Simplifié ensuite** : un exemple ajouté, la question Green IT retirée car elle répétait la question principale, et la question Conformité réglementaire raccourcie.
 - **À compléter** : difficulté, fréquence de vérification et acteurs.
+
+## BCK-5.02 : nouveau critère sur le droit à l'oubli des agents IA
+
+Le 22 décembre 2026. [BCK-5.02](/v2/bck-5-02/) vérifie qu'un agent IA oublie vraiment une personne qui demande l'effacement de ses données. La V2 passe de 78 à 79 critères.
+
+- **Sources** : RGPD, [fiche de la CNIL sur les droits des personnes](https://www.cnil.fr/fr/ia-respecter-lexercice-des-droits-des-personnes), [note de la CNIL et du CIANum sur l'IA agentique](https://www.cnil.fr/sites/default/files/2026-07/ia-cianum-cnil.pdf) (juillet 2026).
+- **À valider** : tout le texte est nouveau.
+- **À compléter** : difficulté, fréquence de vérification, acteurs et ODD.
+
+## STR-3.03 à STR-3.07 : IA maîtrisée, d'après l'ANSSI
+
+Le 22 décembre 2026. La V2 demandait de définir des critères de sécurité, sans dire lesquels. Cinq critères reformulent des recommandations de l'ANSSI. Nous avons gardé celles qui touchent au numérique responsable : protection des données des personnes, contrôle humain, transparence et continuité du service. La V2 passe de 79 à 84 critères.
+
+| Fiche | Question | IA générative | RAG | IA agentique |
+|---|---|---|---|---|
+| [STR-3.03](/v2/str-3-03/) | L'IA montre-t-elle à chacun seulement les données qu'il a le droit de voir ? | R8, R10, R18 et R35 | R8 et R30 | principes 2 et 5 |
+| [STR-3.04](/v2/str-3-04/) | Une personne valide-t-elle les actions importantes avant que l'IA les exécute ? | R9 et R27 | R3 et R3+ | principe 3 |
+| [STR-3.05](/v2/str-3-05/) | Peut-on retrouver ce que l'IA a reçu, décidé et fait ? | R29 | R19 | principe 7 |
+| [STR-3.06](/v2/str-3-06/) | Peut-on arrêter l'IA en urgence et continuer à travailler sans elle ? | R15 | - | principe 6 |
+| [STR-3.07](/v2/str-3-07/) | Interdit-on de saisir des données sensibles dans les IA grand public ? | R34 | - | - |
+
+- **Sources** : ANSSI, [IA générative](https://messervices.cyber.gouv.fr/documents-guides/Recommandations_de_s%C3%A9curit%C3%A9_pour_un_syst%C3%A8me_d_IA_g%C3%A9n%C3%A9rative.pdf) (29 avril 2024), [RAG](https://messervices.cyber.gouv.fr/documents-guides/Guide_Securisation_des_systemes_d_IA_generative_augmentee_par_recuperation.pdf) (13 octobre 2026), [IA agentique](https://messervices.cyber.gouv.fr/documents-guides/anssi_essentiels_ia-agentique_v1.0.pdf) (octobre 2026). Les deux guides sont sous Licence Ouverte 2.0.
+- **À valider** : tout le texte est nouveau. L'ANSSI n'a pas relu ces critères.
+- **À compléter** : difficulté, fréquence de vérification, impacts et ODD.
 
 ## Tests, indicateurs et définitions
 
@@ -52,6 +79,9 @@ Le 22 décembre 2026.
 
 | Fiche | Élément | Avant | Après |
 |---|---|---|---|
+| [CAD-5.01](/v2/cad-5-01/) | Test | Rapport de détection de biais sur jeux de données et sorties de modèles. | Rapport de détection de biais sur les sorties du modèle. |
+| [CAD-6.01](/v2/cad-6-01/) | Test | Rapport de détection de biais sur jeux de données et sorties de modèles. | Rapport de détection de biais sur les jeux de données. |
+| [CAD-6.01](/v2/cad-6-01/) | Indicateur | % de projets IA ayant un audit biais / total projets IA | % de projets IA dont les jeux de données ont eu un audit de biais / total projets IA |
 | [CAD-5.01](/v2/cad-5-01/) | Pourquoi | Le RGESN insiste sur la détection des biais dès les premières étapes du projet. | Phrase retirée : le RGESN 2024 ne parle pas des biais. À compléter. |
 | [CAD-6.01](/v2/cad-6-01/) | Pourquoi | Le RGESN insiste sur la détection des biais dès les premières étapes du projet. | Phrase retirée : le RGESN 2024 ne parle pas des biais. À compléter. |
 | [STR-6.07](/v2/str-6-07/) | Test | MAJ GPEC. MAJ Tableau de gestion des risques. MAJ doc unique | Chaque profil dispose-t-il d'une formation adaptée à son usage de l'IA ? Le suivi des formations est-il documenté pour chaque collaborateur concerné ? |
