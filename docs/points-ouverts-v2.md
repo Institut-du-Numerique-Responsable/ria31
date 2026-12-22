@@ -15,7 +15,7 @@ Les corrections déjà faites sont dans le [journal public](https://ref-ia.isit-
 
 ### Faits à vérifier
 
-- CAD-5.01 et CAD-6.01 : « Le RGESN insiste sur la détection des biais ». Aucune mention des biais trouvée dans la copie du RGESN 2024 consultée.
+- CAD-5.01 et CAD-6.01 n'ont plus de « Pourquoi ». La phrase retirée attribuait la détection des biais au RGESN, qui n'en parle pas (version de mai 2024, texte complet vérifié). Un argumentaire et sa source sont à écrire.
 - CAD-2.01.1 : les « 7 éléments essentiels » viennent des lignes directrices européennes de 2019, pas de l'IA Act.
 - STR-1.05.1 : la « directive européenne Green Claim » est une proposition de 2023. La Commission a annoncé en juin 2025 vouloir la retirer.
 - CAD-4.01 : « AFNOR Spec 2024 » désigne sans doute l'AFNOR SPEC 2314 de juin 2024. « ORCCA » et « ADEL » sont à préciser.

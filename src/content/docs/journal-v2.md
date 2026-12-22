@@ -44,6 +44,8 @@ Le 22 décembre 2026.
 
 | Fiche | Élément | Avant | Après |
 |---|---|---|---|
+| [CAD-5.01](/v2/cad-5-01/) | Pourquoi | Le RGESN insiste sur la détection des biais dès les premières étapes du projet. | Phrase retirée : le RGESN 2024 ne parle pas des biais. À compléter. |
+| [CAD-6.01](/v2/cad-6-01/) | Pourquoi | Le RGESN insiste sur la détection des biais dès les premières étapes du projet. | Phrase retirée : le RGESN 2024 ne parle pas des biais. À compléter. |
 | [STR-6.07](/v2/str-6-07/) | Test | MAJ GPEC. MAJ Tableau de gestion des risques. MAJ doc unique | Chaque profil dispose-t-il d'une formation adaptée à son usage de l'IA ? Le suivi des formations est-il documenté pour chaque collaborateur concerné ? |
 | [STR-6.07](/v2/str-6-07/) | Indicateur | gestion des risques : scoring criticité | Part des collaborateurs concernés qui ont suivi la formation prévue pour leur profil (en %) |
 | [STR-6.08](/v2/str-6-08/) | Test | MAJ GPEC. MAJ Tableau de gestion des risques. MAJ doc unique | Le tableau de gestion des risques est-il mis à jour après chaque évolution réglementaire relevée par la veille ? Chaque mise à jour indique-t-elle sa date, le texte concerné et la décision prise ? |
