@@ -1,5 +1,5 @@
-/** Numéro du site dans le Matomo de l'INR. Tant qu'il vaut `null`, le site n'envoie aucune mesure. */
-export const SITE_MATOMO: number | null = null;
+/** Numéro du site RIA31 dans le Matomo de l'INR. Avec `null`, le site n'envoie aucune mesure. */
+export const SITE_MATOMO: number | null = 21;
 
 const COLLECTEUR = 'https://analytic.institutnr.org:8443/matomo.php';
 

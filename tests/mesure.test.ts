@@ -27,7 +27,7 @@ test('mesure : un seul appel, sans paramètre personnel', () => {
 test('mesure : rien après un refus, avec DNT ou GPC, ni hors du site public', () => {
   for (const cas of [{ refus: 'non' }, { dnt: '1' }, { gpc: true }, { hote: 'localhost' }]) assert.equal(visiter(cas).length, 0, JSON.stringify(cas));
 });
-test('mesure : absente des pages tant que le numéro de site manque', () => {
+test('mesure : présente si le numéro de site est rempli, absente sinon', () => {
   for (const p of ['', 'v1/str-1-04/', 'v2/str-1-04/', 'en/']) {
     assert.equal(readFileSync(`dist/${p}index.html`, 'utf8').includes('matomo.php'), SITE_MATOMO !== null, p);
   }
