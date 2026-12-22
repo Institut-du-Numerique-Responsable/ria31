@@ -7,9 +7,15 @@ tableOfContents: false
 
 Le groupe de travail IA de l'INR écrit le référentiel. Merci à toutes les personnes qui relisent, corrigent, traduisent et construisent ce site.
 
-## Site et publication
+## Merci à
 
-- [gridboy](https://github.com/gridboy)
+- Denis Didier
+- Fabien Abrikh
+- Regis Dedoux
+- Dylan Sautreau
+- Geraldine Bailleul
+- Florence Amardeih
+- Guillaume Gallon
 
 ## Votre nom ici
 
