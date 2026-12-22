@@ -42,6 +42,8 @@ L'INR détaille ses autres traitements dans [ses mentions légales](https://inst
 
 Les textes du référentiel sont sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) : citez l'INR et partagez vos adaptations sous la même licence. Les logos de l'INR et de l'ISIT et les icônes des Nations Unies n'en font pas partie.
 
+Le code du site est sous [licence publique de l'Union européenne (EUPL) 1.2](https://github.com/Institut-du-Numerique-Responsable/ria31/blob/main/LICENSE.fr.txt).
+
 ## Accessibilité
 
 Personne n'a encore réalisé d'audit RGAA de ce site. Si une page vous pose une difficulté, écrivez à [contact@institutnr.org](mailto:contact@institutnr.org).

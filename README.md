@@ -61,4 +61,8 @@ CIBLE=inr_guide_IA/html sh scripts/deployer.sh --appliquer  # envoi réel
 
 ## Licence
 
-Les textes du référentiel sont sous licence [CC BY-SA 4.0](LICENSE-CONTENUS.txt), © Institut du Numérique Responsable. Les logos INR et ISIT et les icônes ODD de l'ONU n'en font pas partie. L'INR doit encore choisir la licence du code.
+© 2026 Institut du Numérique Responsable.
+
+- **Code** : sous licence EUPL, version 1.2 ([texte français](LICENSE.fr.txt), [texte anglais](LICENSE)). Il couvre `src/components/`, `src/lib/`, `src/pages/`, `scripts/`, `tests/` et les fichiers de configuration. Vous pouvez l'utiliser, le modifier et le redistribuer. Si vous diffusez une version modifiée, gardez cette licence, ou une licence compatible de son appendice si vous combinez le code avec une autre œuvre, et donnez accès au code source.
+- **Textes et données du référentiel** : sous licence [CC BY-SA 4.0](LICENSE-CONTENUS.txt). Ils se trouvent dans `src/content/` et `docs/`.
+- **Logos INR et ISIT, icônes ODD de l'ONU** : exclus de ces deux licences.
