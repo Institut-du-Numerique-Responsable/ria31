@@ -7,7 +7,7 @@ tableOfContents: false
 
 ## Qu'est-ce que le RIA31 ?
 
-Le RIA31 est le référentiel d'IA éthique et responsable de l'Institut du Numérique Responsable (INR). Il réunit 41 critères répartis en cinq familles : stratégie, cadrage projet, expérience utilisateur, interface utilisateur et socle technologique. Chaque critère pose une question, explique pourquoi elle compte et indique comment la vérifier.
+Le RIA31 est le référentiel d'[IA éthique et responsable](https://fr.wiki.isit-europe.org/nr/IA_Responsable) de l'Institut du Numérique Responsable (INR). Il réunit 41 critères répartis en cinq familles : stratégie, cadrage projet, expérience utilisateur, interface utilisateur et socle technologique. Chaque critère pose une question, explique pourquoi elle compte et indique comment la vérifier.
 
 ## Pourquoi s'appelle-t-il RIA31 s'il compte 41 critères ?
 
@@ -23,7 +23,7 @@ Choisissez votre métier sur la [page d'accueil](/), puis ouvrez les critères p
 
 ## Le RIA31 prouve-t-il la conformité à l'AI Act ?
 
-Non. Le RIA31 est un référentiel volontaire. Il ne remplace ni le règlement européen sur l'IA, ni un avis juridique. Dans la V1, 10 critères portent la mention d'un lien avec ce règlement, pour vous aider à repérer les sujets communs.
+Non. Le RIA31 est un référentiel volontaire. Il ne remplace ni le [règlement européen sur l'IA](https://fr.wiki.isit-europe.org/nr/AI_Act), ni un avis juridique. Dans la V1, 10 critères portent la mention d'un lien avec ce règlement, pour vous aider à repérer les sujets communs.
 
 ## Quelle différence avec le GR491 et le RGESN ?
 
@@ -31,7 +31,7 @@ Le [GR491](https://gr491.isit-europe.org) est le guide de l'INR pour concevoir t
 
 ## Le RIA31 couvre-t-il l'IA générative ?
 
-Oui. La méthode adresse tous les types de services d'IA. Certains critères visent l'IA générative, comme [chercher une alternative à l'IA générative](/v1/str-1-03-1-bis/) ou [marquer les contenus produits par une IA](/v1/frt-1-04/).
+Oui. La méthode adresse tous les types de services d'IA. Certains critères visent l'[IA générative](https://fr.wiki.isit-europe.org/nr/IA_g%C3%A9n%C3%A9rative), comme [chercher une alternative à l'IA générative](/v1/str-1-03-1-bis/) ou [marquer les contenus produits par une IA](/v1/frt-1-04/).
 
 ## Le RIA31 est-il gratuit ?
 
