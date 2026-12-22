@@ -73,6 +73,211 @@ Le 22 décembre 2026. La V2 demandait de définir des critères de sécurité, s
 - **À valider** : tout le texte est nouveau. L'ANSSI n'a pas relu ces critères.
 - **À compléter** : difficulté, fréquence de vérification, impacts et ODD.
 
+## Famille Stratégie en langage simple
+
+Le 22 décembre 2026. Nous avons réécrit quinze fiches : question, pourquoi, exemple et, sauf pour STR-6.07 et STR-6.08, test. Nous avons aussi simplifié les questions par thème, les indicateurs et les limites de 31 fiches. Les exemples sont inventés.
+
+| Fiche | Avant | Après |
+|---|---|---|
+| [STR-1.01](/v2/str-1-01/) | Les Objectifs de développement durable (ODD) couverts sont-ils identifiés, et le service est-il en accord avec eux ? | Sait-on à quels ODD le service contribue, et vérifie-t-on qu'il n'en contredit aucun ? |
+| [STR-1.03.4](/v2/str-1-03-4/) | Lorsque le besoin d'IA est avéré, est-ce qu'une alternative à l'IA Generative est envisagée ? | A-t-on étudié une autre solution avant de choisir l'IA générative ? |
+| [STR-1.04](/v2/str-1-04/) | Une équipe pluridisciplinaire, multiculturelle et inclusive est-elle constituée ? | L'équipe du projet réunit-elle des métiers et des profils variés ? |
+| [STR-1.06](/v2/str-1-06/) | A t'on mis en place une red team (testeurs d'intrusion) pour étudier les comportements émergents et les effets inconnus des modèles ? | Des testeurs ont-ils cherché à faire déraper le modèle avant sa mise en service (« red team ») ? |
+| [STR-1.07](/v2/str-1-07/) | Une partie prenante externe impartiale est-elle mise à contribution pour évaluer la conformité à ce référentiel ? | Une personne extérieure et impartiale vérifie-t-elle que le projet respecte ce référentiel ? |
+| [STR-3.01](/v2/str-3-01/) | Les critères d'évaluation de la sensibilité sont-ils définis ? | A-t-on écrit ce qui rend une donnée ou un usage sensible ? |
+| [STR-3.02](/v2/str-3-02/) | Les critères d'évaluation de la sécurité sont-ils définis ? | A-t-on écrit les critères qui permettent de juger la sécurité du système d'IA ? |
+| [STR-6.01](/v2/str-6-01/) | La jurisprudence sur le droit du travail et l'IA évolue rapidement, suivez-vous avec une veille réglementaire dédié, ces évolutions ? | Suit-on les décisions de justice et les règles sur le travail et l'IA ? |
+| [STR-6.02](/v2/str-6-02/) | Les impacts sociotechniques internes de l'IA sont-ils pris en compte avec l'ensemble des parties prenantes ? | Étudie-t-on avec toutes les personnes concernées ce que l'IA change dans le travail ? |
+| [STR-6.03](/v2/str-6-03/) | Les RPS (Risques Psycho-Socio) liés à la mise en place du SIA ont été évalués au préalable du déploiement? ? | A-t-on évalué les risques psychosociaux avant de mettre l'IA en service ? |
+| [STR-6.04](/v2/str-6-04/) | Le déplacement / reclassement des activités prises en charge par le SIA est-il anticipé vers des activités plus valorisante pour les travailleurs ? | A-t-on prévu un travail intéressant pour les personnes dont l'IA reprend les tâches ? |
+| [STR-6.05](/v2/str-6-05/) | Les utilisateurs disposent-ils d'un système d'alerte anonyme et sécurisé en cas d'atteinte aux droits fondamentaux ? | Peut-on signaler, de façon anonyme et sûre, une IA qui porte atteinte aux droits fondamentaux ? |
+| [STR-6.06](/v2/str-6-06/) | Avez vous communiqué et mis à jour le GPEC suite à l'impact de la mise en place de l'IA ? | A-t-on mis à jour la gestion des emplois et des compétences (GPEC) après l'arrivée de l'IA ? |
+| [STR-6.07](/v2/str-6-07/) | Avez-vous des formations adaptées à chaque profil type " manager augmenté" ? | Chaque profil a-t-il une formation à l'IA adaptée à son travail ? |
+| [STR-6.08](/v2/str-6-08/) | Vous assurez vous que la gestion des risques est assuré en conformité avec les résultats de la veille réglementaire de l'IA tout au long du projet? | Met-on à jour les risques du projet quand la réglementation sur l'IA change ? |
+
+**Lignes retirées**, car copiées d'une autre fiche sans rapport avec la question : les limites de [STR-1.03.2](/v2/str-1-03-2/), [STR-1.03.3](/v2/str-1-03-3/), [STR-5.02](/v2/str-5-02/) et [STR-5.03](/v2/str-5-03/), et l'indicateur de [STR-5.03](/v2/str-5-03/).
+
+<details>
+<summary>Textes d'origine de la famille Stratégie</summary>
+
+### STR-1.01
+
+- **Pourquoi** : Nécessité de développer des services IA utiles et non futiles La légitimité de la mise en place d'un système d'IA doit pouvoir être remise en cause si la valeur métier est trop faible vs les risques
+- **Comment tester** : Justifier l'ODD / SDG mis en oeuvre par l'IA. Est-ce que l'objet du service IA ne va pas à l'encontre des ODD ? Combien cette IA couvrent elle d'ODD sur les 17 ?
+- **Questions par thème** : **Utilité :** Le besoin adressé par le projet est-il au moins aligné avec un ODD, sans contrevenir à aucun ? **Green IT :** L'impact environnemental du SIA a t il été évalué ( bilan carbone , Analyse de Cycle de Vie...) et Répond-t-il notamment à l'ODD n° 13
+- **Indicateurs** : Liste du/des ODD mis en œuvre / les 17 ODDs
+- **Limites** : Pas de pondérations entre ODD. Conserver l'équilibre entre les 3 P
+
+### STR-1.02.1
+
+- **Questions par thème** : **Sécurité :** Le niveau de prévention des risques n'accelère t-il pas la mise en obsolence trop rapide du service ? **Green IT :** Avez vous anticpé la manière dont vous alliez gérer la fin de vie de cette solution et des équipements IT/ Infrastructures nécessaires associés ? **Green IT :** Pourriez vous communiquer en toute transparence sur la durabilité de votre solution ( le cas échéant) ?
+- **Indicateurs** : OUI/NON
+- **Limites** : Ce critère est évolutif, évolution de la mesure de dette technique, obsolescence des équipements utilisés
+
+### STR-1.02.2
+
+- **Questions par thème** : **Sécurité :** Les garanties de pouvoir récupérer les données à tout moment sont établies, ainsi que la capacité à changer de fournisseur (réversibilité) **Sécurité :** Les risques de transférabilité des développements ont-ils été analysés ? **Explicabilité :** Les développements sont-ils documentés pour permettre l'explicabilité des applications dans lesquels ils seront transférés ?
+
+### STR-1.03.1
+
+- **Questions par thème** : **Utilité :** L'utilité du projet a t il été validé par une commission ou la Direction générale et un panel représentatif d'utilisateurs potentiels ?
+- **Indicateurs** : OUI/NON
+- **Limites** : certaines IA futiles répondent à un besoin client / marché
+
+### STR-1.03.2
+
+- **Questions par thème** : **Utilité :** Peut-on traiter le sujet avec une méthode alternative à l'IA ?
+- **Indicateurs** : OUI/NON
+- **Limites** : certaines IA futiles répondent à un besoin client / marché
+
+### STR-1.03.3
+
+- **Questions par thème** : **Utilité :** Est ce que le besoin peut être adressé par des choix techniques (modèles...) les plus frugaux possibles ? **Green IT :** Un benchmark a été réalisé pour identifier la solution la moins énérgivore / qui répond le plus aux exigences du RGESN ?
+- **Indicateurs** : OUI/NON
+- **Limites** : certaines IA futiles répondent à un besoin client / marché
+
+### STR-1.03.4
+
+- **Pourquoi** : N'y a t'il pas d'autres alternatives qui répondent au besoin client ( statistiques? ) moins énergivores ?
+- **Comment tester** : Grille d'alternatives pour chaque besoin et argumentaire
+- **Questions par thème** : **Utilité :** Une étude a t elle été réalisée pour valider que l'IA Générative est la seule solution pour répondre au besoin ? **Green IT :** Une étude a été réalisée identifier la solution IA non générative moins consomatrice et necessitant moins de ressources physiques ?
+- **Indicateurs** : OUI/NON
+- **Limites** : Les métiers peuvent avoir l'IA generative comme objectif sans connaître les autres alternatives disponibles
+
+### STR-1.04
+
+- **Pourquoi** : Une équipe inclusive et multidisciplinaire est-elle en place pour participer à atténuer les biais dans le développement du modèle, notamment les biais inconscients, les réglementations, les bonnes pratiques et prendre en compte des enjeux multiples ?
+- **Comment tester** : Un noyau de profils incontournables est présent : Juriste, RSE/NR, Data scientist.
+- **Questions par thème** : **Socio-éthique :** avez-vous mis en place un comité pluridisciplinaire (incluant par exemple des experts en éthique, en sociologie, en droit, ou en environnement) pour accompagner les réflexions sur les impacts socio-éthiques de l’IA ?
+- **Indicateurs** : Nombre de profils affectés / Nombre de profils identifiés
+- **Limites** : Difficulté d'identification des profils, portée des décisions de l'équipe (légitimité)
+
+### STR-1.05.1
+
+- **Questions par thème** : **Utilité :** Le comité éthique et environnemental qui suit le projet sur toute sa durée de vie est-il doté d'un pouvoir d'alerte ? **Conformité réglementaire :** Est-ce que toute communication mettant en valeur les impacts environnementaux positifs du projet est conforme à la directive européenne "Green Claim"?
+
+### STR-1.05.2
+
+- **Questions par thème** : **Utilité :** Est ce qu 'un suivi de la solution est mis en place afin de s'assurer que l'évolution des besoins dans le temps reste aligné avec les principes éthiques et déontologiques ? **Socio-éthique :** Les pratiques suivies garantissent-elles que l’IA respecte les principes de justice, d’équité, d’inclusion et de non-discrimination ?
+
+### STR-1.05.3
+
+- **Questions par thème** : **Conformité réglementaire :** Les référents sont-ils impliqués dans le suivi de la conformité aux régulations (RGPD, IA Act, normes sectorielles) et à la législation applicable ? **Socio-éthique :** La gouvernance RSE, avec ces référents, assure-t-elle la prise en compte des impacts sociaux et éthiques des projets IA (équité, inclusion, non-discrimination) ?
+
+### STR-1.06
+
+- **Pourquoi** : Les modèles IA peuvent produire des sorties potentiellement dangereuses prenant différentes formes, par exemple des discours de haine. Avant la diffusion d’un modèle dd'entrainement d'une IA, ses concepteurs doivent mener des études et des recherches sur ses comportements émergents, éventuellement en faisant appel à une équipe indépendante pour mener des tests arbitraires (« Red team »). Les résultats de ces tests doivent être rendus publics en même temps que la diffusion du modèle
+- **Comment tester** : Constitution de la red team et mandat
+- **Questions par thème** : **Sécurité :** Existe-t-il un dispositif de cybersécurité permettant de détecter les dérives potentielles du modèle ? **Socio-éthique :** Existe-il un dispositif de vigilence permettant d'informer les utilisateurs des potentielles dérives du modèle ?
+- **Indicateurs** : Nombre de profils affectés / Nombre de profils identifiés
+- **Limites** : Difficulté d'identification des profils, portée des décisions de l'équipe (légitimité)
+
+### STR-1.07
+
+- **Pourquoi** : Est-ce que les membres du projet sont les plus à même de jauger les conformités ?
+- **Comment tester** : Quelle personne est en charge de l'évaluation
+- **Questions par thème** : **Green IT :** Le projet bénéficie-t-il d’une expertise externe pour évaluer les risques environnementaux du projet ? **Socio-éthique :** Le projet bénéficie-t-il d’une expertise externe pour évaluer les enjeux socio-éthiques du projet ?
+- **Indicateurs** : OUI/NON
+
+### STR-2.01.1
+
+- **Questions par thème** : **Conformité réglementaire :** Toutes les obligations demandées par le DATA ACT (UE) 2023/2854 sont elles entièrement mises en place ?
+- **Indicateurs** : OUI/NON
+- **Limites** : Difficulté d'appréhension du cycle de vie complet, espace de souveraineté
+
+### STR-2.01.2
+
+- **Questions par thème** : **Socio-éthique :** les utilisateurs sont-ils informés des risques de sécurité relatifs au traitement de données ?
+- **Indicateurs** : OUI/NON
+- **Limites** : Difficulté d'appréhension du cycle de vie complet, espace de souveraineté
+
+### STR-3.01
+
+- **Questions par thème** : **Utilité :** Les critères d'évaluation de la sensibilité définis sont-ils adaptés à la nature du service rendu par le système d'IA et opérationnellement utilisables par les équipes projet ? **Conformité réglementaire :** Les critères d'évaluation de la sensibilité définis sont-ils alignés avec les catégories réglementaires de données sensibles du RGPD et les niveaux de risque de l'IA Act, et cette qualification est-elle documentée ?
+
+### STR-3.02
+
+- **Questions par thème** : **Sécurité :** Les critères d'évaluation de la sécurité couvrent-ils explicitement la confidentialité, l'intégrité et la disponibilité des données, des modèles et des résultats produits par le système d'IA ?
+
+### STR-4.01
+
+- **Questions par thème** : **Utilité :** La gouvernance IA multi-parties est-elle systématiquement sollicitée dès les phases d'expérimentation de tout système d'IA, produisant des décisions documentées qui orientent effectivement les choix du projet ? **Explicabilité :** Les décisions et avis rendus par la gouvernance IA multi-parties sont-ils documentés, tracés et restitués de manière compréhensible aux équipes projet dès les phases d'expérimentation ? **Socio-éthique :** La gouvernance IA multi-parties inclut-elle des représentants des utilisateurs finaux et des parties prenantes extérieures aux équipes techniques, garantissant la diversité des perspectives et la légitimité sociale des décisions prises dès les phases d'expérimentation ?
+- **Indicateurs** : Disponibilité de la charte et règles
+- **Limites** : Basé sur une démarche volontaire des acteurs de souscrire à la proposition
+
+### STR-4.02
+
+- **Questions par thème** : **Sécurité :** Le processus de contrôle et de surveillance du Shadow AI permet-il de détecter les usages d'IA non encadrés présentant des risques pour la sécurité des données et des systèmes de l'organisation, et de déclencher des mesures correctives adaptées ? **Explicabilité :** Le processus de contrôle du Shadow AI produit-il une cartographie lisible et maintenue à jour de l'ensemble des systèmes d'IA utilisés dans l'organisation, permettant d'identifier clairement les usages non encadrés ?
+- **Indicateurs** : Disponibilité de la charte et règles
+- **Limites** : Basé sur une démarche volontaire des acteurs de souscrire à la proposition
+
+### STR-4.03
+
+- **Questions par thème** : **Conformité réglementaire :** La gouvernance IA garantit-elle la conformité des usages de l'IA aux réglementations en vigueur, notamment l'IA Act et le RGPD, en intégrant une veille réglementaire active permettant de mettre à jour le cadre d'encadrement en fonction des évolutions législatives ?
+- **Indicateurs** : Disponibilité de la charte et règles
+- **Limites** : Basé sur une démarche volontaire des acteurs de souscrire à la proposition
+
+### STR-5.01
+
+- **Questions par thème** : **Explicabilité :** La charte IA est-elle rédigée dans un langage clair et non ambigu, accessible à l'ensemble des collaborateurs concernés, avec une justification compréhensible des restrictions et du cadre d'usage définis ? **Apprentissage :** La charte IA définit-elle un cadre et des restrictions spécifiques aux phases d'apprentissage et d'expérimentation, notamment concernant les données utilisables pour l'entraînement des modèles et le périmètre des expérimentations autorisées ? **Socio-éthique :** La charte IA a-t-elle été élaborée en concertation avec les représentants des collaborateurs et parties prenantes concernées, et est-elle diffusée de manière à garantir l'adhésion collective aux restrictions et au cadre d'usage définis ?
+- **Indicateurs** : Tracabilité des sollicitations, nombre d'inférence
+- **Limites** : Limiter les cas d'IA à certains usages peut être perçu comme clivant si certains collaborateurs sont exclus de l'usage massif des systèmes d'IA
+
+### STR-5.02
+
+- **Questions par thème** : **Utilité :** Les objectifs à atteindre par le système d'IA sont-ils formalisés sous forme d'indicateurs mesurables, partagés et compris par l'ensemble des parties prenantes métier et techniques du projet ? **Green IT :** Les objectifs formalisés du système d'IA intègrent-ils des cibles environnementales explicites, définissant un niveau d'empreinte écologique acceptable et équilibrant performance attendue et sobriété des ressources consommées ? **Conformité réglementaire :** Les objectifs formalisés du système d'IA sont-ils documentés et conformes aux finalités déclarées au regard du RGPD et aux exigences de documentation de l'IA Act, garantissant que le système ne sera pas utilisé à des fins non prévues ou non conformes ?
+- **Indicateurs** : Tracabilité des sollicitations, nombre d'inférence
+- **Limites** : Limiter les cas d'IA à certains usages peut être perçu comme clivant si certains collaborateurs sont exclus de l'usage massif des systèmes d'IA
+
+### STR-5.03
+
+- **Questions par thème** : **Sécurité :** Les risques sécuritaires résiduels du système d'IA et la chaîne de responsabilité en cas d'incident sont-ils clairement définis, documentés et portés à la connaissance de l'ensemble des acteurs concernés par son utilisation ? **Conformité réglementaire :** La documentation des risques et responsabilités liés au système d'IA satisfait-elle aux obligations de transparence et d'information imposées par l'IA Act et le RGPD, avec une traçabilité attestant que cette information a bien été diffusée aux parties concernées ?
+- **Indicateurs** : Tracabilité des sollicitations, nombre d'inférence
+- **Limites** : Limiter les cas d'IA à certains usages peut être perçu comme clivant si certains collaborateurs sont exclus de l'usage massif des systèmes d'IA
+
+### STR-6.01
+
+- **Questions par thème** : **Utilité :** Une veille réglementaire dédiée aux évolutions de la jurisprudence sur le droit du travail et l'IA est-elle en place et produit-elle des recommandations opérationnelles régulièrement intégrées dans les pratiques du projet ? **Socio-éthique :** Les évolutions jurisprudentielles identifiées par la veille réglementaire sont-elles partagées avec les représentants du personnel et les parties prenantes sociales, afin de garantir la protection effective des droits des travailleurs impactés par le système d'IA ?
+
+### STR-6.02
+
+- **Questions par thème** : **Utilité :** Les impacts socio-techniques de la mise en place du système d'IA ont-ils été analysés avec l'ensemble des parties prenantes concernées, produisant des actions concrètes visant à garantir l'adhésion collective et la réussite de la transformation organisationnelle ? **Socio-éthique :** Un dialogue social structuré a-t-il été instauré avec l'ensemble des parties prenantes, y compris les instances représentatives du personnel, pour identifier et traiter équitablement les impacts socio-techniques de la mise en place du système d'IA sur l'ensemble des catégories de travailleurs concernées ?
+
+### STR-6.03
+
+- **Questions par thème** : **Utilité :** Une évaluation des risques psycho-sociaux liés à la mise en place du système d'IA a-t-elle été réalisée préalablement au déploiement, produisant des mesures préventives concrètes et ciblées pour les situations et populations à risque identifiées ? **Conformité réglementaire :** L'évaluation des RPS liés au système d'IA a-t-elle été intégrée au Document Unique d'Évaluation des Risques Professionnels (DUERP), réalisée en conformité avec les obligations du Code du travail et documentée de manière traçable avant le déploiement ? **Socio-éthique :** Les travailleurs concernés et leurs représentants ont-ils été associés à l'évaluation des RPS liés au système d'IA, dans une démarche participative garantissant que l'ensemble des impacts sur la qualité de vie au travail sont identifiés et traités de manière équitable ?
+
+### STR-6.04
+
+- **Questions par thème** : **Socio-éthique :** Le plan de reclassement vers des activités plus valorisantes a-t-il été co-construit avec les travailleurs concernés et leurs représentants, en garantissant l'équité des transitions et la préservation de la dignité et de l'épanouissement professionnel de chaque personne impactée par le système d'IA ?
+
+### STR-6.05
+
+- **Questions par thème** : **Socio-éthique :** Le système de remontée d'alerte est-il conçu et promu de manière à être accessible à l'ensemble des profils d'utilisateurs, y compris les plus vulnérables, en instaurant une culture organisationnelle qui valorise l'alerte éthique comme acte de responsabilité collective ?
+
+### STR-6.06
+
+- **Pourquoi** : choix de l'organisation avec négociations syndicales d'utiliser l'IA ou pas Réallocation du temps gagné par l"utilisation des agents Risques sociaux de gouvernance Risques de conformité réglementaire
+- **Comment tester** : MAJ GPEC MAJ Tableau de gestion des risques MAJ doc unique
+- **Questions par thème** : **Socio-éthique :** La mise à jour et la communication de la GPEC ont-elles été conduites dans le cadre d'un dialogue social ouvert avec l'ensemble des parties prenantes, garantissant l'équité des transitions professionnelles induites par le système d'IA pour tous les profils de travailleurs concernés ?
+- **Indicateurs** : gestion des risques : scoring criticité
+- **Limites** : Dépend de la taille et Culture organisation
+
+### STR-6.07
+
+- **Pourquoi** : choix de l'organisation avec négociations syndicales d'utiliser l'IA ou pas Réallocation du temps gagné par l"utilisation des agents Risques sociaux de gouvernance Risques de conformité réglementaire
+- **Questions par thème** : **Conformité réglementaire :** Les formations adaptées à chaque profil type satisfont-elles aux obligations de formation imposées par l'IA Act pour les utilisateurs de systèmes d'IA, et leur réalisation est-elle documentée et traçable pour chaque collaborateur concerné ? **Socio-éthique :** Les formations adaptées à chaque profil type sont-elles accessibles de manière équitable à l'ensemble des collaborateurs concernés, y compris les profils les moins à l'aise avec les outils numériques, afin de prévenir toute forme de fracture numérique interne liée au déploiement du système d'IA ?
+- **Limites** : Dépend de la taille et Culture organisation
+
+### STR-6.08
+
+- **Pourquoi** : choix de l'organisation avec négociations syndicales d'utiliser l'IA ou pas Réallocation du temps gagné par l"utilisation des agents Risques sociaux de gouvernance Risques de conformité réglementaire
+- **Questions par thème** : **Sécurité :** La gestion des risques sécuritaires du système d'IA est-elle ajustée en temps utile à chaque évolution réglementaire significative identifiée par la veille, avec une mise à jour documentée des mesures de sécurité et des seuils de risque acceptables ? **Green IT :** La veille réglementaire intègre-t-elle le suivi des évolutions des normes et exigences environnementales applicables au système d'IA, et la gestion des risques est-elle mise à jour en conséquence pour garantir la conformité écologique continue du projet ? **Conformité réglementaire :** La gestion des risques du projet IA fait-elle l'objet d'audits de conformité périodiques intégrant les dernières évolutions réglementaires identifiées par la veille, produisant une documentation traçable attestant de la conformité continue du projet aux exigences de l'IA Act et du RGPD ?
+- **Indicateurs** : gestion des risques : scoring criticité
+- **Limites** : Dépend de la taille et Culture organisation
+
+</details>
+
 ## Doublons retirés dans onze groupes
 
 Le 22 décembre 2026. Dans le classeur, plusieurs fiches partageaient le même pourquoi, le même test ou le même cas d'usage. Chacune a maintenant les siens, avec un exemple. La V2 passe de 84 à 82 critères.
