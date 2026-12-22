@@ -77,6 +77,8 @@ Le 22 décembre 2026. La V2 demandait de définir des critères de sécurité, s
 
 Le 22 décembre 2026. Dans le classeur, plusieurs fiches partageaient le même pourquoi, le même test ou le même cas d'usage. Chacune a maintenant les siens, avec un exemple. La V2 passe de 84 à 82 critères.
 
+Nous avons inventé les exemples à partir de situations de travail courantes. Nous avons aussi réécrit ceux de STR-3.03 à STR-3.07, BCK-5.02 et CAD-6.05. Vous avez vécu un cas semblable ? [Proposez-le](/contribuer/), sans nom ni détail qui identifie quelqu'un.
+
 **Deux fiches fusionnées**, car elles posaient la même question qu'une autre. Leur numéro ne resservira pas.
 
 | Fiche retirée | Question | Fusionnée dans |
