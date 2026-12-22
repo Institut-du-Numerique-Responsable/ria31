@@ -7,7 +7,7 @@ const lire = (p: string) => readFileSync(`dist/${p}/index.html`, 'utf8');
 const noms = (d: string, ext: string) => readdirSync(d).filter((f) => f.endsWith(ext)).map((f) => f.slice(0, -ext.length)).sort();
 
 test('nombre de critères et données appariées', () => {
-  for (const [v, n] of [['v1', 41], ['v2', 84]] as const) {
+  for (const [v, n] of [['v1', 41], ['v2', 82]] as const) {
     const fiches = noms(`src/content/docs/${v}`, '.md');
     assert.equal(fiches.length, n);
     assert.deepEqual(noms(`src/content/criteres/${v}`, '.yaml'), fiches);
@@ -15,7 +15,7 @@ test('nombre de critères et données appariées', () => {
 });
 test('codes uniques dans la V2', () => {
   const codes = noms('src/content/criteres/v2', '.yaml').map((f) => readFileSync(`src/content/criteres/v2/${f}.yaml`, 'utf8').split('\n')[0]);
-  assert.equal(new Set(codes).size, 84);
+  assert.equal(new Set(codes).size, 82);
 });
 test('fiche STR-1.04', () => {
   const h = lire('v2/str-1-04');
@@ -28,7 +28,7 @@ test('fiche anglaise non traduite : avertissement, texte français, libellés an
 });
 test('la version publiée ne propose pas de modification', () => assert.ok(!lire('v1/str-1-04').includes('edit/main')));
 test('les listes mènent à toutes les fiches', () => {
-  for (const [p, n] of [['v1', 41], ['v2', 84], ['en/v2', 84]] as const) {
+  for (const [p, n] of [['v1', 41], ['v2', 82], ['en/v2', 82]] as const) {
     const liens = [...lire(p).matchAll(/<li data-valeurs[^>]*>\s*<a href="([^"]+)"/g)].map((m) => m[1]);
     assert.equal(new Set(liens).size, n);
     for (const l of liens) assert.ok(existsSync(`dist${l}index.html`), l);

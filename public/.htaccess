@@ -48,6 +48,10 @@ RewriteCond %{QUERY_STRING} (?:^|&)famille=SOCLE_TECHNOLOGIQUE(?:&|$) [NC]
 RewriteRule ^(?:index\.php)?$ /v1/?famille=socle [L,R=301]
 RewriteRule ^index\.php$ /? [L,R=301]
 
+# Brouillons de la V2 fusionnés.
+RewriteRule ^(en/)?v2/str-1-02-3/?$ /$1v2/str-1-02-1/ [L,R=301]
+RewriteRule ^(en/)?v2/str-1-02-4/?$ /$1v2/str-1-02-2/ [L,R=301]
+
 Options -Indexes
 ErrorDocument 404 /404.html
 
