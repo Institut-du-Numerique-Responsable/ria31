@@ -3,6 +3,7 @@ import Odd from './Odd.astro';
 import { getEntry, render } from 'astro:content';
 import { termesPresents } from '../lib/glossaire.ts';
 import { referencesCitees } from '../lib/references.ts';
+import { adresseWiki, fichesCitees } from '../lib/wiki.ts';
 import { libelle, type Langue } from '../lib/vocabulaire.ts';
 import recommandations from '../data/recommandations.json';
 
@@ -29,6 +30,8 @@ const glossaire = critere ? (await render((await getEntry('docs', 'glossaire'))!
 const texte = `${route.entry.data.title}\n${route.entry.body ?? ''}`;
 const termes = termesPresents(texte, glossaire);
 const references = critere ? referencesCitees(`${texte}${critere.ia_act ? ' IA Act' : ''}${critere.afnor_spec ? ' AFNOR SPEC' : ''}`) : [];
+// Le wiki lié est en français : pas de lien depuis les fiches anglaises.
+const fiches = critere && langue === 'fr' ? fichesCitees(texte) : [];
 // Sommaire sans script pour les deux longues pages.
 const sommaire = ['methode', 'glossaire', 'faq', 'contribuer', 'journal-v2'].includes(id) ? (await render(route.entry)).headings.filter((h) => h.depth === 2) : [];
 ---
@@ -77,6 +80,12 @@ const sommaire = ['methode', 'glossaire', 'faq', 'contribuer', 'journal-v2'].inc
           <div class="large">
             <dt>{t('Dans le glossaire', 'In the glossary')}</dt>
             <dd class="termes">{termes.map(({ text, slug }) => <a href={`${p}/glossaire/#${slug}`}>{text}</a>)}</dd>
+          </div>
+        )}
+        {fiches.length > 0 && (
+          <div class="large">
+            <dt>Sur le Wiki de l’INR</dt>
+            <dd class="termes">{fiches.map(({ titre }) => <a href={adresseWiki(titre)}>{titre}</a>)}</dd>
           </div>
         )}
       </dl>
