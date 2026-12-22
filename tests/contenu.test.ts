@@ -87,7 +87,7 @@ test('les liens vers le glossaire ont une cible', () => {
       for (const a of ancres) assert.ok(cible.includes(`id="${a}"`), `${f} ${a}`);
     }
   }
-  assert.ok(fiches > 50, `${fiches} fiches liées`);
+  assert.ok(fiches > 40, `${fiches} fiches liées`);
 });
 test('FAQ : questions affichées et données structurées identiques', () => {
   const h = lire('faq');

@@ -278,6 +278,178 @@ Le 22 décembre 2026. Nous avons réécrit quinze fiches : question, pourquoi, e
 
 </details>
 
+## Famille Cadrage de projet en langage simple
+
+Le 22 décembre 2026. Nous avons réécrit 14 fiches : question, pourquoi, exemple et test. Nous avons aussi simplifié les questions par thème, les indicateurs et les limites de la famille. Les exemples sont inventés.
+
+| Fiche | Avant | Après |
+|---|---|---|
+| [CAD-1.01](/v2/cad-1-01/) | La sensibilisation et/ou formation des parties prenantes (y compris l'utilisateur) aux thématiques éthiques et environnementales est-elle déployée ? | Forme-t-on toutes les personnes concernées, utilisateurs compris, à l'éthique et à l'environnement ? |
+| [CAD-2.02](/v2/cad-2-02/) | A-t-on une documentation technique de conformité, à jour, pour les composants internes et ceux des fournisseurs ? | A-t-on une documentation technique à jour, pour nos composants et ceux des fournisseurs ? |
+| [CAD-2.03](/v2/cad-2-03/) | Les contrôles mis en oeuvre pour les modèles sont ils adaptés, pertinents et proportionnés aux risques pour éviter les excès de contrôle ? | Les limites imposées au modèle sont-elles à la mesure des risques ? |
+| [CAD-4.01](/v2/cad-4-01/) | Des normes, la réglementation et des grilles de bonnes pratiques servent-elles de référence ? | Vérifie-t-on le projet avec les normes, la loi et les bonnes pratiques ? |
+| [CAD-4.03](/v2/cad-4-03/) | Les exigences non fonctionnelles d'exploitabilité technique du service ont-elles été évaluées par rapport à l'objet du service ? | Les exigences techniques (disponibilité, temps de réponse, secours) correspondent-elles au besoin ? |
+| [CAD-4.04](/v2/cad-4-04/) | Pilote-t-on la performance environnementale et éthique du système d'IA tout au long de son cycle de vie ? | Suit-on des chiffres sur l'environnement et l'éthique pendant toute la vie du système ? |
+| [CAD-5.01](/v2/cad-5-01/) | Le modèle est-il susceptible de discriminer involontairement certains groupes ? | Vérifie-t-on que les réponses du modèle ne désavantagent pas certains groupes ? |
+| [CAD-6.01](/v2/cad-6-01/) | Les jeux de données du système d'IA sont-ils contrôlés pour détecter les biais ? | Contrôle-t-on les jeux de données pour y repérer les biais ? |
+| [CAD-6.02](/v2/cad-6-02/) | Les impacts environnementaux de l'hébergement et du stockage des données sont-ils documentés et suivis dans le temps ? | Suit-on dans le temps l'impact environnemental du stockage et de l'hébergement des données ? |
+| [CAD-6.03](/v2/cad-6-03/) | Les données obsolètes ou inutiles sont-elles tracées et supprimées ? | Repère-t-on les données inutiles ou trop anciennes pour les supprimer ? |
+| [CAD-6.04](/v2/cad-6-04/) | Utilisez-vous un jeu de données ciblé et adapté au besoin métier ? | Utilise-t-on seulement les données utiles au besoin du métier ? |
+| [CAD-8.01](/v2/cad-8-01/) | Le modèle évalué dans le POC est-il bien celui qui sera déployé en production ? | Le modèle mis en production est-il bien celui qu'on a testé ? |
+| [CAD-9.01](/v2/cad-9-01/) | Un référentiel des impacts environnementaux du projet d'IA est-il créé et maintenu ? | Un document unique rassemble-t-il les impacts environnementaux du projet ? |
+| [CAD-9.02](/v2/cad-9-02/) | Les modèles complexes sont-ils décomposés en modules plus petits et indépendants ? | Découpe-t-on les modèles complexes en parties plus petites et indépendantes ? |
+
+**Rubriques retirées**, car copiées d'une autre fiche, sans rapport avec la question ou remplacées par l'exemple : [CAD-2.02](/v2/cad-2-02/) (indicateurs), [CAD-2.02](/v2/cad-2-02/) (limites), [CAD-2.02](/v2/cad-2-02/) (cas d'usage), [CAD-6.02](/v2/cad-6-02/) (cas d'usage), [CAD-6.03](/v2/cad-6-03/) (indicateurs), [CAD-6.03](/v2/cad-6-03/) (limites), [CAD-6.03](/v2/cad-6-03/) (cas d'usage).
+
+<details>
+<summary>Textes d'origine de la famille Cadrage de projet</summary>
+
+### CAD-1.01
+
+- **Pourquoi** : Un plan de montée en compétence sur les sujets éthique et environnement est-il prévu et adapté pour chaque profil ?
+- **Comment tester** : Nombre de personnes formées aux thématiques éthiques et environnementales de l'IA et respect des objectifs d'acquisition de compétences ?
+- **Questions par thème** : **Green IT :** La sensibilisation ou la formation inclut-elle les impacts environnementaux des projets IA et des usages associés ? **Socio-éthique :** Ces actions contribuent-elles à renforcer l’éthique, l’équité, l’inclusion et la responsabilité sociale dans l’usage de l’IA ?
+- **Indicateurs** : Nombre de parties prenantes formées / nombre total des PP
+- **Limites** : Curseur de positionnement entre les besoins pour le projet et les connaissances réellement acquises
+- **Cas d'usage** : Des formations certifiantes sur le NR sont-elles déployées ? Exemple MOOC INR et certifications
+
+### CAD-2.01.1
+
+- **Questions par thème** : **Green IT :** La matrice prend-elle en compte les impacts environnementaux des systèmes IA pour orienter leur éligibilité et conformité ? **Conformité réglementaire :** La matrice est-elle alignée avec les exigences réglementaires de l’IA Act (2026) et permet-elle de vérifier facilement la conformité des systèmes IA ?
+- **Indicateurs** : Nombre de critères évalués et couverts / 7
+- **Limites** : Risques de conflits, arbitrage avec d'autres thèmes déjà en place comme la sécurité
+
+### CAD-2.01.2
+
+- **Questions par thème** : **Sécurité :** Ces pratiques permettent-elles de protéger les systèmes IA contre les risques, les usages malveillants et les violations de données ? **Explicabilité :** Les décisions et processus de l’IA peuvent-ils être expliqués de manière compréhensible aux utilisateurs et parties prenantes grâce à ces mesures ? **Apprentissage :** Ces aspects sont-ils pris en compte dès les phases de conception et d’apprentissage des modèles pour garantir l’éthique, l’équité et la robustesse des systèmes ? **Socio-éthique :** Ces pratiques garantissent-elles le respect des valeurs sociales et éthiques fondamentales (inclusion, non-discrimination, équité, responsabilité) ?
+- **Indicateurs** : Nombre de critères évalués et couverts / 7
+- **Limites** : Risques de conflits, arbitrage avec d'autres thèmes déjà en place comme la sécurité
+
+### CAD-2.02
+
+- **Pourquoi** : Nécessité de transparence tout au long du cycle de vie
+- **Comment tester** : La documentation techniques de conformité tout au long du cycle de vie est elle fourni et mis à jour par le fournisseur? Le degré d'exactitude et les critères de mesure de l'exactitude ont ils été communiqués aux utilisateurs? Un enregistrement automatique des événements (journaux) pendant le fonctionnement de ces systèmes est il en place ?
+- **Questions par thème** : **Sécurité :** La documentation inclut-elle les mesures permettant d’identifier, de prévenir et de corriger les risques liés aux systèmes IA, qu’ils soient internes ou externes ? **Green IT :** La documentation prend-elle en compte les impacts environnementaux des données, des modèles et des composants utilisés dans le système IA ? **Explicabilité :** La documentation permet-elle de comprendre clairement les décisions, limites, capacités et processus des modèles IA aux parties prenantes internes et externes ? **Apprentissage :** La documentation couvre-t-elle les méthodes et validations utilisées lors de l’apprentissage des modèles pour assurer leur qualité, leur éthique et leur robustesse ?
+- **Indicateurs** : Nombre de critères évalués et vérifiés / 7
+- **Limites** : Risques de conflits, arbitrage avec d'autres thèmes déjà en place comme la sécurité
+- **Cas d'usage** : Identification du risque technique pour évaluer le risque projet
+
+### CAD-2.03
+
+- **Pourquoi** : Les limitations des modèles mises en œuvre par les concepteurs doivent rester raisonnables et proportionnelles aux risques avérés dans le respect des finalités souhaitées et des fonctionnalités utiles des modèles. Les concepteurs doivent veiller à ne pas altérer le langage généré au-delà du nécessaire en particulier pour des raisons réglementaires ou idéologiques
+- **Comment tester** : Y a t'il une évaluation des risques et des moyens de controle des risques mis en place ? Les controles mise en oeuvre pour les modèles sont ils raisonnables et proportionnés aux risques ?
+- **Questions par thème** : **Sécurité :** Ces contrôles permettent-ils d’identifier et de prévenir les risques liés à la sécurité et aux usages des modèles IA de manière efficace ? **Explicabilité :** Les contrôles appliqués permettent-ils de clarifier les décisions, les limites et les résultats des modèles aux parties prenantes ? **Socio-éthique :** Les contrôles contribuent-ils à assurer que les modèles respectent les principes éthiques, l’équité et l’inclusion, tout en évitant des surcontrôles inutiles ?
+- **Limites** : Risques de conflits, arbitrage avec d'autres thèmes déjà en place comme la sécurité
+
+### CAD-3.01.1
+
+- **Questions par thème** : **Sécurité :** Le cycle de vie inclut-il des mesures pour identifier et gérer les risques liés à la sécurité à chaque étape du projet ? **Green IT :** Les étapes du cycle de vie intègrent-elles l’évaluation et la réduction de l’impact environnemental des données, modèles et infrastructures ?
+- **Limites** : Capacité à accompagner tous les projets, et la difficulté de mesure sur l'ensemble du cycle de vie des projets et la totalité des projets.
+
+### CAD-3.01.2
+
+- **Questions par thème** : **Green IT :** L’impact environnemental des processus unitaires est-il évalué et des actions concrètes sont-elles mises en œuvre pour le réduire ?
+- **Limites** : Capacité à accompagner tous les projets, et la difficulté de mesure sur l'ensemble du cycle de vie des projets et la totalité des projets.
+
+### CAD-3.01.3
+
+- **Questions par thème** : **Green IT :** Les limites environnementales de chaque étape sont-elles clairement définies pour réduire l’impact écologique des données, modèles et infrastructures ? **Conformité réglementaire :** Les risques et limites prennent-ils en compte les exigences légales et réglementaires (RGPD, IA Act, normes sectorielles) à chaque étape du projet ? **Socio-éthique :** La définition des risques éthiques garantit-elle que les projets respectent les principes de justice, d’équité, d’inclusion et de responsabilité sociale ?
+- **Limites** : Capacité à accompagner tous les projets, et la difficulté de mesure sur l'ensemble du cycle de vie des projets et la totalité des projets.
+
+### CAD-4.01
+
+- **Pourquoi** : L'IA déployée répond-t-elle à des référentiels normatifs ?
+- **Comment tester** : Une checklist est-elle disponible pour couvrir l'ensemble des éléments normatifs pour une IA éthique et responsable ?
+- **Questions par thème** : **Green IT :** L'environnement technique cible a t'il été conçu dans une démarche de réduction de son impact environnemental conformément à l'AFNOR Spec 2024 ? **Conformité réglementaire :** Le niveau de risque du SIA est-il qualifié au regard de l'AI Act ?
+- **Indicateurs** : Nombre d'entrée de checklist validé / Nombre d'éléments de la checklist
+- **Limites** : Pas de limite si la conformité est assurée by design. Sinon pas très applicable pour les prototypes et R&D avancés mais devraient être réintégrée dans la version déployée en production à destination des utilisateurs finaux.
+
+### CAD-4.02.1
+
+- **Questions par thème** : **Explicabilité :** Dispose t'on d'un document décrivant la fonctionnalité des outils du projet ? **Socio-éthique :** les outils cibles ont-ils été sélectionnés selon des critèrres NR/RSE notamment ?
+- **Indicateurs** : OUI/NON
+
+### CAD-4.02.2
+
+- **Questions par thème** : **Green IT :** une veille NR permet-elle de challenger l' impact environnemental des outils en place ? **Explicabilité :** Dispose t'on des documents techniques à jour sur les outils du projet ?
+- **Indicateurs** : OUI/NON
+
+### CAD-4.03
+
+- **Pourquoi** : Les exigences non fonctionnelles (connues sous l'acronyme NFR) sont des exigences qui ne concernent pas directement les fonctionnalités métier, Mais les caractéristiques globales du système. Elles peuvent impliquer des injonctions qui peuvent paraître contradictoires avec la sobriété d'où l'importance dès les adresser le plus en amont possible du projet dans une approche économie de la fonctionnalité. Disponibilité : garantir les niveaux de service requis. Fiabilité : robustesse et continuité des processus. Scalabilité : capacité à absorber des volumes actuels et futurs. Sécurité : mesures et contrôles pour réduire les risques Maintenabilité / Opérabilité : facilité de gestion et d'exploitation. Secours informatique : Notion de RTO et RPO (recovery time objective) et (Recovery point objective) Performance : temps de réponse, débit, volumétrie. Conformité : respect des normes (pris en compte dans un critère par ailleurs) \&lt;/SGU\>
+- **Questions par thème** : **Green IT :** Les exigences non fonctionnelles du système d'IA ont-elles été évaluées pour limiter la consommation de ressources (calcul, mémoire, énergie) au strict nécessaire au regard de l'objet du service ? **Explicabilité :** Les exigences non fonctionnelles du système d'IA prévoient-elles des mécanismes d'observabilité et de traçabilité permettant d'expliquer son comportement technique aux équipes en charge de son exploitation ?
+
+### CAD-4.04
+
+- **Questions par thème** : **Green IT :** Des métriques environnementales quantifiées (consommation énergétique, empreinte carbone, ressources matérielles) sont-elles collectées et suivies sur l'ensemble du cycle de vie du système d'IA dans une logique d'amélioration continue ? **Socio-éthique :** Le dispositif de cadrage et de pilotage de la performance environnementale et éthique du système d'IA associe-t-il les parties prenantes internes et externes concernées, dans une logique de responsabilité collective et de transparence sociétale ?
+
+### CAD-5.01
+
+- **Comment tester** : Rapport de détection de biais sur les sorties du modèle.
+- **Questions par thème** : **Explicabilité :** Le système d'IA est-il capable d'identifier et d'expliquer de manière transparente et compréhensible les sources de discrimination involontaire potentielle dans les résultats qu'il produit ? **Socio-éthique :** Des représentants des groupes susceptibles d'être involontairement discriminés par le modèle ont-ils été associés à sa conception et à son évaluation, afin d'anticiper et de réduire les impacts systémiques sur ces populations ?
+- **Indicateurs** : % de projets IA ayant un audit biais / total projets IA
+- **Limites** : Peut nécessiter des outils ou consultants externes pour certaines discriminations indirectes.
+
+### CAD-6.01
+
+- **Comment tester** : Rapport de détection de biais sur les jeux de données.
+- **Indicateurs** : % de projets IA dont les jeux de données ont eu un audit de biais / total projets IA
+- **Limites** : Peut nécessiter des outils ou consultants externes pour certaines discriminations indirectes.
+
+### CAD-6.02
+
+- **Pourquoi** : Le RGESN insiste sur le suivi des impacts liés à l'hébergement en mettant en avant des indicateurs clés (localisation géographique, PUE, WUE, CCDC,ISO) Compte tenu de la tendance à une forte consommation de ressources, appliquer au système d'IA les recommandations du RGESN concernant l'hébergement. En particulier, documenter les données environnementales des infrastructures employées dans le cadre du stockage de données."
+- **Comment tester** : Présence d'une documentation reprenant les information environnementales clés
+- **Questions par thème** : **Green IT :** Les impacts environnementaux des hébergements et stockages de données du système d'IA sont-ils documentés avec des métriques quantifiées et mis à jour de manière dynamique en fonction de l'évolution de la volumétrie des données au fil du temps ?
+- **Indicateurs** : PUE, WUE, CUE , Localisation DC, certification
+- **Limites** : Difficulté de la collecte des données auprès de tiers
+- **Cas d'usage** : Définir avec transparence l'impact des infras dédiées au fonctionnement de l'IA
+
+### CAD-6.03
+
+- **Pourquoi** : Le RGESN insiste sur le suivi des impacts liés à l'hébergement en mettant en avant des indicateurs clés (localisation géographique, PUE, WUE, CCDC,ISO) Compte tenu de la tendance à une forte consommation de ressources, appliquer au système d'IA les recommandations du RGESN concernant l'hébergement. En particulier, documenter les données environnementales des infrastructures employées dans le cadre du stockage de données."
+- **Comment tester** : Présence d'une documentation reprenant les informations environnementales clés
+- **Questions par thème** : **Sécurité :** Les suppressions de données obsolètes ou inutiles du système d'IA sont-elles réalisées de manière sécurisée, tracée et journalisée, garantissant l'absence de données résiduelles accessibles après suppression ? **Green IT :** Un processus de purge régulière des données obsolètes ou inutiles du système d'IA est-il en place et documenté, permettant de réduire concrètement l'empreinte environnementale liée au stockage et au traitement de données superflues ?
+- **Indicateurs** : PUE, WUE, CUE , Localisation DC, certification
+- **Limites** : Difficulté de la collecte des données auprès de tiers
+- **Cas d'usage** : Définir avec transparence l'impact des infras dédiées au fonctionnement de l'IA
+
+### CAD-6.04
+
+- **Questions par thème** : **Utilité :** Le jeu de données utilisé pour le système d'IA est-il explicitement sélectionné et validé pour sa pertinence par rapport au besoin métier, afin de maximiser la qualité des résultats produits ? **Explicabilité :** Les critères de sélection et la composition du jeu de données utilisé par le système d'IA sont-ils documentés et justifiés de manière à être compris et vérifiés par l'ensemble des parties prenantes du projet ? **Apprentissage :** Le jeu de données sélectionné pour l'entraînement du système d'IA a-t-il été validé pour sa représentativité et son adéquation avec l'objectif d'apprentissage, en vérifiant l'absence de biais de sélection susceptibles d'affecter la pertinence du modèle ?
+
+### CAD-6.05
+
+- **Limites** : Difficulté de la collecte des données auprès de tiers
+
+### CAD-7.01
+
+- **Questions par thème** : **Utilité :** La phase de POC inclut-elle une revue critique formalisée évaluant la pertinence et la performance effective du modèle choisi au regard du besoin métier, préalablement à toute décision de lancement en production ? **Green IT :** La revue critique réalisée en phase de POC intègre-t-elle une évaluation de l'empreinte environnementale du modèle choisi, incluant une comparaison avec des alternatives plus sobres avant la décision de lancement en production ?
+- **Indicateurs** : Présence d'une étape réévaluation besoin dans le cadrage projet
+
+### CAD-7.02
+
+- **Questions par thème** : **Utilité :** L'observation des usages effectifs du service permet-elle d'identifier des traitements actuellement réalisés par le système d'IA qui pourraient être substitués par des approches algorithmiques plus sobres, sans dégradation de la valeur rendue aux utilisateurs ?
+- **Indicateurs** : Présence d'une étape réévaluation besoin dans le cadrage projet
+
+### CAD-8.01
+
+- **Questions par thème** : **Explicabilité :** Les différences entre le modèle évalué en POC et le modèle final déployé en production sont-elles documentées et expliquées de manière compréhensible, permettant de justifier que les conclusions du POC restent valides pour la version de production ? **Apprentissage :** Le modèle partiel utilisé en POC a-t-il été conçu et entraîné de manière à ce que ses performances soient représentatives et extrapolables à celles du modèle complet, avec une validation formelle de cette continuité avant le déploiement en production ?
+
+### CAD-8.02
+
+- **Questions par thème** : **Green IT :** Les revues d'usage et mises à jour techniques du système d'IA font-elles l'objet d'un bilan environnemental quantifié, permettant de mesurer et de réduire l'impact des opérations de réentraînement et de mise à jour sur les consommations énergétiques et les ressources matérielles ? **Socio-éthique :** Les revues d'usage et mises à jour techniques du système d'IA associent-elles les utilisateurs et parties prenantes concernés afin d'évaluer les impacts sociaux des évolutions envisagées et de garantir le maintien de l'équité et de l'acceptabilité sociale du service ?
+
+### CAD-9.01
+
+- **Questions par thème** : **Green IT :** Le référentiel des impacts environnementaux couvre-t-il l'ensemble des dimensions de l'empreinte écologique du projet IA (énergie, carbone, eau, matériaux) avec des métriques quantifiées, mises à jour de manière dynamique à chaque étape du cycle de vie ? **Conformité réglementaire :** Le référentiel des impacts environnementaux du projet IA est-il conçu et maintenu de manière à satisfaire aux obligations de reporting environnemental applicables, notamment la directive CSRD et les recommandations du RGESN, et peut-il être produit lors d'un audit ?
+
+### CAD-9.02
+
+- **Questions par thème** : **Sécurité :** La décomposition en modules indépendants permet-elle d'isoler et de confiner les défaillances éventuelles, et les interactions entre modules ont-elles été évaluées pour s'assurer qu'elles n'introduisent pas de risques sécuritaires supplémentaires ? **Explicabilité :** La décomposition du modèle en modules indépendants améliore-t-elle la capacité à expliquer et à tracer la contribution de chaque module aux résultats produits par le système d'IA, rendant son fonctionnement plus transparent et interprétable pour les équipes et les utilisateurs ?
+
+</details>
+
 ## Doublons retirés dans onze groupes
 
 Le 22 décembre 2026. Dans le classeur, plusieurs fiches partageaient le même pourquoi, le même test ou le même cas d'usage. Chacune a maintenant les siens, avec un exemple. La V2 passe de 84 à 82 critères.

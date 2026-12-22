@@ -13,14 +13,14 @@ Les corrections déjà faites sont dans le [journal public](https://ref-ia.isit-
   - Guide IA générative, non repris car purement technique : R2, R6, R12, R13, R16, R17, R19 à R23, R25, R26, R28, R30 à R33. Une organisation qui sécurise son système d'IA doit lire les guides complets.
   - En partie dans d'autres fiches : R3 et R4 (BCK-4.01), R24 (FRT-1.01).
   - Guide RAG : seules les recommandations citées dans les fiches sont reprises.
-- CAD-6.03 (supprimer les données obsolètes) : test et indicateurs portent sur la documentation de l'hébergement, comme CAD-6.02.
+- Famille Cadrage de projet réécrite en langage simple le 22 décembre 2026 : questions, exemples et tests à valider.
 - Famille Stratégie réécrite en langage simple le 22 décembre 2026 : questions, exemples et tests à valider.
 - CAD-9 demande d'« éviter d'imposer des spécifications additionnelles ». Ses deux critères portent sur un référentiel d'impacts et sur des modules.
 - FRT-1.04 (filigranes) : la limite est celle de FRT-1.03.
 
 ### Faits à vérifier
 
-- CAD-5.01 et CAD-6.01 n'ont plus de « Pourquoi ». La phrase retirée attribuait la détection des biais au RGESN, qui n'en parle pas (version de mai 2024, texte complet vérifié). Un argumentaire et sa source sont à écrire.
+- CAD-5.01 et CAD-6.01 : nouveau « Pourquoi » sans source, à compléter. Le RGESN de mai 2024 ne parle pas de détection des biais.
 - CAD-2.01.1 : les « 7 éléments essentiels » viennent des lignes directrices européennes de 2019, pas de l'IA Act.
 - STR-1.05.1 : la « directive européenne Green Claim » est une proposition de 2023. La Commission a annoncé en juin 2025 vouloir la retirer.
 - CAD-4.01 : « AFNOR Spec 2024 » désigne sans doute l'AFNOR SPEC 2314 de juin 2024. « ORCCA » et « ADEL » sont à préciser.
@@ -34,10 +34,10 @@ Les corrections déjà faites sont dans le [journal public](https://ref-ia.isit-
 
 - Fiches réécrites le 22 décembre 2026 pour retirer les doublons de onze groupes : pourquoi, exemples et tests à valider.
 
-- CAD-4.04 et CAD-9.01 : suivi des impacts environnementaux.
+- CAD-4.04 (suivre des chiffres et décider) et CAD-9.01 (tenir un document unique) : distinction à confirmer.
 - STR-1.03.2 et CAD-7.02 : remplacer l'IA par une technique plus sobre.
 
 ### Restes de saisie visibles en ligne
 
-- CAD-4.03 : « </SGU> » en fin de texte. FRT-1.04 : un « 5 » isolé. BCK-4.01 : « a gestion » au lieu de « La gestion ».
+- FRT-1.04 : un « 5 » isolé. BCK-4.01 : « a gestion » au lieu de « La gestion ».
 - Termes à unifier : IA Act et AI Act, SIA et système d'IA, Shadow AI et Shadow IA.
