@@ -512,6 +512,61 @@ Le 22 décembre 2026. Nous avons réécrit 6 fiches : question, pourquoi, exempl
 
 </details>
 
+## Famille Interface utilisateur en langage simple
+
+Le 22 décembre 2026. Nous avons réécrit 5 fiches : question, pourquoi, exemple et test. Nous avons aussi simplifié les questions par thème, les indicateurs et les limites de la famille. Les exemples sont inventés.
+
+| Fiche | Avant | Après |
+|---|---|---|
+| [FRT-1.01](/v2/frt-1-01/) | A-t-on analysé et controlé les résultats de l'IA, les biais et les variances ? | Contrôle-t-on les résultats de l'IA avant le lancement, puis régulièrement ? |
+| [FRT-1.02](/v2/frt-1-02/) | Des process et guides d’explicabilité des résutats, l'automatisation de l'explicabilité dans des tableaux de bord sont-ils mis en place ? | Aide-t-on les utilisateurs à comprendre les résultats de l'IA, avec un guide ou un tableau de bord ? |
+| [FRT-1.03](/v2/frt-1-03/) | La responsabilité légale et éthique du résultat de l'IA, et les nécessités d'intervention humaine pour exploiter ce résultat sont-elles identifiées ? | Sait-on qui est responsable d'un résultat de l'IA, et quand une personne doit intervenir ? |
+| [FRT-1.04](/v2/frt-1-04/) | Des codes en filigrammes ( watermarks ) ont ils été introduits dans les résultats pour différencier une production humaine et IA ? | Ajoute-t-on un filigrane pour reconnaître les contenus produits par l'IA ? |
+| [FRT-2.01](/v2/frt-2-01/) | L'interface est-elle utilisable par des personnes en situation de handicap variés ? | Les personnes en situation de handicap peuvent-elles utiliser l'interface ? |
+
+**Rubriques retirées**, car copiées d'une autre fiche, sans rapport avec la question ou remplacées par l'exemple : [FRT-1.04](/v2/frt-1-04/) (limites).
+
+<details>
+<summary>Textes d'origine de la famille Interface utilisateur</summary>
+
+### FRT-1.01
+
+- **Pourquoi** : Quels critères de conformité sont pris en compte avant déploiement ? Les critères sont à intégrer dans le processus de maintien en condition opérationnelle du service IA et pas uniquement exécuté lors de la recette du modèle.
+- **Comment tester** : L'évaluation de conformité par rapport à une grille de référence est-elle en place ?
+- **Questions par thème** : **Explicabilité :** Les résultats, biais et variances sont-ils documentés et présentés de manière compréhensible pour les parties prenantes ? **Apprentissage :** Les biais et variances sont-ils identifiés et corrigés dès la phase d’apprentissage et d’entraînement des modèles pour garantir la qualité des résultats ?
+- **Indicateurs** : Critères conformes / Critères disponibles
+- **Limites** : L'évaluation doit être installée, budgétée très tôt dans la conduite projet et revue de manière périodique.
+
+### FRT-1.02
+
+- **Pourquoi** : Les dérives d'usage sont-elles anticipées ? L'explicabilité des résultats est-elle possible en continue et évolutive ?
+- **Comment tester** : Accès aux ressources des process et guides d'explicabilité. Les mises à des jours et leurs fréquences des process et guides.
+- **Questions par thème** : **Explicabilité :** Les process et guides permettent-ils de rendre les décisions et résultats des systèmes IA compréhensibles et transparents pour les parties prenantes ? **Apprentissage :** Les outils et process d’explicabilité sont-ils intégrés dès les phases de conception et d’apprentissage des modèles pour garantir une traçabilité et compréhension continues ?
+- **Indicateurs** : Existence et fréquence de mise à jour des guides
+
+### FRT-1.03
+
+- **Pourquoi** : Quelle est la responsablité associée au niveau de risque (haut risque) tel que défini dans l'AI Act (EU) ou par rapport aux critères de l'IA de confiance ? Un RACI adapté à l'IA est-il mis en place ?
+- **Comment tester** : Un document de responsabilité est-il disponible et maintenu à jour ?
+- **Questions par thème** : **Explicabilité :** Les responsabilités légales et éthiques ainsi que les points d’intervention humaine sont-ils clairement expliqués et compréhensibles pour les utilisateurs et parties prenantes ? **Apprentissage :** Les besoins d’intervention humaine sont-ils pris en compte dès la conception et l’apprentissage des modèles pour garantir un usage responsable et sécurisé ? **Conformité réglementaire :** La définition des responsabilités et des interventions respecte-t-elle les obligations légales et réglementaires (RGPD, IA Act, normes sectorielles) ? **Socio-éthique :** L’identification de la responsabilité et du rôle humain contribue-t-elle à garantir l’éthique, la sécurité, l’équité et la protection des utilisateurs dans l’exploitation des résultats de l’IA ?
+- **Limites** : L'usage détourné serait difficile à qualifier et la responsabilité peut-elle être engagée dans ce cas.
+
+### FRT-1.04
+
+- **Pourquoi** : Introduire systématiquement des codes en filigrane (watermarks) dans les résultats suffisamment longs et élaborées des LLM pour distinguer la production d’une machine à celle d’un auteur humain. Les recherches sur les codes en filigranes doivent être simplifiés
+- **Comment tester** : Pour les images, voir aussi les techniques de steganographie
+- **Questions par thème** : **Explicabilité :** Les parties prenantes peuvent-elles comprendre clairement que les résultats comportent des codes distinguant IA et production humaine ? 5 **Apprentissage :** Les watermarks sont-ils intégrés dès la conception et l’apprentissage des modèles pour garantir leur fiabilité et traçabilité ?
+- **Limites** : L'usage détourné serait difficile à qualifier et la responsabilité peut-elle être engagée dans ce cas.
+
+### FRT-2.01
+
+- **Pourquoi** : Le RGESN promeut l'accessibilité numérique comme élément fondamental d’inclusion.
+- **Comment tester** : Audit d’accessibilité (RGAA ou WCAG), tests utilisateurs en situation de handicap.
+- **Questions par thème** : **Conformité réglementaire :** L'interface du système d'IA est-elle conforme aux standards réglementaires d'accessibilité numérique applicables, notamment le RGAA, les WCAG 2.1 et la directive européenne sur l'accessibilité des produits et services numériques ? **Socio-éthique :** Des personnes en situation de handicap ont-elles été associées à la conception et aux tests de l'interface du système d'IA afin de garantir une égalité réelle d'accès au service et l'absence de discrimination à leur égard ?
+- **Limites** : Ressources et expertise nécessaires ; effort de maintien sur le long terme.
+
+</details>
+
 ## Doublons retirés dans onze groupes
 
 Le 22 décembre 2026. Dans le classeur, plusieurs fiches partageaient le même pourquoi, le même test ou le même cas d'usage. Chacune a maintenant les siens, avec un exemple. La V2 passe de 84 à 82 critères.
