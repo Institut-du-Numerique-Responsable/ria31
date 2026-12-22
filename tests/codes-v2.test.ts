@@ -29,3 +29,13 @@ test('échange des numéros : le contenu a suivi', () => {
   }
   assert.ok(readFileSync('dist/v2/str-1-03-4/index.html', 'utf8').includes('href="/v1/str-1-03-1-bis/"'));
 });
+test('pas de nouvelle fiche au test identique', () => {
+  const groupes = new Map<string, string[]>();
+  for (const f of origines.keys()) {
+    const essai = readFileSync(`src/content/docs/v2/${f}.md`, 'utf8').match(/^## Comment tester\n\n([\s\S]*?)(?=\n## |$(?![\s\S]))/m)?.[1].trim();
+    if (essai) groupes.set(essai, [...(groupes.get(essai) ?? []), f]);
+  }
+  // Onze groupes viennent du classeur : le GT doit les trancher. Baisser ce nombre à chaque correction.
+  const doublons = [...groupes.values()].filter((g) => g.length > 1);
+  assert.ok(doublons.length <= 11, JSON.stringify(doublons));
+});
