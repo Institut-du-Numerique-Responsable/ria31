@@ -17,7 +17,7 @@ Lire `docs/specifications.md` avant toute modification.
 ## Code
 
 - Garder le thème Starlight d'origine et le minimum de code sur mesure.
-- Pas de service tiers, de police téléchargée ni d'IA dans le site publié.
+- Pas de service tiers, de police téléchargée ni d'IA dans le site publié. Seule exception : la mesure d'audience par le Matomo de l'INR, sans cookie (`src/lib/mesure.ts`).
 - Budget : 100 Ko transférés et 10 requêtes par page.
 - Toute fonction reste utilisable au clavier.
 - Versions des dépendances figées. Demander avant d'en ajouter une.

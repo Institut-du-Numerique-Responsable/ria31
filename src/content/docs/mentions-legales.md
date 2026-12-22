@@ -28,11 +28,30 @@ OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.
 
 ## Données personnelles
 
-Ce site n'a ni compte, ni formulaire d'envoi, ni mesure d'audience. Il ne dépose aucun cookie et ne charge aucun service tiers.
+Ce site n'a ni compte, ni formulaire d'envoi. Il ne dépose aucun cookie.
 
 - **Votre navigateur** garde votre choix d'affichage clair ou sombre. Cette information ne quitte pas votre appareil.
 - **L'hébergeur** enregistre des journaux techniques de connexion, qui contiennent votre adresse IP, pour assurer le fonctionnement et la sécurité du service.
+- **La mesure d'audience** passe par le Matomo de l'INR. À chaque page vue, votre navigateur lui envoie l'adresse et le titre de la page, l'adresse de la page précédente et, comme pour toute connexion, votre adresse IP et le type de navigateur. Matomo masque la fin de l'adresse IP et supprime ces données au bout de 395 jours. L'INR s'en sert seulement pour savoir quelles pages sont lues.
 - **Si vous écrivez au groupe de travail**, l'INR utilise votre adresse et votre message pour vous répondre.
+
+<p><button type="button" id="mesure" hidden></button> <span id="mesure-etat" role="status"></span></p>
+<script>
+(function () {
+  var b = document.getElementById('mesure'), e = document.getElementById('mesure-etat');
+  function refus() { return localStorage.getItem('ria-mesure') === 'non'; }
+  function afficher() { b.textContent = refus() ? "Accepter la mesure d'audience" : "Refuser la mesure d'audience"; }
+  try { afficher(); } catch (x) { return; }
+  b.hidden = false;
+  b.addEventListener('click', function () {
+    if (refus()) localStorage.removeItem('ria-mesure'); else localStorage.setItem('ria-mesure', 'non');
+    afficher();
+    e.textContent = refus() ? "C'est noté : ce navigateur n'envoie plus de mesure." : "C'est noté : ce navigateur envoie de nouveau la mesure.";
+  });
+})();
+</script>
+
+Le site n'envoie rien non plus si votre navigateur demande à ne pas être suivi (Do Not Track ou Global Privacy Control).
 
 Vous pouvez demander l'accès à vos données, leur rectification ou leur effacement au délégué à la protection des données de l'INR : [dpo@institutnr.org](mailto:dpo@institutnr.org). Vous pouvez aussi adresser une réclamation à la [CNIL](https://www.cnil.fr/fr/plaintes).
 
