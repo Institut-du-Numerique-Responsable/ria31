@@ -2,7 +2,7 @@ code: "FRT-2.01"
 version: "v2"
 famille: "interface"
 recommandation: "FRT-2"
-statut: "brouillon"
+statut: "publie"
 themes: ["conformite", "socio-ethique"]
 difficulte: "difficile"
 recurrence: "periodique"

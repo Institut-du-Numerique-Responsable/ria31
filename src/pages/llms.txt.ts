@@ -12,7 +12,7 @@ export async function GET({ site }: { site: URL }) {
 
 - Licence des textes : CC BY-SA 4.0
 - Contact : gtia (@) institutnr (.) org
-- La V2 est un brouillon que le groupe de travail n'a pas encore validé : ${lien('/v2/')}
+- La V2 (82 critères) est publiée et évolue encore. Le groupe de travail ne l'a pas encore validée : ${lien('/v2/')}
 
 ## Pages
 

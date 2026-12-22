@@ -2,7 +2,7 @@ code: "CAD-6.03"
 version: "v2"
 famille: "cadrage"
 recommandation: "CAD-6"
-statut: "brouillon"
+statut: "publie"
 themes: ["securite", "green-it"]
 difficulte: "difficile"
 recurrence: "mise-a-jour"

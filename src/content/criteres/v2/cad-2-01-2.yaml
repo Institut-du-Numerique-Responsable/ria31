@@ -2,7 +2,7 @@ code: "CAD-2.01.2"
 version: "v2"
 famille: "cadrage"
 recommandation: "CAD-2"
-statut: "brouillon"
+statut: "publie"
 themes: ["securite", "explicabilite", "apprentissage", "socio-ethique"]
 difficulte: "difficile"
 recurrence: "mise-a-jour"

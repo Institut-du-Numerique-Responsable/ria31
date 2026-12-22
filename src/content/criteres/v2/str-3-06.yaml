@@ -2,7 +2,7 @@ code: "STR-3.06"
 version: "v2"
 famille: "strategie"
 recommandation: "STR-3"
-statut: "brouillon"
+statut: "publie"
 themes: ["securite", "utilite"]
 acteurs: ["rssi", "dsi", "dev"]
 odd: []

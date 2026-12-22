@@ -2,7 +2,7 @@ code: "STR-4.02"
 version: "v2"
 famille: "strategie"
 recommandation: "STR-4"
-statut: "brouillon"
+statut: "publie"
 themes: ["securite", "explicabilite"]
 difficulte: "moyen"
 recurrence: "unitaire"

@@ -2,7 +2,7 @@ code: "FRT-1.02"
 version: "v2"
 famille: "interface"
 recommandation: "FRT-1"
-statut: "brouillon"
+statut: "publie"
 themes: ["explicabilite", "apprentissage"]
 difficulte: "difficile"
 recurrence: "mise-a-jour"

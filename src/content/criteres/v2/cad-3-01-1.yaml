@@ -2,7 +2,7 @@ code: "CAD-3.01.1"
 version: "v2"
 famille: "cadrage"
 recommandation: "CAD-3"
-statut: "brouillon"
+statut: "publie"
 themes: ["securite", "green-it"]
 difficulte: "moyen"
 recurrence: "mise-a-jour"

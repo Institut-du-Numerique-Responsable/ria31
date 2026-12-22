@@ -1,11 +1,15 @@
 ---
 title: Journal des corrections de la V2
-description: "Corrections apportées aux brouillons de la V2 du RIA31 : date, critère, texte avant et texte après."
+description: "Corrections apportées à la V2 du RIA31 : date, critère, texte avant et texte après."
 editUrl: false
 tableOfContents: false
 ---
 
-Cette page liste les corrections des brouillons de la V2 depuis leur reprise du classeur du groupe de travail. Ce sont des propositions : le groupe de travail doit encore les valider. La V1 ne change pas.
+Cette page liste les corrections de la V2 depuis leur reprise du classeur du groupe de travail. Le groupe de travail doit encore les valider. La V1 ne change pas.
+
+## Statut des fiches
+
+Le 22 décembre 2026, les 82 fiches passent de « Brouillon » à « Publié ». « Publié » signifie que la fiche est en ligne et peut encore changer. Le statut « Validé » reste réservé aux fiches que le groupe de travail a validées.
 
 ## Numéros des critères
 

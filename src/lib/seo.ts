@@ -6,7 +6,7 @@ const LICENCE = 'https://creativecommons.org/licenses/by-sa/4.0/deed.fr';
 const INR = { '@type': 'Organization', '@id': 'https://institutnr.org/#organisation', name: 'Institut du Numérique Responsable', alternateName: 'INR', url: 'https://institutnr.org/' };
 
 /** Données schema.org : seulement des faits visibles sur le site. */
-export function donneesStructurees(p: { chemin: string; titre: string; description: string; langue: 'fr' | 'en'; critere?: { code: string; famille: string }; faq?: string }) {
+export function donneesStructurees(p: { chemin: string; titre: string; description: string; langue: 'fr' | 'en'; critere?: { code: string; famille: string; version: string }; faq?: string }) {
   const url = SITE + p.chemin;
   const site = { '@type': 'WebSite', '@id': `${SITE}/#site`, name: 'RIA31', alternateName: 'Référentiel IA éthique et responsable', url: `${SITE}/`, publisher: { '@id': INR['@id'] } };
   const page = {
@@ -16,7 +16,7 @@ export function donneesStructurees(p: { chemin: string; titre: string; descripti
   };
   const fil = p.critere && {
     '@type': 'BreadcrumbList',
-    itemListElement: [['RIA31', '/'], ['Critères', '/v1/'], [p.critere.code, p.chemin]].map(([name, c], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + c })),
+    itemListElement: [['RIA31', '/'], ['Critères', `/${p.critere.version}/`], [p.critere.code, p.chemin]].map(([name, c], i) => ({ '@type': 'ListItem', position: i + 1, name, item: SITE + c })),
   };
   // Questions et réponses, reprises du texte affiché.
   const faq = p.faq && {

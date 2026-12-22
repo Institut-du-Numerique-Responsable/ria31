@@ -19,8 +19,9 @@ test('codes uniques dans la V2', () => {
 });
 test('fiche STR-1.04', () => {
   const h = lire('v2/str-1-04');
-  for (const t of ['STR-1.04', 'Brouillon', 'Travail en cours', 'Moyen', 'ODD 5 : Égalité entre les sexes', '/v2/?odd=17', '/v2/#str-1', 'content="Critère STR-1.04, Stratégie : ', 'ria31/edit/main/src/content/docs/v2/str-1-04.md']) assert.ok(h.includes(t), t);
+  for (const t of ['STR-1.04', 'Publié', 'Moyen', 'ODD 5 : Égalité entre les sexes', '/v2/?odd=17', '/v2/#str-1', 'content="Critère STR-1.04 (V2), Stratégie : ', 'ria31/edit/main/src/content/docs/v2/str-1-04.md']) assert.ok(h.includes(t), t);
   assert.equal(h.match(/<h1/g)?.length, 1);
+  assert.ok(!h.includes('Travail en cours'));
 });
 test('fiche anglaise non traduite : avertissement, texte français, libellés anglais', () => {
   const h = lire('en/v2/str-1-06');
@@ -47,13 +48,14 @@ test('la méthode ne cite pas les contributeurs', () => assert.ok(!/contributeur
 test('la licence figure sur chaque type de page', () => {
   for (const p of ['', 'en', 'v1', 'v2/str-1-04', 'methode', 'glossaire']) assert.ok(lire(p).includes('rel="license"'), p);
 });
-test('moteurs de recherche : V1 visible, brouillons et pages non traduites masqués', () => {
-  for (const p of ['', 'v1', 'v1/str-1-04', 'methode', 'en']) assert.ok(!lire(p).includes('noindex'), p);
-  for (const p of ['v2/str-1-04', 'en/v2/str-1-04', 'en/v1/str-1-04', 'en/methode', 'en/v1', 'en/v2']) assert.ok(lire(p).includes('noindex'), p);
+test('moteurs de recherche : V1 et V2 visibles, pages non traduites masquées', () => {
+  for (const p of ['', 'v1', 'v1/str-1-04', 'v2', 'v2/str-1-04', 'methode', 'en']) assert.ok(!lire(p).includes('noindex'), p);
+  for (const p of ['en/v2/str-1-04', 'en/v1/str-1-04', 'en/methode', 'en/v1', 'en/v2']) assert.ok(lire(p).includes('noindex'), p);
 });
 test('référencement : titres, descriptions, plan du site et données structurées', () => {
   const plan = [...readFileSync('dist/sitemap-0.xml', 'utf8').matchAll(/<loc>https:\/\/[^/]+\/(.*?)<\/loc>/g)].map((m) => m[1].replace(/\/$/, ''));
   assert.equal(plan.filter((p) => p.startsWith('v1/')).length, 41);
+  assert.equal(plan.filter((p) => p.startsWith('v2/')).length, 82);
   const vus = { titre: new Set(), description: new Set() };
   for (const p of plan) {
     const h = lire(p);
@@ -69,7 +71,7 @@ test('référencement : titres, descriptions, plan du site et données structur�
   assert.equal(vus.titre.size, plan.length);
   assert.equal(vus.description.size, plan.length);
 });
-test('llms.txt : les 41 critères publiés, aucun brouillon', () => {
+test('llms.txt : les 41 critères publiés, aucune fiche de la V2', () => {
   const liens = [...readFileSync('dist/llms.txt', 'utf8').matchAll(/\/(v[12])\/[a-z][^/]*\//g)].map((m) => m[1]);
   assert.deepEqual([liens.length, liens.includes('v2')], [41, false]);
 });

@@ -2,7 +2,7 @@ code: "CAD-7.02"
 version: "v2"
 famille: "cadrage"
 recommandation: "CAD-7"
-statut: "brouillon"
+statut: "publie"
 themes: ["utilite"]
 difficulte: "simple"
 recurrence: "periodique"

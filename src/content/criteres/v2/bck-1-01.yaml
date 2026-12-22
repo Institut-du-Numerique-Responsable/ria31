@@ -2,7 +2,7 @@ code: "BCK-1.01"
 version: "v2"
 famille: "socle"
 recommandation: "BCK-1"
-statut: "brouillon"
+statut: "publie"
 themes: ["securite", "green-it"]
 difficulte: "difficile"
 recurrence: "periodique"

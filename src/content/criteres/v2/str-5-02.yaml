@@ -2,7 +2,7 @@ code: "STR-5.02"
 version: "v2"
 famille: "strategie"
 recommandation: "STR-5"
-statut: "brouillon"
+statut: "publie"
 themes: ["utilite", "green-it", "conformite"]
 difficulte: "simple"
 recurrence: "unitaire"

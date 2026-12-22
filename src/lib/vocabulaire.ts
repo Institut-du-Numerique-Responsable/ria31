@@ -42,6 +42,7 @@ const LIBELLES = {
   statuts: {
     brouillon: ['Brouillon', 'Draft'],
     'en-relecture': ['En relecture', 'Under review'],
+    publie: ['Publié', 'Published'],
     valide: ['Validé', 'Approved'],
   },
   recurrences: {

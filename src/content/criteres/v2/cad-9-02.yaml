@@ -2,7 +2,7 @@ code: "CAD-9.02"
 version: "v2"
 famille: "cadrage"
 recommandation: "CAD-9"
-statut: "brouillon"
+statut: "publie"
 themes: ["securite", "explicabilite"]
 acteurs: ["product-owner", "data-engineer", "referent-ia", "chef-projet"]
 odd: [9, 12]

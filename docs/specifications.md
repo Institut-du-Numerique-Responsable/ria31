@@ -47,7 +47,7 @@ Un fichier YAML par critère, `src/content/criteres/<version>/<adresse>.yaml`, a
 | `version` | Oui | `v1`, `v2` |
 | `famille` | Oui | `strategie`, `cadrage`, `experience`, `interface`, `socle` |
 | `recommandation` | Oui | Code de la recommandation, comme `STR-1` |
-| `statut` | Oui | `brouillon`, `en-relecture`, `valide` |
+| `statut` | Oui | `brouillon`, `en-relecture`, `publie` (en ligne, peut changer), `valide` (validé par le GT) |
 | `themes` | Oui, liste vide admise | `utilite`, `green-it`, `securite`, `explicabilite`, `socio-ethique`, `conformite`, `apprentissage` |
 | `difficulte` | Non | `simple`, `moyen`, `difficile` |
 | `recurrence` | Non | `unitaire`, `mise-a-jour`, `periodique` |

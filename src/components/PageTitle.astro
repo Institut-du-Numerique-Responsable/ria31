@@ -47,7 +47,7 @@ const sommaire = ['methode', 'glossaire', 'faq', 'contribuer', 'journal-v2'].inc
   critere && (
     <>
       <p class="ria-reco" lang="fr">{critere.recommandation} : <a href={`${langue === 'en' ? '/en' : ''}/${critere.version}/#${critere.recommandation.toLowerCase()}`}>{reco}</a></p>
-      {critere.version === 'v2' && (
+      {critere.statut === 'brouillon' && (
         <p class="ria-bandeau">{t('Travail en cours : le groupe de travail IA de l’INR n’a pas encore validé ce critère.', 'Work in progress: the INR AI working group has not approved this criterion yet.')}</p>
       )}
       <dl class="ria-champs">
@@ -101,7 +101,7 @@ const sommaire = ['methode', 'glossaire', 'faq', 'contribuer', 'journal-v2'].inc
   .ria-code { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; margin-bottom: 0.75rem; }
   .ria-code strong { font-size: var(--sl-text-xl); color: var(--sl-color-text-accent); }
   .ria-statut { border-radius: 0.25rem; padding: 0.1rem 0.6rem; font-size: var(--sl-text-sm); font-weight: 600; border: 1px solid var(--ria-attention); color: var(--sl-color-white); }
-  .ria-statut.valide { border-color: var(--sl-color-accent); }
+  .ria-statut:is(.valide, .publie) { border-color: var(--sl-color-accent); }
   .ria-reco { margin-top: 0.75rem; }
   .ria-bandeau { margin-top: 1rem; border-inline-start: 4px solid var(--ria-attention); padding-inline-start: 0.75rem; }
   .ria-champs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem 1.5rem; margin-top: 1.5rem; padding: 1.25rem; background: var(--ria-fond); border-radius: 0.25rem; }

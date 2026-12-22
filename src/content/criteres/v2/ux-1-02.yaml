@@ -2,7 +2,7 @@ code: "UX-1.02"
 version: "v2"
 famille: "experience"
 recommandation: "UX-1"
-statut: "brouillon"
+statut: "publie"
 themes: ["utilite", "apprentissage"]
 difficulte: "simple"
 recurrence: "mise-a-jour"
