@@ -3,7 +3,7 @@ version: "v2"
 famille: "strategie"
 recommandation: "STR-1"
 statut: "brouillon"
-themes: ["securite", "green-it"]
+themes: ["securite", "explicabilite"]
 acteurs: []
 odd: []
 impacts: []

@@ -73,6 +73,124 @@ Le 22 décembre 2026. La V2 demandait de définir des critères de sécurité, s
 - **À valider** : tout le texte est nouveau. L'ANSSI n'a pas relu ces critères.
 - **À compléter** : difficulté, fréquence de vérification, impacts et ODD.
 
+## Doublons retirés dans onze groupes
+
+Le 22 décembre 2026. Dans le classeur, plusieurs fiches partageaient le même pourquoi, le même test ou le même cas d'usage. Chacune a maintenant les siens, avec un exemple. La V2 passe de 84 à 82 critères.
+
+Nous avons inventé les exemples à partir de situations de travail courantes. Nous avons aussi réécrit ceux de STR-3.03 à STR-3.07, BCK-5.02 et CAD-6.05. Vous avez vécu un cas semblable ? [Proposez-le](/contribuer/), sans nom ni détail qui identifie quelqu'un.
+
+**Deux fiches fusionnées**, car elles posaient la même question qu'une autre. Leur numéro ne resservira pas.
+
+| Fiche retirée | Question | Fusionnée dans |
+|---|---|---|
+| STR-1.02.3 | Se lance-t-on dans un projet en étant conscient de sa durabilité ? | [STR-1.02.1](/v2/str-1-02-1/) |
+| STR-1.02.4 | Est-ce que les développements sont transférables dans d'autres projets ? | [STR-1.02.2](/v2/str-1-02-2/) |
+
+**Questions réécrites en langage simple.** La fiche garde le texte d'origine.
+
+| Fiche | Avant | Après |
+|---|---|---|
+| [STR-1.02.2](/v2/str-1-02-2/) | Le projet est-il défini afin de maximiser la transférabilité et la durabilité de la solution ? | La solution peut-elle resservir dans d'autres projets ? |
+| [STR-1.03.3](/v2/str-1-03-3/) | Une alternative au "tout algorithme" est-elle évaluée avec un scoring des résultats atteignables ? | A-t-on comparé plusieurs IA pour choisir la moins énergivore qui répond au besoin ? |
+| [STR-1.02.1](/v2/str-1-02-1/) | La durabilité (vs obsolescence) de la solution est-elle évaluée ? | La solution est-elle faite pour durer ? |
+| [STR-1.03.1](/v2/str-1-03-1/) | Le besoin est-il validé, utile et aligné avec l'un des ODD ? | A-t-on vraiment besoin de ce projet, et sert-il l'un des ODD ? |
+| [STR-1.03.2](/v2/str-1-03-2/) | Une technique moins énergivore et plus déterministe que l'IA peut-elle répondre au besoin ? | Peut-on répondre au besoin sans IA, avec un outil plus simple ? |
+| [STR-1.05.1](/v2/str-1-05-1/) | Un comité éthique & environnemental est-il mis en place ? | Un comité veille-t-il sur l'éthique et l'environnement ? |
+| [STR-1.05.2](/v2/str-1-05-2/) | L'éthique, la déontologie, la tracabilité des sources et la finalité de l'IA sont-elles suivies ? | Vérifie-t-on que l'IA respecte toujours son but et ses règles, et d'où viennent ses sources ? |
+| [STR-1.05.3](/v2/str-1-05-3/) | Les référents pluridisciplinaires sont-ils identifiés et intégrés dans une gouvernance RSE ? | Des référents de plusieurs métiers suivent-ils l'IA, en lien avec la démarche RSE ? |
+| [STR-2.01.1](/v2/str-2-01-1/) | Une gouvernance des données est-elle mise en place ? | Sait-on qui est responsable des données et quelles règles s'appliquent ? |
+| [STR-2.01.2](/v2/str-2-01-2/) | Les risques de sécurité, de confidentialité et d'éthique liés aux données sont-ils identifiés sur tout le cycle de vie ? | Connaît-on les risques liés aux données, de leur collecte à leur suppression ? |
+| [STR-4.01](/v2/str-4-01/) | Une gouvernance de l'IA multipartite est-elle consultée pour tout système d'IA, dès l'expérimentation ? | Demande-t-on l'avis de la gouvernance IA avant chaque essai ? |
+| [STR-4.02](/v2/str-4-02/) | Un processus de contrôle de la création et de l'usage d'IA évite-t-il le « Shadow AI » ? | Repère-t-on les IA utilisées sans autorisation (« Shadow AI ») ? |
+| [STR-4.03](/v2/str-4-03/) | La gouvernance de l'IA encadre-t-elle les usages : sécurité, cohérence technique, réglementation, bonnes pratiques ? | La gouvernance IA contrôle-t-elle les outils déjà en service ? |
+| [STR-5.01](/v2/str-5-01/) | La charte définit-elle le cadre et les restrictions éventuelles d'usages de systèmes d'IA ? | La charte dit-elle ce qu'on peut faire avec l'IA et ce qui est interdit ? |
+| [STR-5.02](/v2/str-5-02/) | Les objectifs à atteindre par la mise en oeuvre d'un système d'IA sont-ils formalisés et partagés ? | Les objectifs du projet d'IA sont-ils écrits et connus de tous ? |
+| [STR-5.03](/v2/str-5-03/) | Les risques et responsabilités liés à l'utilisation d'un système d'IA sont-ils clairement exprimés et diffusés ? | Les utilisateurs connaissent-ils les risques de l'IA et la personne à prévenir ? |
+| [CAD-2.01.1](/v2/cad-2-01-1/) | Une matrice d'éligibilité aux 7 éléments essentiels d'une IA de confiance est-elle mise en place ? | Vérifie-t-on chaque projet avec une grille des 7 éléments essentiels d'une IA de confiance ? |
+| [CAD-2.01.2](/v2/cad-2-01-2/) | La transparence, l'éthique, équitable, securité, explicabilité, robustesse, gouvernance de données et données privées sont-elles prises en compte ? | Le système est-il vraiment transparent, équitable, sûr, explicable et respectueux des données personnelles ? |
+| [CAD-3.01.1](/v2/cad-3-01-1/) | Toutes les étapes du cycle de vie du projet, de la collecte des données à la fin de vie, sont-elles définies ? | A-t-on prévu toutes les étapes du projet, de la collecte des données à l'arrêt du service ? |
+| [CAD-3.01.2](/v2/cad-3-01-2/) | Quels sont les moyens pour minimiser l'impact environnemental et sociétal de chaque processus unitaire ? | Agit-on à chaque étape pour réduire les impacts sur l'environnement et la société ? |
+| [CAD-3.01.3](/v2/cad-3-01-3/) | Les limites environnementales et les risques éthiques/réglementaires de chaque étape.sont-ils définis ? | A-t-on fixé des limites à ne pas dépasser à chaque étape ? |
+| [CAD-4.02.1](/v2/cad-4-02-1/) | Le catalogue des outils est-il constitué et mis à disposition ? | Existe-t-il une liste des outils que les équipes peuvent utiliser ? |
+| [CAD-4.02.2](/v2/cad-4-02-2/) | Suit-on les outils pour bénéficier des dernières avancées méthodologiques et techniques ? | Vérifie-t-on régulièrement si de meilleurs outils existent ? |
+| [CAD-6.05](/v2/cad-6-05/) | Applique-t-on les recommandations d'un référentiel d'hébergement, comme le RGESN, aux données du système d'IA ? | Suit-on des règles d'hébergement, comme celles du RGESN, pour les données de l'IA ? |
+| [CAD-7.01](/v2/cad-7-01/) | La phase de POC prévoit-elle une revue critique du modèle choisi avant la décision de lancement en production ? | Réexamine-t-on le modèle après l'essai, avant de le lancer ? |
+| [CAD-7.02](/v2/cad-7-02/) | L'usage réel du service montre-t-il qu'une technologie plus sobre que l'IA pourrait assurer une partie du traitement ? | Peut-on retirer l'IA de certaines tâches et les faire plus simplement ? |
+| [CAD-8.02](/v2/cad-8-02/) | Les revues d'usage et les mises à jour réexaminent-elles la pertinence du modèle au regard de ses bénéfices et de ses impacts ? | À chaque mise à jour, vérifie-t-on que le modèle vaut toujours ce qu'il consomme ? |
+| [BCK-3.01.1](/v2/bck-3-01-1/) | Partage-t-on en open source les modèles d'apprentissage, les données non sensibles et un jeu d'essai ? | Partage-t-on en open source le modèle, les données non sensibles et un jeu d'essai ? |
+| [BCK-3.01.2](/v2/bck-3-01-2/) | L'empreinte énergétique et les valeurs éthiques/CGU... sont-elles documentées ? | La documentation indique-t-elle ce que le modèle consomme et ses règles d'usage ? |
+
+**Fiches réécrites** : [STR-1.02.1](/v2/str-1-02-1/), [STR-1.02.2](/v2/str-1-02-2/), [STR-1.03.1](/v2/str-1-03-1/), [STR-1.03.2](/v2/str-1-03-2/), [STR-1.03.3](/v2/str-1-03-3/), [STR-1.05.1](/v2/str-1-05-1/), [STR-1.05.2](/v2/str-1-05-2/), [STR-1.05.3](/v2/str-1-05-3/), [STR-2.01.1](/v2/str-2-01-1/), [STR-2.01.2](/v2/str-2-01-2/), [STR-4.01](/v2/str-4-01/), [STR-4.02](/v2/str-4-02/), [STR-4.03](/v2/str-4-03/), [STR-5.01](/v2/str-5-01/), [STR-5.02](/v2/str-5-02/), [STR-5.03](/v2/str-5-03/), [CAD-2.01.1](/v2/cad-2-01-1/), [CAD-2.01.2](/v2/cad-2-01-2/), [CAD-3.01.1](/v2/cad-3-01-1/), [CAD-3.01.2](/v2/cad-3-01-2/), [CAD-3.01.3](/v2/cad-3-01-3/), [CAD-4.02.1](/v2/cad-4-02-1/), [CAD-4.02.2](/v2/cad-4-02-2/), [CAD-7.01](/v2/cad-7-01/), [CAD-7.02](/v2/cad-7-02/), [CAD-8.02](/v2/cad-8-02/), [BCK-3.01.1](/v2/bck-3-01-1/), [BCK-3.01.2](/v2/bck-3-01-2/).
+
+La question Green IT « Le projet sera t il facilement transferrable ? » est retirée de [STR-1.02.2](/v2/str-1-02-2/) : elle répétait la question principale.
+
+<details>
+<summary>Textes d'origine des onze groupes</summary>
+
+### STR-1.02.1 à STR-1.02.4
+
+- **Pourquoi**, STR-1.02.1, STR-1.02.2, STR-1.02.3, STR-1.02.4 : A t'on maximiser la durabilité de la solution afin d'éviter des coûts supplémentaires (financier et environnementaux) à l'avenir et la transferabilité de la solution IA afin qu'il puisse être réutilisée pour d'autres cas d'applications ou sur d'autres projets
+- **Comment tester**, STR-1.02.1, STR-1.02.2, STR-1.02.3, STR-1.02.4 : Chaque étape présente t-il un caractére durable et transférable ? Sinon ai je réutiliser des éléments existants durables et réutilisables dès leur conception?
+
+### STR-1.03.1 à STR-1.03.3
+
+- **Pourquoi**, STR-1.03.1 : N'y a t'il pas d'autres alternatives qui répondent au besoin client ( statistiques? ) moins énergivores ?
+- **Comment tester**, STR-1.03.1, STR-1.03.2, STR-1.03.3 : Grille besoin versus options
+- **Pourquoi**, STR-1.03.2 : Explication : peut-on traiter le sujet avec une méthode alternative à l'IA ?
+- **Pourquoi**, STR-1.03.3 : Explication : Peut-on traiter le sujet avec des IA moins energivore ? N'y a t'il pas d'autres alternatives qui répondent au besoin client ( statistiques? ) moins énergivores ?
+
+### STR-1.05.1 à STR-1.05.3
+
+- **Pourquoi**, STR-1.05.1, STR-1.05.2, STR-1.05.3 : Disposer d'interlocuteurs facilement identifiables et mettre en place une équipe facilement identifiable , inclusive et multidisciplinaire. Ils auront le rôle de gérer les comportements émergents et de la maintenance de l'IA. Rôle équivalent à celui de chatbot master qui modére un bot 'classique'.
+- **Comment tester**, STR-1.05.1, STR-1.05.2, STR-1.05.3 : Liste à minima non négociable : juriste / RSE ou numérique responsable
+
+### STR-2.01.1 à STR-2.01.2
+
+- **Pourquoi**, STR-2.01.1, STR-2.01.2 : La gouvernance des données sur l'ensemble du cycle de vie est-elle établie comme pré-requis ?
+- **Comment tester**, STR-2.01.1, STR-2.01.2 : Existence d'une référence documentaire ?
+
+### STR-4.01 à STR-4.03
+
+- **Pourquoi**, STR-4.01, STR-4.02, STR-4.03 : Les utilisateurs et les métiers ont de plus en plus d'outils IA disponibles pour construire des éléments répondant à un besoin spécifique. Ces pratiques non encadrées par une gouvernance IA peuvent générer des failles de sécurité, des brèches dans le suivi réglementaire, une dette technique hors de controle, et enfin des duplications de fonctionnalités nécessitant des sur-investissements financiers et des impacts énergétiques / environnementaux exponentiels
+- **Comment tester**, STR-4.01, STR-4.02, STR-4.03 : Une charte de bonnes pratiques de l'IA est diffusée, avec un processus d'approbation par la gouvernance IA des déploiements par et pour les métiers
+- **Cas d'usage**, STR-4.01, STR-4.02, STR-4.03 : Encadrer le "VIBE CODING" Génération applicative par les métiers
+
+### STR-5.01 à STR-5.03
+
+- **Pourquoi**, STR-5.01, STR-5.02, STR-5.03 : Dans les différents cas d'usages identifiés il paraît important de faire apparaître une nuance sur la finalité et le mode de fourniture du système d’IA. Par exemple est-ce l'on implémente une IA généraliste qui va traiter des besoins utilisateurs « On - demand » (par exemple mettre à disposition un chat : CHATGPT, GEMINI, ... dans l'organisation) auquel cas les usages sont imprévisibles, difficiles à encadrer et pourraient se multiplier rapidement. Ou implémente-t-on un système d’IA destiné à répondre à un besoin métier ciblé (par exemple mise en oeuvre d'une IA de contrôle et prévisions de stocks) dans ce cas les usages sont sous contrôle. A ce titre L'INR met à disposition en accès libre une charte sur l"IA
+- **Comment tester**, STR-5.01, STR-5.02, STR-5.03 : Les usages sont définis
+- **Cas d'usage**, STR-5.01, STR-5.02, STR-5.03 : Déploiement de l'IA dans une organisation pour répondre à une demande de "try & learn"
+
+### CAD-2.01.1 à CAD-2.01.2
+
+- **Pourquoi**, CAD-2.01.1, CAD-2.01.2 : Applique-t-on le règlement européen sur l'IA (IA Act), en vigueur depuis août 2024 et applicable par étapes, aux systèmes d'IA à haut risque (biométrie, ...) ? La matrice d'éligibilité n'existe pas encore, mais des frameworks commencent à émerger, sont-ils suivis ?
+- **Comment tester**, CAD-2.01.1, CAD-2.01.2 : La matrice est-elle appliquée à toutes les IA avec des modulations en fonction du risque ? Un indice de confiance est-il prévu et exposé ?
+- **Cas d'usage**, CAD-2.01.1, CAD-2.01.2 : Identification du risque juridique pour évaluer le risque projet
+
+### CAD-3.01.1 à CAD-3.01.3
+
+- **Pourquoi**, CAD-3.01.1, CAD-3.01.2, CAD-3.01.3 : La frugalité de l'IA et les risques éthiques sont-ils pris en compte, au même titre que tous les traitements informatiques ?
+- **Comment tester**, CAD-3.01.1, CAD-3.01.2, CAD-3.01.3 : La documentation est-elle disponible ? La grille d'instruction (bonnes pratiques) est-elle mise à disposition des projets ?
+
+### CAD-4.02.1 à CAD-4.02.2
+
+- **Pourquoi**, CAD-4.02.1, CAD-4.02.2 : Le catalogue des composants, procédures, outils présentant les enjeux NR est-il disponible et mis à jour ? Tracer les arguments retenus leur des choix.
+- **Comment tester**, CAD-4.02.1, CAD-4.02.2 : Existe-t-il une référence documentaire, quelle est sa fréquence de revue ?
+- **Cas d'usage**, CAD-4.02.1, CAD-4.02.2 : Proche des démarches d'architecture / urbanisation
+
+### CAD-7.01 à CAD-8.02
+
+- **Pourquoi**, CAD-7.01, CAD-7.02, CAD-8.02 : Le RGESN note qu'il faut revoir régulièrement la plus value de la phase d'entraînement en la rattachant au besoin
+- **Comment tester**, CAD-7.01, CAD-7.02, CAD-8.02 : documenter le lien avec les fonctionnalités du service et les raisons expliquant la nécessité de l’inclusion d’une phase d’entraînement (critère 9.1)
+- **Cas d'usage**, CAD-7.01, CAD-7.02 : Eviter les phases de réentrainement
+
+### BCK-3.01.1 à BCK-3.01.2
+
+- **Pourquoi**, BCK-3.01.1, BCK-3.01.2 : Prise de conscience par les concepteurs des risques & avantages de l'ouverture. Associer au partage open-source du modèle des informations permettant son utilisation à un moindre coût environnemental (mesure de la consommation du modèle dans d'autres cas d'utilisation, bonnes pratiques de son utilisation, etc.)
+- **Comment tester**, BCK-3.01.1, BCK-3.01.2 : Est qu'une documentation numérique responsable est associée au modèle en open source ?
+
+</details>
+
 ## Tests, indicateurs et définitions
 
 Le 22 décembre 2026.

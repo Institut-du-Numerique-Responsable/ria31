@@ -15,8 +15,6 @@ Les corrections déjà faites sont dans le [journal public](https://ref-ia.isit-
   - Guide RAG : seules les recommandations citées dans les fiches sont reprises.
 - CAD-6.03 (supprimer les données obsolètes) : test et indicateurs portent sur la documentation de l'hébergement, comme CAD-6.02.
 - STR-6.07 et STR-6.08 : le pourquoi et les limites restent ceux de STR-6.06 (GPEC).
-- STR-5.02 (objectifs) et STR-5.03 (risques) : test de STR-5.01, « Les usages sont définis ».
-- CAD-7.01, CAD-7.02 et CAD-8.02 : le test porte sur la phase d'entraînement. Il cite « critère 9.1 » sans dire qu'il s'agit du RGESN.
 - CAD-9 demande d'« éviter d'imposer des spécifications additionnelles ». Ses deux critères portent sur un référentiel d'impacts et sur des modules.
 - FRT-1.04 (filigranes) : la limite est celle de FRT-1.03.
 
@@ -34,10 +32,9 @@ Les corrections déjà faites sont dans le [journal public](https://ref-ia.isit-
 
 ### Doublons possibles
 
-- Onze groupes de fiches partagent le même test, mot pour mot, depuis le classeur. Chaque fiche a besoin de son propre test, ou le groupe doit fusionner : STR-1.02.1 à 1.02.4, STR-1.03.1 à 1.03.3, STR-1.05.1 à 1.05.3, STR-2.01.1 et 2.01.2, STR-4.01 à 4.03, STR-5.01 à 5.03, CAD-2.01.1 et 2.01.2, CAD-3.01.1 à 3.01.3, CAD-4.02.1 et 4.02.2, CAD-7.01, 7.02 et 8.02, BCK-3.01.1 et 3.01.2.
+- Fiches réécrites le 22 décembre 2026 pour retirer les doublons de onze groupes : pourquoi, exemples et tests à valider.
 
 - CAD-4.04 et CAD-9.01 : suivi des impacts environnementaux.
-- STR-1.02.1 à STR-1.02.4 : durabilité et transférabilité, avec le même argumentaire et le même test.
 - STR-1.03.2 et CAD-7.02 : remplacer l'IA par une technique plus sobre.
 
 ### Restes de saisie visibles en ligne
