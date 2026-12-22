@@ -1,0 +1,9 @@
+code: "CAD-4.03"
+version: "v2"
+famille: "cadrage"
+recommandation: "CAD-4"
+statut: "brouillon"
+themes: ["green-it", "explicabilite"]
+acteurs: []
+odd: []
+impacts: []

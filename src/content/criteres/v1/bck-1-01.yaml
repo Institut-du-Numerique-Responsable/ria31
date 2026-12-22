@@ -1,0 +1,11 @@
+code: "BCK-1.01"
+version: "v1"
+famille: "socle"
+recommandation: "BCK-1"
+statut: "valide"
+themes: []
+difficulte: "difficile"
+recurrence: "periodique"
+acteurs: ["dev", "data-scientist", "rssi"]
+odd: []
+impacts: ["prosperite", "personnes"]

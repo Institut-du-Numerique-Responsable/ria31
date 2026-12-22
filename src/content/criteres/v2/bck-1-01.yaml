@@ -1,0 +1,12 @@
+code: "BCK-1.01"
+version: "v2"
+famille: "socle"
+recommandation: "BCK-1"
+statut: "brouillon"
+themes: ["securite", "green-it"]
+difficulte: "difficile"
+recurrence: "periodique"
+acteurs: ["dev", "data-scientist", "rssi"]
+odd: []
+impacts: ["prosperite", "personnes"]
+afnor_spec: "BP5"

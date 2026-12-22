@@ -1,0 +1,12 @@
+code: "BCK-2.01"
+version: "v2"
+famille: "socle"
+recommandation: "BCK-2"
+statut: "brouillon"
+themes: ["utilite", "green-it", "apprentissage"]
+difficulte: "moyen"
+recurrence: "mise-a-jour"
+acteurs: ["rse-nr", "chef-projet", "product-owner", "data-scientist", "cdo"]
+odd: [6, 7, 12, 13]
+impacts: ["prosperite", "planete"]
+afnor_spec: "BP4 BP23 BP27 BP29 BP30"

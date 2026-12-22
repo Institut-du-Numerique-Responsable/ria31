@@ -1,0 +1,12 @@
+code: "STR-1.03.1"
+version: "v2"
+famille: "strategie"
+recommandation: "STR-1"
+statut: "brouillon"
+themes: ["utilite"]
+difficulte: "simple"
+recurrence: "mise-a-jour"
+acteurs: ["chef-projet", "product-owner", "rse-nr"]
+odd: [12]
+impacts: ["prosperite", "personnes", "planete"]
+afnor_spec: "BP1 BP3"

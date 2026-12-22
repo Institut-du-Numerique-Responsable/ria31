@@ -1,0 +1,12 @@
+code: "BCK-4.01"
+version: "v2"
+famille: "socle"
+recommandation: "BCK-4"
+statut: "brouillon"
+themes: ["securite", "green-it"]
+difficulte: "simple"
+recurrence: "mise-a-jour"
+acteurs: ["data-scientist", "product-manager"]
+odd: [5, 6, 7, 8, 12, 13, 16, 17]
+impacts: ["prosperite", "personnes", "planete"]
+afnor_spec: "BP19"

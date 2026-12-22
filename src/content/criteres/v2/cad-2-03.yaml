@@ -1,0 +1,11 @@
+code: "CAD-2.03"
+version: "v2"
+famille: "cadrage"
+recommandation: "CAD-2"
+statut: "brouillon"
+themes: ["securite", "explicabilite", "socio-ethique"]
+difficulte: "difficile"
+recurrence: "periodique"
+acteurs: ["rse-nr", "referent-ia", "chef-projet"]
+odd: [5, 8, 10, 16, 17]
+impacts: ["prosperite", "personnes"]

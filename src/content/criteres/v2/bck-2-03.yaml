@@ -1,0 +1,12 @@
+code: "BCK-2.03"
+version: "v2"
+famille: "socle"
+recommandation: "BCK-2"
+statut: "brouillon"
+themes: ["utilite", "explicabilite", "apprentissage"]
+difficulte: "simple"
+recurrence: "mise-a-jour"
+acteurs: ["rse-nr", "chef-projet", "product-owner", "data-scientist", "cdo"]
+odd: [6, 7, 12, 13]
+impacts: ["prosperite", "personnes", "planete"]
+ia_act: true

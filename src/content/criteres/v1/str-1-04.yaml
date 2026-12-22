@@ -1,0 +1,11 @@
+code: "STR-1.04"
+version: "v1"
+famille: "strategie"
+recommandation: "STR-1"
+statut: "valide"
+themes: []
+difficulte: "moyen"
+recurrence: "unitaire"
+acteurs: ["rh", "manager", "equipe-projet", "chef-projet", "product-owner"]
+odd: [5, 8, 10, 12, 17]
+impacts: ["prosperite", "personnes", "planete"]

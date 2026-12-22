@@ -1,0 +1,12 @@
+code: "UX-1.03-3"
+version: "v1"
+famille: "experience"
+recommandation: "UX-1"
+statut: "valide"
+themes: []
+difficulte: "simple"
+recurrence: "mise-a-jour"
+acteurs: ["rse-nr"]
+odd: []
+impacts: ["prosperite", "personnes"]
+ia_act: true

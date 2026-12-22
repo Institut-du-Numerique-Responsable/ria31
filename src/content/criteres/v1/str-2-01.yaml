@@ -1,0 +1,11 @@
+code: "STR-2.01"
+version: "v1"
+famille: "strategie"
+recommandation: "STR-2"
+statut: "valide"
+themes: []
+difficulte: "difficile"
+recurrence: "mise-a-jour"
+acteurs: ["cdo"]
+odd: [12]
+impacts: ["prosperite", "personnes", "planete"]

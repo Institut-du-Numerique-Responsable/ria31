@@ -1,0 +1,11 @@
+code: "STR-1.01"
+version: "v1"
+famille: "strategie"
+recommandation: "STR-1"
+statut: "valide"
+themes: []
+difficulte: "simple"
+recurrence: "unitaire"
+acteurs: ["product-owner", "rse-nr", "metier"]
+odd: []
+impacts: ["prosperite", "personnes", "planete"]

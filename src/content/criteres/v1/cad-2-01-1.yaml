@@ -1,0 +1,11 @@
+code: "CAD-2.01-1"
+version: "v1"
+famille: "cadrage"
+recommandation: "CAD-2"
+statut: "valide"
+themes: []
+difficulte: "difficile"
+recurrence: "mise-a-jour"
+acteurs: ["rse-nr", "referent-ia", "chef-projet"]
+odd: [5, 8, 10, 16, 17]
+impacts: ["prosperite", "personnes"]

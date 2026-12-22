@@ -1,0 +1,53 @@
+name: Vérifier et publier
+
+# Toute proposition est construite et testée. Seule la branche main est publiée.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          ASTRO_TELEMETRY_DISABLED: 1
+      - run: npm test
+      - name: Envoyer le site sur l'hébergement
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          CLE: ${{ secrets.OVH_CLE_SSH }}
+          COMPTE: ${{ secrets.OVH_COMPTE }}
+          HOTE: ssh.cluster127.hosting.ovh.net
+        run: |
+          [ -n "$CLE" ] && [ -n "$COMPTE" ] || { echo "::error::Secrets OVH_CLE_SSH et OVH_COMPTE absents : site non publié."; exit 1; }
+          umask 077
+          printf '%s\n' "$CLE" > "$RUNNER_TEMP/cle"
+          # La clé du serveur limite l'accès au seul dossier du site : la destination est donc « ./ ».
+          rsync -rlvz --delete --checksum --exclude=/archives/ \
+            -e "ssh -i $RUNNER_TEMP/cle -o IdentitiesOnly=yes -o BatchMode=yes -o UserKnownHostsFile=.github/serveur-ovh" \
+            dist/ "$COMPTE@$HOTE:./"
+          rm -f "$RUNNER_TEMP/cle"
+      - name: Comparer la page en ligne au site construit
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          curl -sSf --retry 3 --max-time 20 -A "Mozilla/5.0 (compatible; ria31-verification)" -o enligne.html https://ref-ia.isit-europe.org/
+          cmp enligne.html dist/index.html

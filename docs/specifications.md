@@ -17,15 +17,17 @@ Version du 22 décembre 2026. La [conception](2026-12-22-refonte-ria31-conceptio
 | N° | Fonction | Critère d'acceptation |
 |---|---|---|
 | F1 | Lire une fiche | Tout le texte s'affiche sans JavaScript. |
-| F2 | Filtrer | Famille, thème, acteur, difficulté, statut. Plusieurs valeurs d'un même filtre s'additionnent ; deux filtres différents se croisent. L'adresse de la page garde les filtres. |
+| F2 | Filtrer | Famille, thème, acteur, difficulté, statut, ODD. Plusieurs valeurs d'un même filtre s'additionnent ; deux filtres différents se croisent. L'adresse de la page garde les filtres. |
 | F3 | Chercher | Recherche dans les textes de la langue affichée. |
 | F4 | Changer de langue | Le lecteur reste sur la même fiche. |
 | F5 | Lire une fiche non traduite | Le texte français s'affiche avec un avertissement. |
 | F6 | Modifier une fiche | Le lien ouvre le bon fichier sur GitHub. |
 | F7 | Proposer sans compte | Le code du critère est prérempli ; le GT reçoit un courriel. |
 | F8 | Télécharger | CSV, JSON et Excel, avec format et poids affichés. |
-| F9 | Suivre un ancien lien | `?id=STR-1_01` ouvre la fiche correspondante de la version 1. |
+| F9 | Suivre un ancien lien | `?id=STR-1_01` ouvre la fiche correspondante de la version 1. `?famille=STRATEGIE&reco=STR-1` ouvre la recommandation. |
 | F10 | Consulter le glossaire | Chaque terme a un lien direct. |
+| F11 | Lire la méthode | Le texte du GT (version 1.21, juin 2024) est une page du site, sans les noms des contributeurs. |
+| F12 | Partager une fiche | Chaque critère a sa description ; toutes les pages ont l'image `partage.png`. |
 
 ## 3. Versions du référentiel
 
@@ -37,7 +39,7 @@ Version du 22 décembre 2026. La [conception](2026-12-22-refonte-ria31-conceptio
 
 ### Champs communs aux langues
 
-Un fichier YAML par critère, `src/content/criteres/<version>/<code>.yaml`.
+Un fichier YAML par critère, `src/content/criteres/<version>/<adresse>.yaml`, avec la même adresse que la fiche : `str-1-04`.
 
 | Champ | Obligatoire | Valeurs |
 |---|---|---|
@@ -53,6 +55,7 @@ Un fichier YAML par critère, `src/content/criteres/<version>/<code>.yaml`.
 | `odd` | Oui, liste vide admise | Nombres de 1 à 17 |
 | `impacts` | Oui, liste vide admise | `prosperite`, `personnes`, `planete` |
 | `ia_act` | Non | Vrai ou faux |
+| `afnor_spec` | Non | Référence de la bonne pratique AFNOR SPEC, comme `BP13` |
 | `revue` | Non | Date de la prochaine revue |
 
 Acteurs : `dev`, `designer`, `chef-projet`, `product-owner`, `product-manager`, `manager`, `rse-nr`, `rh`, `dsi`, `equipe-projet`, `data-scientist`, `data-engineer`, `cdo`, `rssi`, `juridique`, `ethique`, `metier`, `referent-ia`, `referent-accessibilite`.
@@ -61,7 +64,7 @@ Un champ facultatif absent s'affiche « à compléter » dans la V2.
 
 ### Textes traduits
 
-Un fichier Markdown par critère et par langue. Le titre est la question du critère. Sections, dans cet ordre : Pourquoi, Comment tester, Questions par thème, Indicateurs, Limites. Une section sans contenu est omise.
+Un fichier Markdown par critère et par langue. Le titre est la question du critère. Sections, dans cet ordre : Pourquoi, Comment tester, Questions par thème, Indicateurs, Limites, Cas d'usage, Avis n° 7 du CNPEN. Une section sans contenu est omise.
 
 | Emplacement | Adresse |
 |---|---|
@@ -73,6 +76,15 @@ Un fichier Markdown par critère et par langue. Le titre est la question du crit
 - Le traducteur saisit `a-relire` ou `validee`.
 - Le site calcule « à traduire » si le fichier manque, et « à mettre à jour » si le texte français a changé depuis la traduction. Chaque traduction garde pour cela une empreinte du texte français.
 - Langues au lancement : français et anglais. Ajouter une langue demande une ligne de configuration, un dossier et les libellés de l'interface.
+
+### Icônes des ODD
+
+Le site affiche les icônes officielles de l'ONU, en français et en anglais. `public/odd-fr.webp` et `public/odd-en.webp` contiennent chacun les 17 icônes, pour ne charger qu'une image par page.
+
+- Ne pas redessiner, recolorer ni recadrer une icône : l'ONU demande de la montrer entière, avec son texte.
+- Garder le logo INR sur la page et le lien vers les règles d'usage de l'ONU sous les icônes.
+- Usage informatif seulement. L'ONU demande une autorisation écrite pour un usage commercial ou une collecte de fonds.
+- Sources : fichiers français du site de l'ONU, repris de Wikimedia Commons (`F_SDG-goals_icons-individual-rgb-*.png`) ; affiche anglaise officielle de 2020.
 
 ## 5. Reprise du classeur
 
@@ -92,6 +104,7 @@ Règles :
 
 - Le script lit une liste fermée d'onglets et de colonnes. `INSCRITS` n'en fait pas partie.
 - Il s'arrête sur une valeur inconnue au lieu de la deviner.
+- Sur 18 critères récents, l'argumentaire, le test et la difficulté ont glissé d'une colonne. Le script les remet en place.
 - Il compare code et texte avant de fusionner la V2 et la V3-2. Il produit une liste des écarts pour le GT, dont `STR-1.05.1`, `STR-1.05.2` et `BCK-1.02`.
 - Sur la version 1, le second `STR-1.03-1` garde son code et reçoit l'adresse `/v1/str-1-03-1-bis/`.
 
@@ -99,10 +112,10 @@ Règles :
 
 1. Une proposition arrive par GitHub ou par courriel.
 2. Les contrôles automatiques vérifient les fiches.
-3. Un relecteur du GT décide. Un refus reçoit une explication.
+3. Un relecteur du GT décide. Il explique ses refus.
 4. L'acceptation déclenche la publication.
 
-La branche `main` est protégée : une relecture et des contrôles réussis sont exigés. Sur l'offre GitHub gratuite, cette protection et GitHub Pages demandent un dépôt public.
+GitHub refuse une modification de `main` sans relecture ni contrôles réussis. Sur l'offre gratuite, l'INR doit rendre le dépôt public pour activer cette protection et GitHub Pages.
 
 ### Formulaire sans compte
 
@@ -132,7 +145,7 @@ La branche `main` est protégée : une relecture et des contrôles réussis sont
 
 ## 9. Décisions attendues de l'INR
 
-1. Licence des contenus : CC BY-SA 4.0 proposée. Licence du code à choisir.
+1. Licence du code. Les contenus sont sous CC BY-SA 4.0 (décision du 22 décembre 2026), hors logos et icônes de l'ONU.
 2. Relecteurs du GT.
 3. Formulaire sans compte dès la première version : proposé.
 4. Langues au lancement : français et anglais proposés.

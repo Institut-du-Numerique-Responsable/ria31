@@ -1,0 +1,11 @@
+code: "CAD-4.02"
+version: "v1"
+famille: "cadrage"
+recommandation: "CAD-4"
+statut: "valide"
+themes: []
+difficulte: "moyen"
+recurrence: "periodique"
+acteurs: ["data-scientist", "dev", "dsi", "chef-projet"]
+odd: [7, 9, 12, 17]
+impacts: ["prosperite", "personnes", "planete"]

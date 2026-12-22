@@ -1,0 +1,12 @@
+code: "CAD-3.01.3"
+version: "v2"
+famille: "cadrage"
+recommandation: "CAD-3"
+statut: "brouillon"
+themes: ["green-it"]
+difficulte: "moyen"
+recurrence: "mise-a-jour"
+acteurs: ["rse-nr", "referent-ia", "chef-projet"]
+odd: [5, 6, 7, 8, 10, 12, 13, 17]
+impacts: ["prosperite", "personnes", "planete"]
+afnor_spec: "BP7 BP11 BP12"

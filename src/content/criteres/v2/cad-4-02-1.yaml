@@ -1,0 +1,12 @@
+code: "CAD-4.02.1"
+version: "v2"
+famille: "cadrage"
+recommandation: "CAD-4"
+statut: "brouillon"
+themes: ["explicabilite", "socio-ethique"]
+difficulte: "moyen"
+recurrence: "periodique"
+acteurs: ["data-scientist", "dev", "dsi", "chef-projet"]
+odd: [7, 9, 12, 17]
+impacts: ["prosperite", "personnes", "planete"]
+afnor_spec: "BP13 BP16 BP18"

@@ -1,0 +1,13 @@
+code: "BCK-2.02"
+version: "v2"
+famille: "socle"
+recommandation: "BCK-2"
+statut: "brouillon"
+themes: ["explicabilite", "apprentissage"]
+difficulte: "moyen"
+recurrence: "mise-a-jour"
+acteurs: ["rse-nr", "chef-projet", "product-owner", "data-scientist", "cdo"]
+odd: [6, 7, 12, 13]
+impacts: ["prosperite", "personnes", "planete"]
+ia_act: true
+afnor_spec: "BP8 BP31"

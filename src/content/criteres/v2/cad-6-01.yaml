@@ -1,0 +1,12 @@
+code: "CAD-6.01"
+version: "v2"
+famille: "cadrage"
+recommandation: "CAD-6"
+statut: "brouillon"
+themes: ["green-it", "conformite"]
+difficulte: "difficile"
+recurrence: "unitaire"
+acteurs: ["data-scientist", "product-owner", "referent-ia"]
+odd: [7, 9, 13]
+impacts: ["prosperite", "personnes"]
+afnor_spec: "BP5 BP10"

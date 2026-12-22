@@ -1,0 +1,11 @@
+code: "FRT-1.02"
+version: "v1"
+famille: "interface"
+recommandation: "FRT-1"
+statut: "valide"
+themes: []
+difficulte: "difficile"
+recurrence: "mise-a-jour"
+acteurs: ["product-owner", "data-scientist", "rse-nr", "cdo", "rssi"]
+odd: [16, 17]
+impacts: ["prosperite", "personnes", "planete"]

@@ -1,0 +1,11 @@
+code: "STR-6.07"
+version: "v2"
+famille: "strategie"
+recommandation: "STR-6"
+statut: "brouillon"
+themes: ["conformite", "socio-ethique"]
+difficulte: "difficile"
+recurrence: "periodique"
+acteurs: ["manager", "rse-nr", "rh", "juridique", "cdo", "ethique", "referent-ia"]
+odd: []
+impacts: ["prosperite", "personnes", "planete"]

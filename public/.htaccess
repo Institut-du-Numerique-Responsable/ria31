@@ -1,0 +1,71 @@
+# Hébergement OVH mutualisé (Apache).
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{ENV:HTTPS} !=on
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Anciennes adresses du site de 2024 : redirections définitives, pour garder le référencement.
+RewriteRule ^data/method_FR\.pdf/?$ /methode/ [L,R=301]
+RewriteCond %{QUERY_STRING} (?:^|&)id=STR-(\d+)[._](\d+)-(\d+)(?:&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /v1/str-%1-%2-%3/? [L,R=301]
+RewriteCond %{QUERY_STRING} (?:^|&)id=STR-(\d+)[._](\d+)(?:&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /v1/str-%1-%2/? [L,R=301]
+RewriteCond %{QUERY_STRING} (?:^|&)reco=STR-(\d+)(?:&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /v1/#str-%1 [L,NE,QSD,R=301]
+RewriteCond %{QUERY_STRING} (?:^|&)id=CAD-(\d+)[._](\d+)-(\d+)(?:&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /v1/cad-%1-%2-%3/? [L,R=301]
+RewriteCond %{QUERY_STRING} (?:^|&)id=CAD-(\d+)[._](\d+)(?:&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /v1/cad-%1-%2/? [L,R=301]
+RewriteCond %{QUERY_STRING} (?:^|&)reco=CAD-(\d+)(?:&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /v1/#cad-%1 [L,NE,QSD,R=301]
+RewriteCond %{QUERY_STRING} (?:^|&)id=UX-(\d+)[._](\d+)-(\d+)(?:&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /v1/ux-%1-%2-%3/? [L,R=301]
+RewriteCond %{QUERY_STRING} (?:^|&)id=UX-(\d+)[._](\d+)(?:&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /v1/ux-%1-%2/? [L,R=301]
+RewriteCond %{QUERY_STRING} (?:^|&)reco=UX-(\d+)(?:&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /v1/#ux-%1 [L,NE,QSD,R=301]
+RewriteCond %{QUERY_STRING} (?:^|&)id=FRT-(\d+)[._](\d+)-(\d+)(?:&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /v1/frt-%1-%2-%3/? [L,R=301]
+RewriteCond %{QUERY_STRING} (?:^|&)id=FRT-(\d+)[._](\d+)(?:&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /v1/frt-%1-%2/? [L,R=301]
+RewriteCond %{QUERY_STRING} (?:^|&)reco=FRT-(\d+)(?:&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /v1/#frt-%1 [L,NE,QSD,R=301]
+RewriteCond %{QUERY_STRING} (?:^|&)id=BCK-(\d+)[._](\d+)-(\d+)(?:&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /v1/bck-%1-%2-%3/? [L,R=301]
+RewriteCond %{QUERY_STRING} (?:^|&)id=BCK-(\d+)[._](\d+)(?:&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /v1/bck-%1-%2/? [L,R=301]
+RewriteCond %{QUERY_STRING} (?:^|&)reco=BCK-(\d+)(?:&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /v1/#bck-%1 [L,NE,QSD,R=301]
+RewriteCond %{QUERY_STRING} (?:^|&)famille=STRATEGIE(?:&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /v1/?famille=strategie [L,R=301]
+RewriteCond %{QUERY_STRING} (?:^|&)famille=CADRAGE_PROJET(?:&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /v1/?famille=cadrage [L,R=301]
+RewriteCond %{QUERY_STRING} (?:^|&)famille=EXPERIENCE_UTILISATEUR(?:&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /v1/?famille=experience [L,R=301]
+RewriteCond %{QUERY_STRING} (?:^|&)famille=INTERFACE_UTILISATEUR(?:&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /v1/?famille=interface [L,R=301]
+RewriteCond %{QUERY_STRING} (?:^|&)famille=SOCLE_TECHNOLOGIQUE(?:&|$) [NC]
+RewriteRule ^(?:index\.php)?$ /v1/?famille=socle [L,R=301]
+RewriteRule ^index\.php$ /? [L,R=301]
+
+Options -Indexes
+ErrorDocument 404 /404.html
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/svg+xml "access plus 1 month"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType text/javascript "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+</IfModule>
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options nosniff
+  Header set Referrer-Policy strict-origin-when-cross-origin
+</IfModule>
+
+# Accents de llms.txt et robots.txt
+AddDefaultCharset utf-8

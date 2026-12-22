@@ -1,0 +1,11 @@
+code: "CAD-1.01"
+version: "v1"
+famille: "cadrage"
+recommandation: "CAD-1"
+statut: "valide"
+themes: []
+difficulte: "simple"
+recurrence: "periodique"
+acteurs: ["rh", "rse-nr"]
+odd: [4]
+impacts: ["prosperite", "personnes", "planete"]

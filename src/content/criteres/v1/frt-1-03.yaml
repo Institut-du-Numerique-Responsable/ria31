@@ -1,0 +1,12 @@
+code: "FRT-1.03"
+version: "v1"
+famille: "interface"
+recommandation: "FRT-1"
+statut: "valide"
+themes: []
+difficulte: "simple"
+recurrence: "unitaire"
+acteurs: ["juridique", "ethique", "rse-nr", "chef-projet", "product-owner", "manager"]
+odd: [16]
+impacts: ["prosperite", "personnes", "planete"]
+ia_act: true

@@ -4,12 +4,12 @@ Date : 22 décembre 2026. Statut : à valider.
 
 ## Pourquoi
 
-Le RIA31 (référentiel IA éthique et responsable du GT IA de l'INR) s'écrit dans un classeur Excel, puis un administrateur l'importe à la main sur `ref-ia.isit-europe.org`. Le public peut lire, mais pas contribuer. La refonte remplace ce site par une version enrichie, plus simple à maintenir et ouverte aux contributions.
+Le GT IA de l'INR écrit le RIA31, son référentiel IA éthique et responsable, dans un classeur Excel. Un administrateur l'importe à la main sur `ref-ia.isit-europe.org`. Les lecteurs n'ont que le courriel pour proposer un changement. L'INR remplace ce site pour publier la V2, recevoir des contributions et se passer de l'import Excel.
 
 ## Objectifs
 
 - Écrire, corriger et enrichir les critères depuis le web, sans fichier Excel à faire circuler.
-- Permettre à tout internaute de proposer un changement ; le GT décide de ce qui est publié.
+- Recevoir les propositions des internautes ; le GT décide de ce qu'il publie.
 - Garder l'historique : qui a changé quoi, quand et pourquoi.
 - Supprimer la base PHP, l'import Excel et l'espace d'administration.
 - Publier le référentiel en plusieurs langues, avec le français comme référence.
@@ -40,7 +40,7 @@ Points relevés :
 - Sur le site, deux critères portent le même code `STR-1_03-1`. Le second n'a donc pas de lien propre.
 - Dans la V2, 13 critères n'ont pas d'argumentaire et 13 n'ont pas de test.
 - Des commentaires de travail subsistent dans les textes `STR-1.05.1` et `STR-1.05.3`, et dans un nom de thème.
-- `STR-1.05.2` ne désigne pas le même critère dans la V2 et dans la V3-2. Rapprocher les onglets par code seul donnerait des informations fausses.
+- `STR-1.05.2` ne désigne pas le même critère dans la V2 et dans la V3-2. Un rapprochement par code seul attribuerait à un critère les acteurs et indicateurs d'un autre.
 - `CAD-4.4` (V2) et `CAD-4.04` (V3-2) sont le même critère.
 - Les définitions de PUE, WUE et CUE sont à corriger : le glossaire écrit « Useless » au lieu de « Usage ».
 - Les mentions de licence se contredisent : CC BY-SA 4.0 dans le classeur et les paramètres du site, Licence Ouverte 2.0 dans le pied de page.
@@ -51,7 +51,7 @@ Points relevés :
 |---|---|---|
 | **A. Dépôt GitHub et site statique (retenue)** | Pas de serveur ni de base à maintenir. Historique et relecture intégrés. Principe déjà utilisé par l'INR pour le guide Architecture informatique responsable. | Compte GitHub gratuit nécessaire pour contribuer directement. |
 | B. Wiki MediaWiki | Édition en ligne connue du public. | Une modification paraît avant relecture. Champs structurés, filtres et exports difficiles à garantir. |
-| C. Application sur mesure (PHP et base de données) | Contribution sans compte GitHub, interface libre. | Comptes, spam, sécurité, RGPD et sauvegardes à gérer. Contraire à l'objectif de maintenance simple. |
+| C. Application sur mesure (PHP et base de données) | Contribution sans compte GitHub, interface libre. | Comptes, spam, sécurité, RGPD et sauvegardes à gérer. L'INR devrait maintenir l'application. |
 
 L'INR a retenu l'approche A, avec Starlight, le 22 décembre 2026.
 
@@ -153,9 +153,9 @@ Un script d'import, utilisé une seule fois, lit uniquement des colonnes explici
 - Textes : onglet V2.
 - Difficulté, ODD, acteurs, indicateurs, récurrence et limites : onglet V3-2, rapprochés par code **et** par texte. Les cas douteux vont dans une liste à vérifier par une personne.
 - Version publiée : données du site actuel, après comparaison avec le site en ligne.
-- Les champs manquants restent vides et signalés « à compléter ». Rien n'est inventé.
-- Les commentaires de travail sont retirés et listés pour le GT.
-- L'onglet `INSCRITS` n'est jamais lu. Le classeur d'origine est exclu du dépôt. Un contributeur n'est nommé qu'avec son accord.
+- Le script laisse vides les champs manquants et le site les signale « à compléter ».
+- Le script retire les commentaires de travail et les liste pour le GT.
+- Le script ne lit pas l'onglet `INSCRITS`. Le `.gitignore` exclut le classeur du dépôt. L'INR demande l'accord d'un contributeur avant de le nommer.
 
 ## Vérifications avant mise en ligne
 
@@ -183,4 +183,4 @@ Un script d'import, utilisé une seule fois, lit uniquement des colonnes explici
 - Personnes du GT chargées de relire et d'accepter les propositions.
 - Accord des personnes à citer comme contributrices.
 
-Ces points ne bloquent pas la construction locale. Ils doivent être réglés avant la publication.
+L'INR tranche ces points avant la publication. La construction locale peut commencer sans eux.

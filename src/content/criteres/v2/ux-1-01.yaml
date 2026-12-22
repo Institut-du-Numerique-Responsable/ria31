@@ -1,0 +1,12 @@
+code: "UX-1.01"
+version: "v2"
+famille: "experience"
+recommandation: "UX-1"
+statut: "brouillon"
+themes: ["explicabilite", "conformite", "socio-ethique"]
+difficulte: "simple"
+recurrence: "unitaire"
+acteurs: ["rse-nr"]
+odd: []
+impacts: ["prosperite", "personnes"]
+afnor_spec: "BP21 BP23"

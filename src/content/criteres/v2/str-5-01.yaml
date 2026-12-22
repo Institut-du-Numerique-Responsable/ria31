@@ -1,0 +1,11 @@
+code: "STR-5.01"
+version: "v2"
+famille: "strategie"
+recommandation: "STR-5"
+statut: "brouillon"
+themes: ["explicabilite", "apprentissage", "socio-ethique"]
+difficulte: "simple"
+recurrence: "unitaire"
+acteurs: ["manager", "dsi", "metier"]
+odd: [9, 12, 17]
+impacts: ["prosperite", "personnes", "planete"]

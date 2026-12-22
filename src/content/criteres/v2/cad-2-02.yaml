@@ -1,0 +1,12 @@
+code: "CAD-2.02"
+version: "v2"
+famille: "cadrage"
+recommandation: "CAD-2"
+statut: "brouillon"
+themes: ["securite", "green-it", "explicabilite", "apprentissage"]
+difficulte: "difficile"
+recurrence: "mise-a-jour"
+acteurs: ["rse-nr", "referent-ia", "chef-projet"]
+odd: [5, 8, 10, 16, 17]
+impacts: ["prosperite", "personnes"]
+ia_act: true

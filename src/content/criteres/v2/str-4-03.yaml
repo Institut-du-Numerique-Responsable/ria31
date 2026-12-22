@@ -1,0 +1,11 @@
+code: "STR-4.03"
+version: "v2"
+famille: "strategie"
+recommandation: "STR-4"
+statut: "brouillon"
+themes: ["conformite"]
+difficulte: "moyen"
+recurrence: "unitaire"
+acteurs: ["chef-projet", "product-owner", "manager", "rse-nr", "rh", "dsi", "equipe-projet", "data-engineer", "rssi", "juridique", "metier"]
+odd: [9, 12, 17]
+impacts: ["prosperite", "personnes", "planete"]

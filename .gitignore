@@ -1,15 +1,37 @@
 # Classeur source : contient des données personnelles, ne jamais versionner
-origin/
-*.xlsx
+/origin/
 *.xls
+*.xlsx
+*.xlsm
+*.ods
+~$*
+.~lock.*#
 
 # Secrets
 .env
 .env.*
+!.env.example
+*.key
+*.pem
+*.p12
 
-# Produits par la construction
+# Dépendances et fichiers produits par la construction
 node_modules/
 dist/
 .astro/
+coverage/
 
+# Journaux et fichiers temporaires
+*.log
+*.tmp
+*.bak
+
+# macOS (dont les fichiers ._* des disques externes)
 .DS_Store
+._*
+
+# Éditeurs et réglages personnels
+.idea/
+.vscode/
+*.swp
+.claude/settings.local.json

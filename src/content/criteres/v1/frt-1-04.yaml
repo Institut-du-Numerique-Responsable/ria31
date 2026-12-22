@@ -1,0 +1,12 @@
+code: "FRT-1.04"
+version: "v1"
+famille: "interface"
+recommandation: "FRT-1"
+statut: "valide"
+themes: []
+difficulte: "moyen"
+recurrence: "mise-a-jour"
+acteurs: ["juridique", "ethique", "rse-nr", "chef-projet", "product-owner", "manager"]
+odd: [16]
+impacts: ["prosperite", "personnes", "planete"]
+ia_act: true

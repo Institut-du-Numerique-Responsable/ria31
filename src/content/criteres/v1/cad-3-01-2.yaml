@@ -1,0 +1,11 @@
+code: "CAD-3.01-2"
+version: "v1"
+famille: "cadrage"
+recommandation: "CAD-3"
+statut: "valide"
+themes: []
+difficulte: "moyen"
+recurrence: "mise-a-jour"
+acteurs: ["rse-nr", "referent-ia", "chef-projet"]
+odd: [5, 6, 7, 8, 10, 12, 13, 17]
+impacts: ["prosperite", "personnes", "planete"]

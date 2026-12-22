@@ -1,0 +1,12 @@
+code: "CAD-7.01"
+version: "v2"
+famille: "cadrage"
+recommandation: "CAD-7"
+statut: "brouillon"
+themes: ["utilite", "green-it"]
+difficulte: "simple"
+recurrence: "periodique"
+acteurs: ["chef-projet", "product-owner", "data-scientist", "referent-ia"]
+odd: [9, 12]
+impacts: ["prosperite", "planete"]
+afnor_spec: "BP4"

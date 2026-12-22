@@ -1,0 +1,11 @@
+code: "CAD-4.01"
+version: "v1"
+famille: "cadrage"
+recommandation: "CAD-4"
+statut: "valide"
+themes: []
+difficulte: "moyen"
+recurrence: "mise-a-jour"
+acteurs: ["chef-projet", "rse-nr", "product-owner", "juridique"]
+odd: [7, 8, 10, 12, 17]
+impacts: ["prosperite", "personnes", "planete"]

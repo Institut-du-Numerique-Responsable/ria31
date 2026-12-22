@@ -1,0 +1,12 @@
+code: "CAD-1.01"
+version: "v2"
+famille: "cadrage"
+recommandation: "CAD-1"
+statut: "brouillon"
+themes: ["green-it", "socio-ethique"]
+difficulte: "simple"
+recurrence: "periodique"
+acteurs: ["rh", "rse-nr"]
+odd: [4]
+impacts: ["prosperite", "personnes", "planete"]
+afnor_spec: "BP5 BP14"

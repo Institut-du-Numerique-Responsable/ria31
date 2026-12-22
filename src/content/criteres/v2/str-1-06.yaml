@@ -1,0 +1,11 @@
+code: "STR-1.06"
+version: "v2"
+famille: "strategie"
+recommandation: "STR-1"
+statut: "brouillon"
+themes: ["securite", "socio-ethique"]
+difficulte: "simple"
+recurrence: "periodique"
+acteurs: ["rh", "manager", "equipe-projet", "chef-projet", "product-owner"]
+odd: [5, 8, 10, 12, 17]
+impacts: ["prosperite", "personnes"]

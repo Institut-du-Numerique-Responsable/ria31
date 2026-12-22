@@ -1,0 +1,132 @@
+---
+import { getCollection } from 'astro:content';
+import arcs from '../data/arcs-logo-inr.json';
+import Odd from './Odd.astro';
+import { ACTEURS, FAMILLES, ODD, libelle, type Langue } from '../lib/vocabulaire.ts';
+
+const langue: Langue = Astro.locals.starlightRoute.locale === 'en' ? 'en' : 'fr';
+const t = (fr: string, en: string) => (langue === 'en' ? en : fr);
+const p = langue === 'en' ? '/en' : '';
+const v1 = (await getCollection('criteres', (c) => c.data.version === 'v1')).map((c) => c.data);
+const roles = ACTEURS.map((a) => ({ a, n: v1.filter((c) => c.acteurs.includes(a)).length })).filter((x) => x.n)
+  .sort((x, y) => libelle('acteurs', x.a, langue).localeCompare(libelle('acteurs', y.a, langue), langue));
+const familles = FAMILLES.map((f) => ({ f, n: v1.filter((c) => c.famille === f).length }));
+const compte = Object.fromEntries(ODD.map((n) => [n, v1.filter((c) => c.odd.includes(Number(n))).length]).filter(([, n]) => n));
+const fiches = (await getCollection('criteres', (c) => c.data.version === 'v1')).map((c) => c.id.replace('v1/', ''));
+// Textes français du GT, repris de l'ancien site. L'anglais reste à relire.
+const descriptions: Record<string, [string, string]> = {
+  strategie: ["L'étape de stratégie projet permet de déterminer la pertinence et les enjeux du projet.", 'This step determines how relevant the project is and what is at stake.'],
+  cadrage: ["Regroupent les éléments de cadrage projet, les moyens mis en oeuvre, les objectifs et contraintes du projet sur toute la durée de vie du produit cible. Indépendamment du type de gestion projet : AGILE ou cycle en V classique.", 'The scope, resources, goals and constraints of the project over the whole life of the product, whether it is run with Agile or a V-model.'],
+  experience: ["Les étapes et méthodes de conception des services numériques pour définir les meilleures solutions d'interactions avec l'utilisateur.", 'The design steps and methods used to find the best ways for users to interact with the service.'],
+  interface: ["Ensemble des composants en opération sur un terminal utilisateur pour permettre l'utilisation d'un service IA.", "All the components that run on a user's device so that they can use an AI service."],
+  socle: ['Le socle technologique représente la traduction informatique des processus métiers, les moyens techniques et données mis en oeuvre pour leur utilisation, ainsi que toutes les interactions externes mises en oeuvre pour leur réalisation.', 'The software that carries out business processes, the technical resources and data it uses, and all the external interactions it needs.'],
+};
+---
+
+<div class="accueil not-content" data-fiches={fiches.join(' ')}>
+  <section class="tete">
+    <div>
+      <h1 id="_top">{t('Vérifiez que votre service d’IA est responsable', 'Check that your AI service is responsible')}</h1>
+      <p>{t('Le RIA31 réunit 41 critères, avec un test pour chacun. Commencez par ceux qui concernent votre métier.', 'RIA31 brings together 41 criteria to check and test. Start with the ones that match your job.')}</p>
+      <form action={`${p}/v1/`}>
+        <label for="role">{t('Votre rôle', 'Your role')}</label>
+        <select id="role" name="acteur">
+          {roles.map(({ a, n }) => <option value={a}>{libelle('acteurs', a, langue)} ({n})</option>)}
+        </select>
+        <button class="ria-bouton">{t('Voir mes critères', 'Show my criteria')}</button>
+      </form>
+      <p><a href={`${p}/v1/`}>{t('Parcourir les 41 critères', 'Browse all 41 criteria')}</a></p>
+    </div>
+    {/* Tracés du logo INR, de l'arc extérieur à l'arc intérieur. Ne pas les redessiner ni les tourner. */}
+    <svg viewBox="290 35.5 142 130" aria-hidden="true">
+      {arcs.map((d, i) => <path class={`arc a${i}`} d={d} />)}
+    </svg>
+  </section>
+
+  <section>
+    <h2>{t('Cinq familles, du besoin au code', 'Five families, from need to code')}</h2>
+    <ul class="familles">
+      {familles.map(({ f, n }, i) => (
+        <li class={`f${i}`}>
+          <a href={`${p}/v1/?famille=${f}`}>{libelle('familles', f, langue)}</a>
+          <span>{t(...descriptions[f])}</span>
+          <strong>{n} {t('critères', 'criteria')}</strong>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section>
+    <h2>{t('Les objectifs de développement durable concernés', 'Related Sustainable Development Goals')}</h2>
+    <p class="intro">{t('Choisissez un objectif de l’ONU pour voir les critères qui s’y rattachent.', 'Pick a UN goal to see the criteria linked to it.')}</p>
+    <Odd odd={Object.keys(compte).map(Number)} version="v1" langue={langue} compte={compte} />
+  </section>
+
+  <section>
+    <h2>{t('Qu’est-ce que le RIA31 ?', 'What is RIA31?')}</h2>
+    <p class="intro">{t('Le RIA31 est le référentiel d’IA éthique et responsable de l’Institut du Numérique Responsable (INR). Il sert à vérifier un service d’IA, de la stratégie du projet jusqu’au code, avec 41 critères répartis en cinq familles. Il complète le GR491, le guide de conception responsable de services numériques de l’INR.', 'RIA31 is the ethical and responsible AI framework of the Institut du Numérique Responsable (INR). It helps you check an AI service, from project strategy to code, with 41 criteria in five families. It complements GR491, the INR handbook on responsible digital service design.')}</p>
+    <p class="intro">{t('Vous pouvez le consulter et le réutiliser gratuitement, sous licence CC BY-SA 4.0.', 'You can read and reuse it free of charge, under the CC BY-SA 4.0 licence.')}</p>
+  </section>
+
+  <section class="v2">
+    <h2>{t('Participez à la V2', 'Help write V2')}</h2>
+    <p>{t('Le groupe de travail prépare 77 critères. Il ajoute la gouvernance, l’hébergement, l’accessibilité et les effets de l’IA sur le travail. Lisez les brouillons et proposez vos corrections.', 'The working group is drafting 77 criteria. It adds governance, hosting, accessibility and the effects of AI on work. Read the drafts and suggest corrections.')}</p>
+    <a class="ria-bouton" href={`${p}/v2/`}>{t('Lire les brouillons', 'Read the drafts')}</a>
+  </section>
+
+  <p>{t('Un sigle inconnu ?', 'Unknown acronym?')} <a href={`${p}/glossaire/`}>{t('Consultez le glossaire', 'Check the glossary')}</a> {t('Besoin du mode d’emploi ?', 'Need the instructions?')} <a href={`${p}/methode/`}>{t('Lisez la méthode', 'Read the method')}</a></p>
+</div>
+
+<script>
+  // Liens de l'ancien site : ?id=STR-1_01, ?famille=STRATEGIE&reco=STR-1.
+  import { nouvelleAdresse } from '../lib/anciens-liens.ts';
+  const fiches = document.querySelector<HTMLElement>('.accueil')!.dataset.fiches!.split(' ');
+  const adresse = nouvelleAdresse(new URLSearchParams(location.search), fiches);
+  if (adresse) location.replace(adresse);
+</script>
+
+<style>
+  .accueil { display: grid; grid-template-columns: minmax(0, 1fr); gap: 3.5rem; }
+  /* Bandeau pleine largeur, identique en mode clair et sombre. */
+  .tete { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem 3rem; align-items: center; padding-block: 3rem; background: #0f2d52; color: #dde8f5; box-shadow: 0 0 0 100vmax #0f2d52; clip-path: inset(0 -100vmax); }
+  .tete > div { display: grid; gap: 1.25rem; min-width: 0; grid-template-columns: minmax(0, 1fr); }
+  h1 { font-size: clamp(2rem, 1.3rem + 3vw, 3.5rem); line-height: 1.08; font-weight: 700; letter-spacing: -0.02em; color: #fff; text-wrap: balance; }
+  .tete p { font-size: var(--sl-text-lg); max-width: 34rem; }
+  .tete a { color: #fff; }
+  form { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: stretch; }
+  label { flex: 1 1 100%; font-weight: 600; color: #fff; }
+  select { flex: 0 1 20rem; min-width: 0; font: inherit; padding: 0.55rem 0.75rem; border: 1px solid #fff; border-radius: 0.25rem; background: #0f2d52; color: #fff; }
+  .tete .ria-bouton { background: #fff; color: #0f2d52; }
+  .tete .ria-bouton:hover { background: #dbe8f8; }
+  .tete :focus-visible { outline-color: #a9cdf5; }
+  svg { width: min(100%, 13rem); }
+  /* Arc jaune : seulement la famille survolée ou atteinte au clavier. */
+  .arc { fill: #fff; transition: fill 0.2s; }
+  /* Troisième arc : bleu canard INR éclairci, car #007c98 manque de contraste sur le bleu nuit. */
+  .a2 { fill: #1fb5d0; }
+  .accueil:has(.f0 a:is(:hover, :focus-visible)) .a0,
+  .accueil:has(.f1 a:is(:hover, :focus-visible)) .a1,
+  .accueil:has(.f2 a:is(:hover, :focus-visible)) .a2,
+  .accueil:has(.f3 a:is(:hover, :focus-visible)) .a3,
+  .accueil:has(.f4 a:is(:hover, :focus-visible)) .a4 { fill: #ffc233; }
+  @media (prefers-reduced-motion: reduce) { .arc { transition: none; } }
+  .f0 { --ton: #2b4f80; } .f1 { --ton: #174a85; } .f2 { --ton: #1f5fa8; } .f3 { --ton: #4a86cc; } .f4 { --ton: #82b1e6; }
+  .familles li:has(a:is(:hover, :focus-visible)) { --ton: #ffc233; }
+  p a { color: var(--sl-color-text-accent); }
+  h2 { font-size: var(--sl-text-2xl); font-weight: 700; color: var(--sl-color-white); margin-bottom: 1rem; }
+  .familles { list-style: none; padding: 0; }
+  .familles li { position: relative; display: grid; gap: 0 1.5rem; padding: 0.9rem 0 0.9rem 1.25rem; border-inline-start: 6px solid var(--ton); margin-bottom: 0.5rem; }
+  .familles li:hover { background: var(--ria-fond); }
+  .familles a { font-size: var(--sl-text-lg); font-weight: 600; color: var(--sl-color-white); text-decoration: none; }
+  .familles a::after { content: ''; position: absolute; inset: 0; }
+  .familles a:hover { text-decoration: underline; }
+  .familles strong { font-weight: 400; font-variant-numeric: tabular-nums; }
+  .intro { max-width: 46rem; margin-bottom: 1rem; }
+  .v2 { padding: 1.75rem; background: var(--ria-fond); border-radius: 0.25rem; }
+  .v2 p { max-width: 42rem; margin-bottom: 1.25rem; }
+  @media (min-width: 50rem) {
+    .tete { grid-template-columns: 1.4fr 1fr; padding-block: 4rem; }
+    svg { width: 100%; }
+    .familles li { grid-template-columns: 14rem 1fr auto; align-items: baseline; }
+  }
+</style>

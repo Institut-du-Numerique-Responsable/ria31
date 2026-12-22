@@ -1,0 +1,11 @@
+code: "CAD-5.01"
+version: "v2"
+famille: "cadrage"
+recommandation: "CAD-5"
+statut: "brouillon"
+themes: ["explicabilite", "socio-ethique"]
+difficulte: "difficile"
+recurrence: "unitaire"
+acteurs: ["data-scientist", "product-owner", "referent-ia"]
+odd: []
+impacts: ["prosperite", "personnes"]

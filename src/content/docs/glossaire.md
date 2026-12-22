@@ -1,0 +1,92 @@
+---
+title: Glossaire
+description: "Définitions des sigles et termes employés dans le RIA31, le référentiel IA éthique et responsable de l'INR."
+---
+
+## CCDC
+
+Code de Conduite européen sur les Data Centers est un guide pour appliquer une approche responsable dans la gestion des infrastructure
+
+## CUE
+
+Carbon Usage Effectiveness permet de mesurer l'intensité carbone d'un data center
+
+## GPEC
+
+Gestion Prévisionnel des Emplois & Compétences est une gestion anticipative et préventive des ressources humaines, en fonction des contraintes de l’environnement et des choix stratégiques de l’entreprise.
+
+## Green Claim
+
+https://environment.ec.europa.eu/topics/circular-economy-topics/green-claims_en
+
+## IA Act
+
+L'IA Act est une règlementation européenne qui donner un cadre légale dans l'usage de l'IA notamment dans l'identification des risques liés
+
+## IA Ref
+
+Intelligence Artificielle Réferent qui est en chagre des projets et sujets IA dans une organisation
+
+## NFR
+
+No Functonial Requirement (exigences non fonctionnelles ) spécifient les normes et les qualités qu'un système doit respecter pour fonctionner efficacement
+
+## NR
+
+Numérique Responsable est la démarche d'amélioration continue qui tente de réduire l'empreinte écologique, économique et sociale des technologies de l'information et de la communication
+
+## ODD/ SDG
+
+Objectifs Developpement Durable (ou Sustainable Development Goals) sont les 17 objectifs de développement durable qui furent fixé par l'ONU pour 2030
+
+## Open source
+
+L'open source ou code open source est une solution qui respecte rigoureusement les regles établis dans le domaine c'est-à-dire les possibilités de libre redistribution, d'accès au code source et de création de travaux dérivés
+
+## POC
+
+Proof Of Concept est une démonstration de faisabilité, c'est à dire une réalisation expérimentale concrète et préliminaire, courte ou incomplète, illustrant une certaine méthode ou idée afin d'en démontrer ou pas la faisabilité
+
+## PUE
+
+Power Usage Effectiveness qui permet la perfomance d'un data center entre comparant l'electrique entrante et la consommation réelle des serveurs
+
+## RACI
+
+Cette méthode (Réalisateur Approbateur Consulté Informé) est une gestion visuelle qui sert à déterminer les rôles et responsabilités de chaque acteur d'un projet ou d'un processus. Il y a quelques règles à suivre lors de l'élaboration de la matrice RACI pour un projet au sein d'une équipe : Chaque activité ou tâche doit comporter au moins un réalisateur
+
+## RGESN
+
+Référentiel Général de l'Ecoconception des Services Numérique est un référentiel national publié et qui reprend 78 critères pour évaluer l'écoconception d'un service
+
+## RPO
+
+Recovery Point Objective correspond à la quantité maximale de données qu'une organisation accepte de perdre entre deux sauvegardes lors d'un incident.
+
+## RPS
+
+Risque Psycho-Sociaux regroupe généralement : le stress au travail (surcharge de travail, manque de moyens, manque d'autonomie…) ; les violences internes à l'entreprise (harcèlement, conflit…) ; les violences externes à l'entreprise (insultes, menaces, agressions…)
+
+## RSE
+
+Responsbailité Sociale des Entreprises est l'intégration volontaire, par les entreprises, de préoccupations sociales et environnementales à leurs activités commerciales et leurs relations avec les parties prenantes
+
+## RTO
+
+Recovery Time Objective fait souvent référence au temps pendant lequel une application, un système et/ou un processus peut être en panne sans causer de dommages importants à l'entreprise, ainsi qu'au temps passé à restaurer l'application et ses données
+
+## SGU
+
+Système de Gestion Unifié désigne un système (logiciel ou organisationnel) qui centralise et harmonise la gestion de plusieurs processus (données, opérations, utilisateurs, équipements, etc.) au sein d’une même plateforme.
+
+## Shadow IA
+
+Le Shadow AI désigne l'utilisation, par des employés ou des départements, d'outils et d'applications d'intelligence artificielle sans l'approbation ou la supervision du service informatique de l'organisation.
+
+## VIBE CODING
+
+Le vibe coding est une pratique émergente de développement logiciel qui utilise l'intelligence artificielle (IA) pour générer du code fonctionnel à partir de requêtes en langage naturel
+
+## WUE
+
+Water Usage Effectiveness qui permet la perfomance en terme de consommation d'eau d'un data center

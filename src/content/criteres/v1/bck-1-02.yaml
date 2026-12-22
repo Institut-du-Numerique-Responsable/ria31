@@ -1,0 +1,11 @@
+code: "BCK-1.02"
+version: "v1"
+famille: "socle"
+recommandation: "BCK-1"
+statut: "valide"
+themes: []
+difficulte: "difficile"
+recurrence: "unitaire"
+acteurs: ["rse-nr", "chef-projet", "product-owner"]
+odd: [6, 7, 12, 13]
+impacts: ["planete"]

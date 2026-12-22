@@ -1,0 +1,11 @@
+code: "FRT-1.01"
+version: "v1"
+famille: "interface"
+recommandation: "FRT-1"
+statut: "valide"
+themes: []
+difficulte: "simple"
+recurrence: "periodique"
+acteurs: ["rse-nr", "referent-ia", "chef-projet"]
+odd: [5, 6, 7, 8, 10, 12, 13, 17]
+impacts: ["prosperite", "personnes", "planete"]

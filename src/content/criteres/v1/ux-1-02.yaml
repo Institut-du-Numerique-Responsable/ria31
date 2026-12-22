@@ -1,0 +1,12 @@
+code: "UX-1.02"
+version: "v1"
+famille: "experience"
+recommandation: "UX-1"
+statut: "valide"
+themes: []
+difficulte: "simple"
+recurrence: "mise-a-jour"
+acteurs: ["rse-nr", "referent-ia", "chef-projet"]
+odd: []
+impacts: ["prosperite", "personnes", "planete"]
+ia_act: true

@@ -1,0 +1,10 @@
+code: "CAD-9.01"
+version: "v2"
+famille: "cadrage"
+recommandation: "CAD-9"
+statut: "brouillon"
+themes: ["green-it", "conformite"]
+acteurs: ["product-owner", "data-engineer", "referent-ia", "chef-projet"]
+odd: [9, 12]
+impacts: []
+afnor_spec: "BP23"

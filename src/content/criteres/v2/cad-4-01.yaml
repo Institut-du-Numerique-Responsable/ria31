@@ -1,0 +1,12 @@
+code: "CAD-4.01"
+version: "v2"
+famille: "cadrage"
+recommandation: "CAD-4"
+statut: "brouillon"
+themes: ["green-it", "conformite"]
+difficulte: "moyen"
+recurrence: "mise-a-jour"
+acteurs: ["chef-projet", "rse-nr", "product-owner", "juridique"]
+odd: [7, 8, 10, 12, 17]
+impacts: ["prosperite", "personnes", "planete"]
+afnor_spec: "BP9"

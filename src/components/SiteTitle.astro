@@ -1,0 +1,18 @@
+---
+const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+---
+
+<a href={siteTitleHref}>
+  <img class="ria-logo" src="/logo-inr.svg" alt="Institut du Numérique Responsable" width="104" height="32" />
+  <img class="ria-logo isit" src="/logo-isit.svg" alt="Institute for Sustainable IT" width="114" height="32" />
+  <span translate="no">{siteTitle}</span>
+</a>
+
+<style>
+  a { display: flex; align-items: center; gap: 1rem; text-decoration: none; color: var(--sl-color-white); }
+  img { height: 2rem; width: auto; }
+  span { border-inline-start: 1px solid var(--ria-trait); padding-inline-start: 1rem; font-size: var(--sl-text-xl); font-weight: 700; }
+  .isit { display: none; }
+  @media (max-width: 30rem) { a { gap: 0.6rem; } img { height: 1.6rem; } span { padding-inline-start: 0.6rem; } }
+  @media (min-width: 72rem) { .isit { display: block; } }
+</style>

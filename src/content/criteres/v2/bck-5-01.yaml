@@ -1,0 +1,12 @@
+code: "BCK-5.01"
+version: "v2"
+famille: "socle"
+recommandation: "BCK-5"
+statut: "brouillon"
+themes: ["securite", "green-it"]
+difficulte: "difficile"
+recurrence: "mise-a-jour"
+acteurs: ["cdo", "juridique"]
+odd: [6, 7, 12, 13]
+impacts: ["prosperite", "personnes", "planete"]
+afnor_spec: "BP10"

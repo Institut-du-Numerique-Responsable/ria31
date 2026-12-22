@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ref-ia.isit-europe.org/sitemap-index.xml

@@ -1,0 +1,166 @@
+---
+import { getCollection } from 'astro:content';
+import { libelle, FAMILLES, type Langue } from '../lib/vocabulaire.ts';
+import { CLES, VALEURS, type Cle } from '../lib/filtres.ts';
+import recommandations from '../data/recommandations.json';
+
+const { version } = Astro.props as { version: 'v1' | 'v2' };
+const langue: Langue = Astro.locals.starlightRoute.locale === 'en' ? 'en' : 'fr';
+const t = (fr: string, en: string) => (langue === 'en' ? en : fr);
+const prefixe = langue === 'en' ? '/en' : '';
+const docs = new Map((await getCollection('docs')).map((d) => [d.id, d.data.title]));
+const criteres = (await getCollection('criteres', (c) => c.data.version === version))
+  .sort((a, b) => a.id.localeCompare(b.id, 'fr', { numeric: true }))
+  .map(({ id, data }) => {
+    const traduit = langue === 'en' ? docs.get(`en/${id}`) : undefined;
+    const titre = traduit ?? docs.get(id);
+    if (!titre) throw new Error(`Fiche française manquante : ${id}`);
+    const valeurs: Record<Cle, string[]> = {
+      famille: [data.famille], theme: data.themes, acteur: data.acteurs,
+      difficulte: data.difficulte ? [data.difficulte] : [], statut: [data.statut],
+      odd: data.odd.map(String),
+    };
+    return { id, data, titre, langue: traduit ? 'en' : 'fr', valeurs };
+  });
+const groupes = { famille: 'familles', theme: 'themes', acteur: 'acteurs', difficulte: 'difficultes', statut: 'statuts', odd: 'odd' } as const;
+const noms = { famille: t('Famille', 'Family'), theme: t('Thème', 'Theme'), acteur: t('Acteur', 'Role'), difficulte: t('Difficulté', 'Difficulty'), statut: t('Statut', 'Status'), odd: t('ODD', 'SDG') };
+// Un filtre utile propose au moins deux valeurs présentes dans la liste.
+const filtres = CLES.map((cle) => ({
+  cle,
+  valeurs: (VALEURS[cle] as readonly string[]).map((v) => ({ v, n: criteres.filter((c) => c.valeurs[cle].includes(v)).length })).filter((x) => x.n),
+})).filter((f) => f.valeurs.length > 1);
+const recos = Object.entries((recommandations as any)[version] as Record<string, { famille: string; titre: string }>);
+---
+
+<ria-liste class="not-content" data-un={t('critère affiché', 'criterion shown')} data-plusieurs={t('critères affichés', 'criteria shown')}>
+  <form hidden aria-label={t('Filtrer les critères', 'Filter the criteria')}>
+    {filtres.map(({ cle, valeurs }) => (
+      <details>
+        <summary>{noms[cle]}<span class="choix"></span></summary>
+        <fieldset>
+          <legend class="sr-only">{noms[cle]}</legend>
+          {valeurs.map(({ v, n }) => (
+            <label><input type="checkbox" name={cle} value={v} /> <span>{cle === 'odd' && `${v}. `}{libelle(groupes[cle], v, langue)} ({n})</span></label>
+          ))}
+        </fieldset>
+      </details>
+    ))}
+  </form>
+  <p class="etat"><span role="status">{criteres.length} {t('critères affichés', 'criteria shown')}</span> <button type="button" class="effacer" hidden>{t('Effacer les filtres', 'Clear filters')}</button></p>
+  {FAMILLES.map((famille) => (
+    <section>
+      <h2 id={famille}>{libelle('familles', famille, langue)}</h2>
+      {recos.filter(([, r]) => r.famille === famille).map(([code, r]) => (
+        <section>
+          <h3 id={code.toLowerCase()} lang="fr">{code}. {r.titre}</h3>
+          <ul>
+            {criteres.filter((c) => c.data.recommandation === code).map((c) => (
+              <li data-valeurs={JSON.stringify(c.valeurs)}>
+                <a href={`${prefixe}/${c.id}/`}><strong>{c.data.code}</strong> <span lang={c.langue}>{c.titre}</span></a>
+                {c.data.difficulte && <span class="niveau">{libelle('difficultes', c.data.difficulte, langue)}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </section>
+  ))}
+</ria-liste>
+
+<script>
+  import { correspond, ecrireFiltres, lireFiltres, type Critere, type Filtres } from '../lib/filtres.ts';
+
+  class RiaListe extends HTMLElement {
+    connectedCallback() {
+      const form = this.querySelector('form')!;
+      const cases = [...form.querySelectorAll('input')];
+      const lignes = [...this.querySelectorAll<HTMLElement>('li')].map((li) => ({ li, c: JSON.parse(li.dataset.valeurs!) as Critere }));
+      const panneaux = [...form.querySelectorAll('details')];
+      const sections = [...this.querySelectorAll('section')];
+      const etat = this.querySelector('[role=status]')!;
+      const effacer = this.querySelector<HTMLButtonElement>('.etat button')!;
+
+      const afficher = (f: Filtres) => {
+        let n = 0;
+        for (const { li, c } of lignes) {
+          li.hidden = !correspond(c, f);
+          if (!li.hidden) n++;
+        }
+        for (const s of sections) s.hidden = !s.querySelector('li:not([hidden])');
+        etat.textContent = `${n} ${n > 1 || n === 0 ? this.dataset.plusieurs : this.dataset.un}`;
+        effacer.hidden = Object.keys(f).length === 0;
+        for (const d of panneaux) {
+          const choisis = d.querySelectorAll(':checked').length;
+          d.querySelector('.choix')!.textContent = choisis ? ` (${choisis})` : '';
+          d.classList.toggle('actif', choisis > 0);
+        }
+      };
+      const depuisAdresse = () => {
+        const f = lireFiltres(new URLSearchParams(location.search));
+        for (const c of cases) c.checked = (f as Record<string, string[]>)[c.name]?.includes(c.value) ?? false;
+                afficher(f);
+      };
+      const appliquer = () => {
+        const f = lireFiltres(new URLSearchParams(cases.filter((c) => c.checked).map((c) => [c.name, c.value])));
+        const q = ecrireFiltres(f).toString();
+        history.pushState(null, '', q ? `?${q}` : location.pathname);
+        afficher(f);
+      };
+      form.hidden = false;
+      form.addEventListener('change', appliquer);
+      // Un seul panneau ouvert ; Échap ou un clic ailleurs le ferme.
+      for (const d of panneaux) d.addEventListener('toggle', () => d.open && panneaux.forEach((x) => x !== d && (x.open = false)));
+      document.addEventListener('click', (e) => !form.contains(e.target as Node) && panneaux.forEach((d) => (d.open = false)));
+      form.addEventListener('keydown', (e) => {
+        const ouvert = panneaux.find((d) => d.open);
+        if (e.key === 'Escape' && ouvert) {
+          ouvert.open = false;
+          ouvert.querySelector('summary')!.focus();
+        }
+      });
+      form.addEventListener('submit', (e) => e.preventDefault());
+      effacer.addEventListener('click', () => {
+        for (const c of cases) c.checked = false;
+        appliquer();
+        form.querySelector('summary')?.focus();
+      });
+      addEventListener('popstate', depuisAdresse);
+      depuisAdresse();
+    }
+  }
+  customElements.define('ria-liste', RiaListe);
+</script>
+
+<style>
+  form { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.25rem; }
+  form[hidden], .effacer[hidden] { display: none; }
+  details { position: relative; }
+  summary { padding: 0.5rem 0.9rem; border: 1px solid var(--sl-color-gray-3); border-radius: 0.25rem; cursor: pointer; color: var(--sl-color-white); }
+  summary:hover, details[open] summary { background: var(--ria-fond); }
+  .actif summary { border-color: var(--sl-color-accent); background: var(--ria-fond); font-weight: 600; }
+  fieldset { position: absolute; z-index: 2; top: calc(100% + 0.25rem); inset-inline-start: 0; width: max-content; max-width: min(20rem, 80vw); max-height: 60vh; overflow: auto; margin: 0; padding: 0.5rem; border: 1px solid var(--sl-color-gray-3); border-radius: 0.25rem; background: var(--sl-color-bg); box-shadow: var(--sl-shadow-md); }
+  label { display: flex; gap: 0.6rem; align-items: baseline; padding: 0.35rem 0.5rem; cursor: pointer; }
+  label:hover { background: var(--ria-fond); }
+  input { accent-color: var(--sl-color-accent); }
+  .etat { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; min-height: 2.75rem; margin-block: 0.75rem; }
+  .effacer { border: 0; background: none; padding: 0.4rem 0; font: inherit; color: var(--sl-color-text-accent); text-decoration: underline; cursor: pointer; }
+  h2 { margin-top: 2.5rem; padding-bottom: 0.4rem; border-bottom: 3px solid var(--sl-color-accent); font-size: var(--sl-text-2xl); font-weight: 700; color: var(--sl-color-white); }
+  h3 { margin-top: 1.5rem; font-size: var(--sl-text-base); font-weight: 600; color: var(--sl-color-text-accent); }
+  ul { list-style: none; padding: 0; margin: 0.25rem 0 0; }
+  li { position: relative; display: flex; justify-content: space-between; gap: 1.5rem; padding: 0.75rem 0.5rem; border-bottom: 1px solid var(--sl-color-gray-5); }
+  li[hidden] { display: none; }
+  li:hover { background: var(--ria-fond); }
+  a { color: var(--sl-color-white); text-decoration: none; }
+  a::after { content: ''; position: absolute; inset: 0; }
+  a:hover span { text-decoration: underline; }
+  a strong { display: block; font-size: var(--sl-text-sm); }
+  .niveau { flex: none; font-size: var(--sl-text-sm); }
+  @media (min-width: 50rem) {
+    a { display: grid; grid-template-columns: 6.5rem 1fr; align-items: baseline; }
+  }
+  @media (max-width: 30rem) {
+    details { position: static; }
+    form { position: relative; }
+    fieldset { max-width: 100%; width: 100%; }
+  }
+</style>
