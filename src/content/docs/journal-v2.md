@@ -450,6 +450,68 @@ Le 22 décembre 2026. Nous avons réécrit 14 fiches : question, pourquoi, exemp
 
 </details>
 
+## Famille Expérience utilisateur en langage simple
+
+Le 22 décembre 2026. Nous avons réécrit 6 fiches : question, pourquoi, exemple et test. Le test de UX-1.03.1, UX-1.03.2, UX-1.03.3, UX-1.03.4 ne change pas. Nous avons aussi simplifié les questions par thème, les indicateurs et les limites de la famille. Les exemples sont inventés.
+
+| Fiche | Avant | Après |
+|---|---|---|
+| [UX-1.01](/v2/ux-1-01/) | Une déclaration d'engagement éthique et responsable est-elle rédigée ? | Publie-t-on une déclaration sur nos engagements éthiques et le fonctionnement de l'IA ? |
+| [UX-1.02](/v2/ux-1-02/) | En fonction de la précision du résultat souhaité, l'utilisateur a t'il accès aux paramétrages de l'IA pour faciliter la prise en main ? | L'utilisateur peut-il régler l'IA selon la précision dont il a besoin ? |
+| [UX-1.03.1](/v2/ux-1-03-1/) | A t'on informé qu'un système IA interagit avec des humains ? | Dit-on clairement à la personne qu'elle parle à une IA ? |
+| [UX-1.03.2](/v2/ux-1-03-2/) | Chacun peut-il choisir librement de ne pas être soumis au profilage ou à des pratiques qui modifient son comportement ? | Peut-on refuser le profilage et les techniques qui influencent le comportement ? |
+| [UX-1.03.3](/v2/ux-1-03-3/) | l'utilisateur est il informé de l'analyse émotionnelle ? | Prévient-on l'utilisateur quand l'IA analyse ses émotions ? |
+| [UX-1.03.4](/v2/ux-1-03-4/) | y a t'il une déclaration ou un étiquetage des résultats produits par l'IA pour indiquer l'origine artificielle ? | Indique-t-on qu'un texte, une image ou un son a été produit par une IA ? |
+
+<details>
+<summary>Textes d'origine de la famille Expérience utilisateur</summary>
+
+### UX-1.01
+
+- **Pourquoi** : La déclaration est-elle accessible pour tous les utilisateurs ? Transparence sur le contexte, la taille des modèles, son contenu afin de faciliter la compréhension du système par l'utilisateur.
+- **Comment tester** : Présence de la déclaration
+- **Questions par thème** : **Explicabilité :** La déclaration est-elle claire et compréhensible pour toutes les parties prenantes, internes et externes ? **Conformité réglementaire :** La déclaration respecte-t-elle les obligations légales et réglementaires applicables (RGPD, IA Act, normes sectorielles) ? **Socio-éthique :** La déclaration contribue-t-elle à garantir l’équité, la transparence, la responsabilité et la protection des utilisateurs dans l’usage des systèmes IA ?
+- **Indicateurs** : Oui/Non
+- **Limites** : Pas de standard donc pas de validité formelle
+
+### UX-1.02
+
+- **Pourquoi** : L'utilisateur a-t'il un controle sur l'IA ?
+- **Comment tester** : L'utilisateur a t'il,accès à des outils de paramétrage pour interagir avec l'IA et moduler la pertinence de la réponse
+- **Questions par thème** : **Utilité :** L’accès aux paramétrages permet-il à l’utilisateur d’obtenir des résultats adaptés à ses besoins tout en améliorant l’expérience et l’efficacité du système IA ? **Apprentissage :** Les options de paramétrage sont-elles prises en compte dès la conception et l’apprentissage des modèles pour garantir des résultats fiables et adaptables ?
+- **Indicateurs** : Oui/Non
+- **Limites** : Réglages des paramètres vs le besoin de précision pas évident à calibrer ni par l'utilisateur ni par la conception
+
+### UX-1.03.1
+
+- **Pourquoi** : Nécessité de transparence. Interdiction de manipuler des personnes par des techniques subliminales agissant sur leur inconscient ou d’exploiter les vulnérabilités de groupes vulnérables. Interdiction de notation sociale fondée sur l’IA et l’utilisation d’identification biométriques à distance en temps réel dans des espaces accessibles au public à des fins répressives. Les références des sources ( droits d'auteur ) sont elles visibles ?
+- **Questions par thème** : **Utilité :** L’information sur l’interaction avec un système IA apporte-t-elle une valeur en termes de transparence, confiance et compréhension pour les utilisateurs ? **Explicabilité :** Les utilisateurs peuvent-ils comprendre clairement qu’ils interagissent avec un système IA et quelles en sont les implications ? **Conformité réglementaire :** L’information fournie respecte-t-elle les exigences légales et réglementaires (RGPD, IA Act, droits des utilisateurs) ?
+- **Indicateurs** : Oui/Non
+- **Limites** : Pas de standard donc pas de validité formelle
+
+### UX-1.03.2
+
+- **Pourquoi** : Nécessité de transparence. Interdiction de manipuler des personnes par des techniques subliminales agissant sur leur inconscient ou d’exploiter les vulnérabilités de groupes vulnérables. Interdiction de notation sociale fondée sur l’IA et l’utilisation d’identification biométriques à distance en temps réel dans des espaces accessibles au public à des fins répressives. Les références des sources ( droits d'auteur ) sont elles visibles ?
+- **Questions par thème** : **Utilité :** La possibilité de refuser le profilage ou d’autres pratiques contribue-t-elle à garantir un usage responsable et bénéfique des systèmes IA ? **Explicabilité :** Les individus peuvent-ils comprendre clairement leurs droits et les conséquences de leur choix concernant le profilage ou les pratiques influençant leur comportement ? **Conformité réglementaire :** Le mécanisme de consentement ou de refus respecte-t-il les exigences légales et réglementaires (RGPD, IA Act, normes sectorielles) ?
+- **Indicateurs** : Oui/Non
+- **Limites** : Pas de standard donc pas de validité formelle
+
+### UX-1.03.3
+
+- **Pourquoi** : Nécessité de transparence. Interdiction de manipuler des personnes par des techniques subliminales agissant sur leur inconscient ou d’exploiter les vulnérabilités de groupes vulnérables. Interdiction de notation sociale fondée sur l’IA et l’utilisation d’identification biométriques à distance en temps réel dans des espaces accessibles au public à des fins répressives. Les références des sources ( droits d'auteur ) sont elles visibles ?
+- **Questions par thème** : **Explicabilité :** L’utilisateur peut-il comprendre de manière claire et compréhensible que ses émotions sont analysées et comment ces données sont utilisées ? **Conformité réglementaire :** L’information communiquée à l’utilisateur respecte-t-elle les obligations légales et réglementaires (RGPD, IA Act, normes sectorielles) sur le consentement et la protection des données ? **Socio-éthique :** L’information donnée garantit-elle le respect de l’éthique, de l’autonomie, de la dignité et de la protection des utilisateurs contre la manipulation émotionnelle ?
+- **Indicateurs** : Oui/Non
+- **Limites** : Pas de standard donc pas de validité formelle
+
+### UX-1.03.4
+
+- **Pourquoi** : Nécessité de transparence. Interdiction de manipuler des personnes par des techniques subliminales agissant sur leur inconscient ou d’exploiter les vulnérabilités de groupes vulnérables. Interdiction de notation sociale fondée sur l’IA et l’utilisation d’identification biométriques à distance en temps réel dans des espaces accessibles au public à des fins répressives. Les références des sources ( droits d'auteur ) sont elles visibles ?
+- **Questions par thème** : **Green IT :** La mise en place de cet étiquetage prend-elle en compte les impacts environnementaux liés aux processus associés à la production et à la diffusion des résultats IA ? **Explicabilité :** L’utilisateur peut-il comprendre de manière claire et évidente que les résultats sont générés par un système IA ? **Conformité réglementaire :** La déclaration ou l’étiquetage respecte-t-il les obligations légales et réglementaires (RGPD, IA Act, normes sectorielles) concernant la transparence et l’information des utilisateurs ?
+- **Indicateurs** : Oui/Non
+- **Limites** : Pas de standard donc pas de validité formelle
+
+</details>
+
 ## Doublons retirés dans onze groupes
 
 Le 22 décembre 2026. Dans le classeur, plusieurs fiches partageaient le même pourquoi, le même test ou le même cas d'usage. Chacune a maintenant les siens, avec un exemple. La V2 passe de 84 à 82 critères.

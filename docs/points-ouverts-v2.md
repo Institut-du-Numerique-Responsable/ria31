@@ -17,6 +17,7 @@ Les corrections déjà faites sont dans le [journal public](https://ref-ia.isit-
 - Famille Stratégie réécrite en langage simple le 22 décembre 2026 : questions, exemples et tests à valider.
 - CAD-9 demande d'« éviter d'imposer des spécifications additionnelles ». Ses deux critères portent sur un référentiel d'impacts et sur des modules.
 - FRT-1.04 (filigranes) : la limite est celle de FRT-1.03.
+- Famille Expérience utilisateur réécrite en langage simple le 22 décembre 2026 : questions et exemples à valider.
 
 ### Faits à vérifier
 
