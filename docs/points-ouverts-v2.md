@@ -14,7 +14,7 @@ Les corrections déjà faites sont dans le [journal public](https://ref-ia.isit-
   - En partie dans d'autres fiches : R3 et R4 (BCK-4.01), R24 (FRT-1.01).
   - Guide RAG : seules les recommandations citées dans les fiches sont reprises.
 - CAD-6.03 (supprimer les données obsolètes) : test et indicateurs portent sur la documentation de l'hébergement, comme CAD-6.02.
-- STR-6.07 et STR-6.08 : le pourquoi et les limites restent ceux de STR-6.06 (GPEC).
+- Famille Stratégie réécrite en langage simple le 22 décembre 2026 : questions, exemples et tests à valider.
 - CAD-9 demande d'« éviter d'imposer des spécifications additionnelles ». Ses deux critères portent sur un référentiel d'impacts et sur des modules.
 - FRT-1.04 (filigranes) : la limite est celle de FRT-1.03.
 
@@ -39,5 +39,5 @@ Les corrections déjà faites sont dans le [journal public](https://ref-ia.isit-
 
 ### Restes de saisie visibles en ligne
 
-- CAD-4.03 : « </SGU> » en fin de texte. FRT-1.04 : un « 5 » isolé. BCK-4.01 : « a gestion » au lieu de « La gestion ». STR-1.06 : « dd'entrainement ».
+- CAD-4.03 : « </SGU> » en fin de texte. FRT-1.04 : un « 5 » isolé. BCK-4.01 : « a gestion » au lieu de « La gestion ».
 - Termes à unifier : IA Act et AI Act, SIA et système d'IA, Shadow AI et Shadow IA.
