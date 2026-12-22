@@ -3,7 +3,7 @@
 L'Institut du Numérique Responsable (INR) et son groupe de travail IA publient le RIA31 sur **[ref-ia.isit-europe.org](https://ref-ia.isit-europe.org)**. Vous concevez, achetez ou évaluez un service d'IA ? Le RIA31 vous donne des critères à vérifier et des tests pour le faire.
 
 - **V1** : 41 critères publiés. Cette version est figée.
-- **V2** : 77 critères en brouillon, ouverts à vos propositions.
+- **V2** : 78 critères en brouillon, ouverts à vos propositions.
 
 ## Collaborer
 
@@ -32,7 +32,7 @@ La V1 vient des données de l'ancien site et la V2 du classeur du groupe de trav
 | `src/content/criteres/` | Données de chaque critère |
 | `src/components/`, `src/lib/` | Accueil, filtres, glossaire, références, données pour les moteurs de recherche |
 | `tests/` | Contrôles lancés avant chaque publication |
-| `docs/` | [Conception](docs/2026-12-22-refonte-ria31-conception.md), [spécifications](docs/specifications.md), [corrections de la V2 à valider](docs/corrections-v2-a-valider.md), [points relevés pendant l'import](docs/import-points-a-verifier.md) |
+| `docs/` | [Conception](docs/2026-12-22-refonte-ria31-conception.md), [spécifications](docs/specifications.md), [points ouverts de la V2](docs/points-ouverts-v2.md), [points relevés pendant l'import](docs/import-points-a-verifier.md) |
 
 ## Lancer le site en local
 

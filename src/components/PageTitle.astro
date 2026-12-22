@@ -24,12 +24,13 @@ const champs: [string, string][] = critere
     ]
   : [];
 const p = langue === 'en' ? '/en' : '';
+const origines = await Promise.all((critere?.issu_de_v1 ?? []).map(async (nom) => ({ nom, code: (await getEntry('criteres', `v1/${nom}`))!.data.code })));
 const glossaire = critere ? (await render((await getEntry('docs', 'glossaire'))!)).headings : [];
 const texte = `${route.entry.data.title}\n${route.entry.body ?? ''}`;
 const termes = termesPresents(texte, glossaire);
 const references = critere ? referencesCitees(`${texte}${critere.ia_act ? ' IA Act' : ''}${critere.afnor_spec ? ' AFNOR SPEC' : ''}`) : [];
 // Sommaire sans script pour les deux longues pages.
-const sommaire = ['methode', 'glossaire', 'faq', 'contribuer'].includes(id) ? (await render(route.entry)).headings.filter((h) => h.depth === 2) : [];
+const sommaire = ['methode', 'glossaire', 'faq', 'contribuer', 'journal-v2'].includes(id) ? (await render(route.entry)).headings.filter((h) => h.depth === 2) : [];
 ---
 
 {
@@ -60,6 +61,12 @@ const sommaire = ['methode', 'glossaire', 'faq', 'contribuer'].includes(id) ? (a
           <dt>{t('Objectifs de développement durable', 'Sustainable Development Goals')}</dt>
           <dd>{critere.odd.length ? <Odd odd={critere.odd} version={critere.version} langue={langue} /> : <em>{t('À compléter', 'To be completed')}</em>}</dd>
         </div>
+        {origines.length > 0 && (
+          <div>
+            <dt>{t('Issu de la V1', 'Based on V1')}</dt>
+            <dd class="termes">{origines.map(({ nom, code }) => <a href={`${p}/v1/${nom}/`}>{code}</a>)}</dd>
+          </div>
+        )}
         {references.length > 0 && (
           <div class="large">
             <dt>{t('Documents de référence', 'Reference documents')}</dt>

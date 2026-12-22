@@ -9,3 +9,4 @@ recurrence: "unitaire"
 acteurs: ["rh", "manager", "equipe-projet", "chef-projet", "product-owner"]
 odd: [5, 8, 10, 12, 17]
 impacts: ["prosperite", "personnes", "planete"]
+issu_de_v1: ["str-1-07"]

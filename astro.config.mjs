@@ -33,6 +33,7 @@ export default defineConfig({
         { label: 'Accueil', translations: { en: 'Home' }, link: '/' },
         { label: 'Version publiée', translations: { en: 'Published version' }, slug: 'v1' },
         { label: 'V2 en préparation', translations: { en: 'V2 in progress' }, slug: 'v2' },
+        { label: 'Journal de la V2', translations: { en: 'V2 change log' }, slug: 'journal-v2' },
         { label: 'Méthode', translations: { en: 'Method' }, slug: 'methode' },
         { label: 'Glossaire', translations: { en: 'Glossary' }, slug: 'glossaire' },
         { label: 'Questions fréquentes', translations: { en: 'FAQ' }, slug: 'faq' },

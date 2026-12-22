@@ -10,3 +10,4 @@ acteurs: ["chef-projet", "product-owner", "rse-nr"]
 odd: [12]
 impacts: ["prosperite", "personnes", "planete"]
 afnor_spec: "BP1 BP3"
+issu_de_v1: ["str-1-03-1"]

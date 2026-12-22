@@ -10,3 +10,4 @@ acteurs: ["rh", "manager", "equipe-projet", "chef-projet", "product-owner"]
 odd: [5, 8, 10, 12, 17]
 impacts: ["prosperite", "personnes", "planete"]
 afnor_spec: "BP13"
+issu_de_v1: ["str-1-04"]

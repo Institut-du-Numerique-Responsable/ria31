@@ -9,3 +9,4 @@ recurrence: "unitaire"
 acteurs: ["chef-projet", "product-owner", "rse-nr", "dsi"]
 odd: [12]
 impacts: ["prosperite", "planete"]
+issu_de_v1: ["str-1-02-1"]

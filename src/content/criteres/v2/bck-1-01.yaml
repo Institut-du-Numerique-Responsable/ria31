@@ -10,3 +10,4 @@ acteurs: ["dev", "data-scientist", "rssi"]
 odd: []
 impacts: ["prosperite", "personnes"]
 afnor_spec: "BP5"
+issu_de_v1: ["bck-1-01"]

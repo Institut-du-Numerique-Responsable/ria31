@@ -10,3 +10,4 @@ acteurs: ["rse-nr"]
 odd: []
 impacts: ["prosperite", "personnes"]
 ia_act: true
+issu_de_v1: ["ux-1-03-4"]

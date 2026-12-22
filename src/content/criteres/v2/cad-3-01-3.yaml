@@ -3,7 +3,7 @@ version: "v2"
 famille: "cadrage"
 recommandation: "CAD-3"
 statut: "brouillon"
-themes: ["green-it"]
+themes: ["green-it", "conformite", "socio-ethique"]
 difficulte: "moyen"
 recurrence: "mise-a-jour"
 acteurs: ["rse-nr", "referent-ia", "chef-projet"]

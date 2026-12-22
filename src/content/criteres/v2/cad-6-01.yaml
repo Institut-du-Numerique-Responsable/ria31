@@ -3,10 +3,9 @@ version: "v2"
 famille: "cadrage"
 recommandation: "CAD-6"
 statut: "brouillon"
-themes: ["green-it", "conformite"]
+themes: []
 difficulte: "difficile"
 recurrence: "unitaire"
 acteurs: ["data-scientist", "product-owner", "referent-ia"]
-odd: [7, 9, 13]
+odd: []
 impacts: ["prosperite", "personnes"]
-afnor_spec: "BP5 BP10"

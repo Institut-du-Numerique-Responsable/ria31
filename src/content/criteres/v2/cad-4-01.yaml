@@ -10,3 +10,4 @@ acteurs: ["chef-projet", "rse-nr", "product-owner", "juridique"]
 odd: [7, 8, 10, 12, 17]
 impacts: ["prosperite", "personnes", "planete"]
 afnor_spec: "BP9"
+issu_de_v1: ["cad-4-01"]

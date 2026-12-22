@@ -9,3 +9,4 @@ recurrence: "mise-a-jour"
 acteurs: ["chef-projet", "product-owner", "rse-nr"]
 odd: [12]
 impacts: ["prosperite", "personnes", "planete"]
+issu_de_v1: ["str-1-03-1-bis"]
