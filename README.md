@@ -20,7 +20,7 @@ Un membre du groupe de travail relit chaque proposition. Lui seul peut valider u
 ## Comment le site est produit
 
 1. **Les textes** sont des fichiers Markdown dans ce dépôt. Un fichier YAML porte les données de chaque critère : difficulté, acteurs, thèmes, ODD.
-2. **[Astro](https://astro.build) et [Starlight](https://starlight.astro.build)** transforment ces fichiers en pages HTML statiques. Le site n'a ni base de données, ni cookie. Le Matomo de l'INR compte les pages vues, sans cookie (`src/lib/mesure.ts`).
+2. **[Astro](https://astro.build) et [Starlight](https://starlight.astro.build)** transforment ces fichiers en pages HTML statiques. Le site n'a ni base de données, ni cookie. Le Matomo de l'INR compte les pages vues et les usages (filtres, boutons, liens sortants, lecture complète), sans cookie (`src/lib/mesure.ts`).
 3. **GitHub** construit et teste chaque proposition : champs, liens, titres, redirections des anciennes adresses.
 4. **La publication** part vers l'hébergement de l'INR quand un changement arrive sur `main` et que les tests passent. Sinon, la version en ligne reste en place.
 
