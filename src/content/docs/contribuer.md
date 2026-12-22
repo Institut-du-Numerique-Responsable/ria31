@@ -55,6 +55,6 @@ Copiez la fiche française dans `src/content/docs/en/v2/`, sous le même nom, pu
 
 ## Vos droits
 
-Vous publiez votre contribution sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr). GitHub affiche publiquement votre pseudo et l'adresse e-mail de vos commits, sauf si vous la masquez dans vos réglages.
+Vous publiez vos textes sous licence [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.fr) et votre code sous [licence publique de l'Union européenne (EUPL) 1.2](https://github.com/Institut-du-Numerique-Responsable/ria31/blob/main/LICENSE.fr.txt). GitHub affiche publiquement votre pseudo et l'adresse e-mail de vos commits, sauf si vous la masquez dans vos réglages.
 
 Vous pouvez demander à figurer sur la [page des contributeurs](/contributeurs/).

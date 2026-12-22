@@ -145,7 +145,7 @@ GitHub refuse une modification de `main` sans relecture ni contrôles réussis. 
 
 ## 9. Décisions attendues de l'INR
 
-1. Licence du code. Les contenus sont sous CC BY-SA 4.0 (décision du 22 décembre 2026), hors logos et icônes de l'ONU.
+1. Licences, décidées le 22 décembre 2026 : EUPL 1.2 pour le code, CC BY-SA 4.0 pour les contenus, hors logos et icônes de l'ONU.
 2. Relecteurs du GT.
 3. Formulaire sans compte dès la première version : proposé.
 4. Langues au lancement : français et anglais proposés.
