@@ -24,7 +24,7 @@ test('le code correspond au nom du fichier', () => {
   }
 });
 test('échange des numéros : le contenu a suivi', () => {
-  for (const [f, mot] of [['cad-3-01-2', 'minimiser'], ['cad-3-01-3', 'limites environnementales'], ['str-1-05-2', 'déontologie'], ['str-1-05-3', 'référents']]) {
+  for (const [f, mot] of [['cad-3-01-2', 'réduire les impacts'], ['cad-3-01-3', 'limites à ne pas dépasser'], ['str-1-05-2', 'son but et ses règles'], ['str-1-05-3', 'référents']]) {
     assert.ok(readFileSync(`src/content/docs/v2/${f}.md`, 'utf8').split('\n')[1].includes(mot), f);
   }
   assert.ok(readFileSync('dist/v2/str-1-03-4/index.html', 'utf8').includes('href="/v1/str-1-03-1-bis/"'));
