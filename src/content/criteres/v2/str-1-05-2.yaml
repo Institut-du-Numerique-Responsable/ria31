@@ -3,7 +3,8 @@ version: "v2"
 famille: "strategie"
 recommandation: "STR-1"
 statut: "brouillon"
-themes: ["conformite", "socio-ethique"]
+themes: ["utilite", "socio-ethique"]
 acteurs: []
 odd: []
 impacts: []
+issu_de_v1: ["str-1-05-2"]

@@ -10,3 +10,4 @@ acteurs: ["cdo"]
 odd: [12]
 impacts: ["prosperite", "personnes", "planete"]
 afnor_spec: "BP6"
+issu_de_v1: ["str-2-01"]

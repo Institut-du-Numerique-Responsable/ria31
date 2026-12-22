@@ -9,3 +9,4 @@ recurrence: "periodique"
 acteurs: ["rse-nr", "referent-ia", "chef-projet"]
 odd: [5, 6, 7, 8, 10, 12, 13, 17]
 impacts: ["prosperite", "personnes", "planete"]
+issu_de_v1: ["frt-1-01"]

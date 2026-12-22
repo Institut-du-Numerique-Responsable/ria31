@@ -10,3 +10,4 @@ acteurs: ["rse-nr", "referent-ia", "chef-projet"]
 odd: []
 impacts: ["prosperite", "personnes", "planete"]
 ia_act: true
+issu_de_v1: ["ux-1-02"]

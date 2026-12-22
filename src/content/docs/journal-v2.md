@@ -1,0 +1,104 @@
+---
+title: Journal des corrections de la V2
+description: "Corrections apportées aux brouillons de la V2 du RIA31 : date, critère, texte avant et texte après."
+editUrl: false
+tableOfContents: false
+---
+
+Cette page liste les corrections des brouillons de la V2 depuis leur reprise du classeur du groupe de travail. Ce sont des propositions : le groupe de travail doit encore les valider. La V1 ne change pas.
+
+## Numéros des critères
+
+Un numéro publié dans la V1 garde son sens dans la V2. Un nouveau critère reçoit un numéro libre. Chaque fiche de la V2 indique le critère de la V1 dont elle est issue.
+
+Le 22 décembre 2026, quatre brouillons ont échangé leur numéro pour respecter cette règle :
+
+| Critère | Numéro avant | Numéro après | Raison |
+|---|---|---|---|
+| Moyens pour réduire les impacts | CAD-3.01.3 | [CAD-3.01.2](/v2/cad-3-01-2/) | C'est le CAD-3.01-2 de la V1 |
+| Limites et risques de chaque étape | CAD-3.01.2 | [CAD-3.01.3](/v2/cad-3-01-3/) | Absent de la V1 |
+| Suivi de l'éthique et de la déontologie | STR-1.05.3 | [STR-1.05.2](/v2/str-1-05-2/) | C'est le STR-1.05-2 de la V1 |
+| Référents pluridisciplinaires | STR-1.05.2 | [STR-1.05.3](/v2/str-1-05-3/) | Partie du STR-1.05-1 de la V1 |
+
+Trois critères de la V1 changent de numéro dans la V2, sans que l'ancien numéro serve à autre chose :
+
+| V1 | V2 |
+|---|---|
+| [STR-1.03-1 bis](/v1/str-1-03-1-bis/) | [STR-1.03.4](/v2/str-1-03-4/) |
+| [CAD-4.02](/v1/cad-4-02/) | [CAD-4.02.2](/v2/cad-4-02-2/) |
+| [STR-2.01](/v1/str-2-01/) | [STR-2.01.1](/v2/str-2-01-1/) et [STR-2.01.2](/v2/str-2-01-2/) |
+
+## CAD-6.01 : des biais, sans l'hébergement
+
+Le 22 décembre 2026. La question portait sur l'hébergement. Le pourquoi, le test, l'indicateur et les limites portaient sur les biais. [CAD-6.01](/v2/cad-6-01/) traite maintenant des biais dans les données.
+
+- **Question avant** : Les recommandations des référentiels traitant des hébergements (par exemple la famille HEBERGEMENT du RGESN) sont-elles appliquées aux stockages et manipulations de données du système d'IA ?
+- **Question après** : Les jeux de données du système d'IA sont-ils contrôlés pour détecter les biais ?
+- **Données retirées** : thèmes Green IT et Conformité réglementaire, ODD 7, 9 et 13, AFNOR SPEC BP5 et BP10.
+- **Question Green IT retirée** : Les recommandations de la famille HÉBERGEMENT du RGESN ou d'un référentiel équivalent sont-elles appliquées aux infrastructures de stockage et de manipulation des données du système d'IA afin de limiter leur impact environnemental, notamment via des indicateurs tels que le PUE ?
+- **Question Conformité réglementaire retirée** : Les configurations d'hébergement et de stockage des données du système d'IA sont-elles conformes aux exigences réglementaires applicables, notamment le RGPD sur la localisation des données et les exigences de souveraineté numérique telles que SecNumCloud ?
+
+## Tests, indicateurs et définitions
+
+Le 22 décembre 2026.
+
+| Fiche | Élément | Avant | Après |
+|---|---|---|---|
+| [STR-6.07](/v2/str-6-07/) | Test | MAJ GPEC. MAJ Tableau de gestion des risques. MAJ doc unique | Chaque profil dispose-t-il d'une formation adaptée à son usage de l'IA ? Le suivi des formations est-il documenté pour chaque collaborateur concerné ? |
+| [STR-6.07](/v2/str-6-07/) | Indicateur | gestion des risques : scoring criticité | Part des collaborateurs concernés qui ont suivi la formation prévue pour leur profil (en %) |
+| [STR-6.08](/v2/str-6-08/) | Test | MAJ GPEC. MAJ Tableau de gestion des risques. MAJ doc unique | Le tableau de gestion des risques est-il mis à jour après chaque évolution réglementaire relevée par la veille ? Chaque mise à jour indique-t-elle sa date, le texte concerné et la décision prise ? |
+| [UX-1.03.1](/v2/ux-1-03-1/) | Test | Ce code de bonnes conduites existe t il ? | L'utilisateur apprend-il, au plus tard au début de l'échange, qu'il interagit avec un système d'IA ? |
+| [UX-1.03.2](/v2/ux-1-03-2/) | Test | Ce code de bonnes conduites existe t il ? | L'utilisateur trouve-t-il sans aide comment refuser le profilage, et le service applique-t-il ce refus ? |
+| [UX-1.03.3](/v2/ux-1-03-3/) | Test | Ce code de bonnes conduites existe t il ? | L'utilisateur reçoit-il cette information avant toute analyse de ses émotions ? |
+| [UX-1.03.4](/v2/ux-1-03-4/) | Test | Ce code de bonnes conduites existe t il ? | Les résultats produits par l'IA portent-ils une mention visible de leur origine artificielle ? |
+| [BCK-2.03](/v2/bck-2-03/) | Indicateur | Indice de complexité | Part de chaque langue dans le corpus d'apprentissage (en %) |
+| [CAD-2.01.1](/v2/cad-2-01-1/) | Pourquoi | Anticipe-t-on la réglementation européenne à venir pour les sytèmes d'IA à hauts risques (biométries, ...) ? | Applique-t-on le règlement européen sur l'IA (IA Act), en vigueur depuis août 2024 et applicable par étapes, aux systèmes d'IA à haut risque (biométrie, ...) ? |
+| [CAD-2.01.2](/v2/cad-2-01-2/) | Pourquoi | Anticipe-t-on la réglementation européenne à venir pour les sytèmes d'IA à hauts risques (biométries, ...) ? | Applique-t-on le règlement européen sur l'IA (IA Act), en vigueur depuis août 2024 et applicable par étapes, aux systèmes d'IA à haut risque (biométrie, ...) ? |
+| [Glossaire](/glossaire/) | NFR | No Functonial Requirement (exigences non fonctionnelles ) spécifient les normes et les qualités qu'un système doit respecter pour fonctionner efficacement | Non-Functional Requirement : une exigence non fonctionnelle spécifie les normes et les qualités qu'un système doit respecter pour fonctionner efficacement. |
+| [Glossaire](/glossaire/) | PUE | Power Usage Effectiveness qui permet la perfomance d'un data center entre comparant l'electrique entrante et la consommation réelle des serveurs | Power Usage Effectiveness : rapport entre l'électricité totale consommée par un data center et celle consommée par ses seuls équipements informatiques. Plus il est proche de 1, plus le data center est efficace. |
+| [Glossaire](/glossaire/) | Green Claim | Adresse de la page de la Commission, sans définition | Allégation environnementale : affirmation d'une entreprise sur l'effet d'un produit, d'un service ou de son activité sur l'environnement. La Commission européenne a présenté une [proposition de directive](https://environment.ec.europa.eu/topics/circular-economy-topics/green-claims_en) à ce sujet en mars 2023. |
+
+## Questions raccourcies
+
+Le 22 décembre 2026. Les questions font 150 caractères au plus. La fiche garde le texte d'origine sous « Formulation complète ».
+
+| Fiche | Question après |
+|---|---|
+| [BCK-1.01](/v2/bck-1-01/) | Fournit-on aux développeurs des outils et méthodes pour évaluer la sécurité et la robustesse des applications d'IA face aux menaces ? |
+| [BCK-1.02](/v2/bck-1-02/) | Privilégie-t-on les langages et frameworks qui limitent les impacts environnementaux ? |
+| [BCK-2.01](/v2/bck-2-01/) | Allège-t-on les modèles autant que possible et utilise-t-on, si possible, des algorithmes pré-entraînés aux impacts vérifiés ? |
+| [BCK-2.03](/v2/bck-2-03/) | Le corpus d'apprentissage respecte-t-il un équilibre entre les langues, pour un modèle multilingue et pluriculturel ? |
+| [BCK-3.01.1](/v2/bck-3-01-1/) | Partage-t-on en open source les modèles d'apprentissage, les données non sensibles et un jeu d'essai ? |
+| [BCK-4.01](/v2/bck-4-01/) | Toutes les sources utilisées pour construire l'IA sont-elles tracées, et les composants tiers vérifiés ? |
+| [BCK-5.01](/v2/bck-5-01/) | Les données utiles sont-elles cartographiées et réduites au nécessaire sur l'ensemble du cycle de vie ? |
+| [CAD-2.01.1](/v2/cad-2-01-1/) | Une matrice d'éligibilité aux 7 éléments essentiels d'une IA de confiance est-elle mise en place ? |
+| [CAD-2.02](/v2/cad-2-02/) | A-t-on une documentation technique de conformité, à jour, pour les composants internes et ceux des fournisseurs ? |
+| [CAD-3.01.1](/v2/cad-3-01-1/) | Toutes les étapes du cycle de vie du projet, de la collecte des données à la fin de vie, sont-elles définies ? |
+| [CAD-4.01](/v2/cad-4-01/) | Des normes, la réglementation et des grilles de bonnes pratiques servent-elles de référence ? |
+| [CAD-4.02.2](/v2/cad-4-02-2/) | Suit-on les outils pour bénéficier des dernières avancées méthodologiques et techniques ? |
+| [CAD-4.04](/v2/cad-4-04/) | Pilote-t-on la performance environnementale et éthique du système d'IA tout au long de son cycle de vie ? |
+| [CAD-6.02](/v2/cad-6-02/) | Les impacts environnementaux de l'hébergement et du stockage des données sont-ils documentés et suivis dans le temps ? |
+| [CAD-6.03](/v2/cad-6-03/) | Les données obsolètes ou inutiles sont-elles tracées et supprimées ? |
+| [CAD-6.04](/v2/cad-6-04/) | Utilisez-vous un jeu de données ciblé et adapté au besoin métier ? |
+| [CAD-7.01](/v2/cad-7-01/) | La phase de POC prévoit-elle une revue critique du modèle choisi avant la décision de lancement en production ? |
+| [CAD-7.02](/v2/cad-7-02/) | L'usage réel du service montre-t-il qu'une technologie plus sobre que l'IA pourrait assurer une partie du traitement ? |
+| [CAD-8.01](/v2/cad-8-01/) | Le modèle évalué dans le POC est-il bien celui qui sera déployé en production ? |
+| [CAD-8.02](/v2/cad-8-02/) | Les revues d'usage et les mises à jour réexaminent-elles la pertinence du modèle au regard de ses bénéfices et de ses impacts ? |
+| [CAD-9.01](/v2/cad-9-01/) | Un référentiel des impacts environnementaux du projet d'IA est-il créé et maintenu ? |
+| [CAD-9.02](/v2/cad-9-02/) | Les modèles complexes sont-ils décomposés en modules plus petits et indépendants ? |
+| [STR-1.01](/v2/str-1-01/) | Les Objectifs de développement durable (ODD) couverts sont-ils identifiés, et le service est-il en accord avec eux ? |
+| [STR-1.03.1](/v2/str-1-03-1/) | Le besoin est-il validé, utile et aligné avec l'un des ODD ? |
+| [STR-1.03.2](/v2/str-1-03-2/) | Une technique moins énergivore et plus déterministe que l'IA peut-elle répondre au besoin ? |
+| [STR-1.04](/v2/str-1-04/) | Une équipe pluridisciplinaire, multiculturelle et inclusive est-elle constituée ? |
+| [STR-1.05.3](/v2/str-1-05-3/) | Les référents pluridisciplinaires sont-ils identifiés et intégrés dans une gouvernance RSE ? |
+| [STR-2.01.2](/v2/str-2-01-2/) | Les risques de sécurité, de confidentialité et d'éthique liés aux données sont-ils identifiés sur tout le cycle de vie ? |
+| [STR-4.01](/v2/str-4-01/) | Une gouvernance de l'IA multipartite est-elle consultée pour tout système d'IA, dès l'expérimentation ? |
+| [STR-4.02](/v2/str-4-02/) | Un processus de contrôle de la création et de l'usage d'IA évite-t-il le « Shadow AI » ? |
+| [STR-4.03](/v2/str-4-03/) | La gouvernance de l'IA encadre-t-elle les usages : sécurité, cohérence technique, réglementation, bonnes pratiques ? |
+| [STR-6.02](/v2/str-6-02/) | Les impacts sociotechniques internes de l'IA sont-ils pris en compte avec l'ensemble des parties prenantes ? |
+| [STR-6.05](/v2/str-6-05/) | Les utilisateurs disposent-ils d'un système d'alerte anonyme et sécurisé en cas d'atteinte aux droits fondamentaux ? |
+| [UX-1.03.2](/v2/ux-1-03-2/) | Chacun peut-il choisir librement de ne pas être soumis au profilage ou à des pratiques qui modifient son comportement ? |
+
+## Signaler une erreur
+
+Une correction vous semble fausse ? Suivez le [guide de contribution](/contribuer/). La liste des [points encore ouverts](https://github.com/Institut-du-Numerique-Responsable/ria31/blob/main/docs/points-ouverts-v2.md) est sur GitHub.

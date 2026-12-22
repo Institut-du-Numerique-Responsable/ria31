@@ -19,6 +19,8 @@ const critereSchema = z.strictObject({
   impacts: z.array(z.enum(IMPACTS)),
   ia_act: z.boolean().optional(),
   afnor_spec: z.string().optional(),
+  /** Fiches de la V1 dont ce critère reprend tout ou partie. */
+  issu_de_v1: z.array(z.string()).optional(),
   revue: z.coerce.date().optional(),
 });
 

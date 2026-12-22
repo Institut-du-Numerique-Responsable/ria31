@@ -10,3 +10,4 @@ acteurs: ["data-scientist", "dev", "dsi", "chef-projet"]
 odd: [7, 9, 12, 17]
 impacts: ["prosperite", "personnes", "planete"]
 afnor_spec: "BP13 BP16 BP18"
+issu_de_v1: ["cad-4-02-1"]

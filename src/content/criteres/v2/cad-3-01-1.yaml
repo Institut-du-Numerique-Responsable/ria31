@@ -10,3 +10,4 @@ acteurs: ["rse-nr", "referent-ia", "chef-projet"]
 odd: [5, 6, 7, 8, 10, 12, 13, 17]
 impacts: ["prosperite", "personnes", "planete"]
 afnor_spec: "BP7 BP11 BP12"
+issu_de_v1: ["cad-3-01-1"]

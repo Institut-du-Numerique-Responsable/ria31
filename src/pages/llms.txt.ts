@@ -21,6 +21,7 @@ export async function GET({ site }: { site: URL }) {
 - [Glossaire](${lien('/glossaire/')})
 - [Questions fréquentes](${lien('/faq/')})
 - [Guide de contribution](${lien('/contribuer/')})
+- [Journal des corrections de la V2](${lien('/journal-v2/')})
 ${FAMILLES.map((f) => `
 ## ${libelle('familles', f, 'fr')}
 

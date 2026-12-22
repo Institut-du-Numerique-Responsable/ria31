@@ -38,7 +38,7 @@ Des contrôles automatiques vérifient votre proposition en une minute environ. 
 | Indicateurs | La mesure à suivre |
 | Limites | Les cas où le critère ne s'applique pas |
 
-Le groupe de travail attribue le code du critère.
+Le groupe de travail attribue le code du critère. Un numéro publié dans la V1 garde son sens : un nouveau critère reçoit un numéro libre.
 
 ## Changer les données d'une fiche
 
@@ -46,6 +46,8 @@ Chaque critère a deux fichiers du même nom :
 
 - le texte, dans `src/content/docs/v2/`, par exemple `str-1-04.md` ;
 - la difficulté, les acteurs, les thèmes et les ODD, dans `src/content/criteres/v2/`, par exemple `str-1-04.yaml`.
+
+Ajoutez une ligne au [journal des corrections](/journal-v2/), dans `src/content/docs/journal-v2.md` : la date, le critère, le texte avant et le texte après.
 
 Laissez vide un champ que vous ne connaissez pas. Ne changez pas le statut : le groupe de travail s'en charge.
 

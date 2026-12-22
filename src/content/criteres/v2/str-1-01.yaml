@@ -9,3 +9,4 @@ recurrence: "unitaire"
 acteurs: ["product-owner", "rse-nr", "metier"]
 odd: []
 impacts: ["prosperite", "personnes", "planete"]
+issu_de_v1: ["str-1-01"]

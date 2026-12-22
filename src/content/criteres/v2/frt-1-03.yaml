@@ -10,3 +10,4 @@ acteurs: ["juridique", "ethique", "rse-nr", "chef-projet", "product-owner", "man
 odd: [16]
 impacts: ["prosperite", "personnes", "planete"]
 ia_act: true
+issu_de_v1: ["frt-1-03"]

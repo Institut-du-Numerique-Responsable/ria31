@@ -9,3 +9,4 @@ recurrence: "mise-a-jour"
 acteurs: ["product-owner", "data-scientist", "rse-nr", "cdo", "rssi"]
 odd: [16, 17]
 impacts: ["prosperite", "personnes", "planete"]
+issu_de_v1: ["frt-1-02"]

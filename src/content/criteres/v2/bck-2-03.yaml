@@ -10,3 +10,4 @@ acteurs: ["rse-nr", "chef-projet", "product-owner", "data-scientist", "cdo"]
 odd: [6, 7, 12, 13]
 impacts: ["prosperite", "personnes", "planete"]
 ia_act: true
+issu_de_v1: ["bck-2-03"]
