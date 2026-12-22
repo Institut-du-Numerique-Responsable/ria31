@@ -110,5 +110,5 @@ test('questions de la V2 : 150 caractères au plus', () => {
 test('accueil : dix requêtes au plus', () => {
   const h = lire('');
   const fichiers = new Set([...h.matchAll(/(?:src|href)="(\/[^"]+\.(?:js|css|svg|webp))"/g)].map((m) => m[1]));
-  assert.ok(fichiers.size + 2 <= 10, [...fichiers].join(' ')); // + la page et le module de recherche
+  assert.ok(fichiers.size + 3 <= 10, [...fichiers].join(' ')); // + la page, le module de recherche et la mesure d'audience
 });

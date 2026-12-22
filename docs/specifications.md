@@ -131,7 +131,7 @@ GitHub refuse une modification de `main` sans relecture ni contrôles réussis. 
 |---|---|
 | Poids | 100 Ko transférés et 10 requêtes au plus par page, recherche non ouverte |
 | Accessibilité | RGAA niveau AA visé, parcours complet au clavier, écran de 320 px |
-| Vie privée | Aucun cookie, aucun service tiers |
+| Vie privée | Aucun cookie, aucun service tiers. Mesure d'audience par le Matomo de l'INR, avec un bouton de refus |
 | Sécurité | Versions figées, alertes suivies, mise à jour testée chaque trimestre |
 | Pérennité | Contenus en Markdown et YAML, lisibles sans le site |
 
