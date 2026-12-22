@@ -2,7 +2,7 @@ code: "CAD-5.01"
 version: "v2"
 famille: "cadrage"
 recommandation: "CAD-5"
-statut: "brouillon"
+statut: "publie"
 themes: ["explicabilite", "socio-ethique"]
 difficulte: "difficile"
 recurrence: "unitaire"

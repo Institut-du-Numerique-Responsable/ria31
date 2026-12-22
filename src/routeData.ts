@@ -8,9 +8,10 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   const route = context.locals.starlightRoute;
   const en = route.locale === 'en';
   const id = route.id.replace(/^en\//, '');
-  // Brouillons de la V2 et pages non traduites : hors des moteurs de recherche, pour ne pas concurrencer la V1.
+  // Brouillons et pages non traduites : hors des moteurs de recherche.
   // Les listes anglaises affichent encore les questions en français.
-  const masquee = /^v2\/./.test(id) || route.isFallback || (en && /^v[12]$/.test(id));
+  const brouillon = (await getCollection('criteres')).some((c) => c.id === id && c.data.statut === 'brouillon');
+  const masquee = brouillon || route.isFallback || (en && /^v[12]$/.test(id));
   if (masquee) {
     route.head.push({ tag: 'meta', attrs: { name: 'robots', content: 'noindex, follow' }, content: '' });
   }
@@ -18,7 +19,7 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   // Pas de lien hreflang vers une page anglaise qui affiche le texte français.
   const accueil = id === '' || id === 'index' || id === 'en';
   if (!accueil && (/^v[12]$/.test(id) || !titres.has(`en/${id}`))) route.head = route.head.filter(({ attrs }) => !attrs?.hreflang);
-  const decrire = (titre: string, description: string, critere?: { code: string; famille: string }) => {
+  const decrire = (titre: string, description: string, critere?: { code: string; famille: string; version: string }) => {
     for (const { attrs } of route.head) {
       if (attrs?.name === 'description' || attrs?.property === 'og:description') attrs.content = court(description, 155);
     }
@@ -51,10 +52,11 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   // Description propre à chaque critère, pour les moteurs de recherche et les partages.
   const famille = libelle('familles', tous[i].data.famille, en ? 'en' : 'fr');
   const question = (en && titres.get(`en/${id}`)) || titres.get(id);
-  const description = `${en ? 'Criterion' : 'Critère'} ${tous[i].data.code}, ${famille}${en ? ':' : ' :'} ${question}`;
+  const code = `${tous[i].data.code}${version === 'v2' ? ' (V2)' : ''}`;
+  const description = `${en ? 'Criterion' : 'Critère'} ${code}, ${famille}${en ? ':' : ' :'} ${question}`;
   const titre = route.head.find(({ tag }) => tag === 'title');
-  if (titre) titre.content = `${tous[i].data.code}${en ? ':' : ' :'} ${court(question ?? '', 42)} | RIA31`;
-  decrire(question ?? '', description, { code: tous[i].data.code, famille });
+  if (titre) titre.content = `${code}${en ? ':' : ' :'} ${court(question ?? '', version === 'v2' ? 36 : 42)} | RIA31`;
+  decrire(question ?? '', description, { code: tous[i].data.code, famille, version });
   route.toc = undefined;
   route.pagination = { prev: tous[i - 1] && lien(tous[i - 1], 70), next: tous[i + 1] && lien(tous[i + 1], 70) };
   route.sidebar = [

@@ -2,7 +2,7 @@ code: "STR-1.07"
 version: "v2"
 famille: "strategie"
 recommandation: "STR-1"
-statut: "brouillon"
+statut: "publie"
 themes: ["green-it", "socio-ethique"]
 difficulte: "simple"
 recurrence: "unitaire"

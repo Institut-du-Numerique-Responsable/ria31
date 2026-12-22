@@ -2,7 +2,7 @@ code: "CAD-3.01.3"
 version: "v2"
 famille: "cadrage"
 recommandation: "CAD-3"
-statut: "brouillon"
+statut: "publie"
 themes: ["green-it", "conformite", "socio-ethique"]
 difficulte: "moyen"
 recurrence: "mise-a-jour"

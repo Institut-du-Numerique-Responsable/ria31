@@ -2,7 +2,7 @@ code: "CAD-4.02.1"
 version: "v2"
 famille: "cadrage"
 recommandation: "CAD-4"
-statut: "brouillon"
+statut: "publie"
 themes: ["explicabilite", "socio-ethique"]
 difficulte: "moyen"
 recurrence: "periodique"

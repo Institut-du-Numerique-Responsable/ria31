@@ -39,7 +39,7 @@ Oui. Vous pouvez le lire, le copier et l'adapter sous licence [CC BY-SA 4.0](htt
 
 ## Puis-je utiliser la V2 dès maintenant ?
 
-Vous pouvez la lire et la commenter. Le groupe de travail n'a pas encore validé ses 82 critères, donc ils peuvent changer. Pour une évaluation, utilisez la [version publiée](/v1/).
+Oui. Ses 82 critères sont [publiés](/v2/), avec un exemple et un test pour chacun. Le groupe de travail ne les a pas encore validés, donc ils peuvent changer. Si vous avez besoin d'un texte figé pour une évaluation, utilisez la [V1](/v1/).
 
 ## Comment proposer une correction ou un nouveau critère ?
 

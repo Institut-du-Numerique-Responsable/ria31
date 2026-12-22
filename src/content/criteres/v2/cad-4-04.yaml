@@ -2,7 +2,7 @@ code: "CAD-4.04"
 version: "v2"
 famille: "cadrage"
 recommandation: "CAD-4"
-statut: "brouillon"
+statut: "publie"
 themes: ["green-it", "socio-ethique"]
 acteurs: ["product-owner", "data-engineer", "referent-ia", "chef-projet"]
 odd: [9, 12]

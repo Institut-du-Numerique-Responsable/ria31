@@ -2,7 +2,7 @@ code: "CAD-1.01"
 version: "v2"
 famille: "cadrage"
 recommandation: "CAD-1"
-statut: "brouillon"
+statut: "publie"
 themes: ["green-it", "socio-ethique"]
 difficulte: "simple"
 recurrence: "periodique"

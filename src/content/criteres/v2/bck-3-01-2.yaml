@@ -2,7 +2,7 @@ code: "BCK-3.01.2"
 version: "v2"
 famille: "socle"
 recommandation: "BCK-3"
-statut: "brouillon"
+statut: "publie"
 themes: ["green-it", "socio-ethique"]
 difficulte: "simple"
 recurrence: "mise-a-jour"

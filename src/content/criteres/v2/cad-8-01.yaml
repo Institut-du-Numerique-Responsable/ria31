@@ -2,7 +2,7 @@ code: "CAD-8.01"
 version: "v2"
 famille: "cadrage"
 recommandation: "CAD-8"
-statut: "brouillon"
+statut: "publie"
 themes: ["explicabilite", "apprentissage"]
 acteurs: []
 odd: []

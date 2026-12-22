@@ -2,7 +2,7 @@ code: "UX-1.01"
 version: "v2"
 famille: "experience"
 recommandation: "UX-1"
-statut: "brouillon"
+statut: "publie"
 themes: ["explicabilite", "conformite", "socio-ethique"]
 difficulte: "simple"
 recurrence: "unitaire"

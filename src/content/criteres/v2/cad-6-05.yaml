@@ -2,7 +2,7 @@ code: "CAD-6.05"
 version: "v2"
 famille: "cadrage"
 recommandation: "CAD-6"
-statut: "brouillon"
+statut: "publie"
 themes: ["green-it", "conformite"]
 acteurs: []
 odd: [7, 9, 13]
