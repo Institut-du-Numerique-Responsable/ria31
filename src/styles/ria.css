@@ -8,6 +8,8 @@
   --ria-trait: #34547f;
   --ria-attention: #f0b84a;
   --sl-text-h2: 1.375rem;
+  --sl-text-h3: 1.125rem;
+  --sl-text-h4: 1rem;
   --sl-sidebar-width: 19rem;
 }
 :root[data-theme='light'] {

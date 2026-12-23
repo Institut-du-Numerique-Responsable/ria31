@@ -77,7 +77,7 @@ test('llms.txt : les 41 critères publiés, aucune fiche de la V2', () => {
 });
 test('mentions légales accessibles depuis chaque type de page', () => {
   for (const p of ['', 'v1', 'v1/str-1-04', 'v2/str-1-04', 'glossaire', 'en']) assert.match(lire(p), /href="(\/en)?\/mentions-legales\/"/, p);
-  for (const t of ['848 096 111', 'Directeur de la publication', 'OVH SAS', 'dpo@institutnr.org']) assert.ok(lire('mentions-legales').includes(t), t);
+  for (const t of ['848 096 111', 'Directeur de la publication', 'OVH SAS', 'dpo@institutnr.org', 'Base légale', '395 jours', '14 jours']) assert.ok(lire('mentions-legales').includes(t), t);
 });
 test('les liens vers le glossaire ont une cible', () => {
   const cible = lire('glossaire');
