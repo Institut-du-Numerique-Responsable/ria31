@@ -1,3 +1,10 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Institut-du-Numerique-Responsable/.github/main/profile/assets/inr-logo-horizontal-blanc.svg">
+    <img src="https://raw.githubusercontent.com/Institut-du-Numerique-Responsable/.github/main/profile/assets/inr-logo-horizontal-couleur.svg" alt="Institut du Numérique Responsable" width="300">
+  </picture>
+</p>
+
 # RIA31 : référentiel IA éthique et responsable
 
 L'Institut du Numérique Responsable (INR) et son groupe de travail IA publient le RIA31 sur **[ref-ia.isit-europe.org](https://ref-ia.isit-europe.org)**. Vous concevez, achetez ou évaluez un service d'IA ? Le RIA31 vous donne des critères à vérifier et des tests pour le faire.
