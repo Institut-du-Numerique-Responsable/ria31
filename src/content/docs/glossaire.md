@@ -2,6 +2,9 @@
 title: Glossaire
 description: "Définitions des sigles et termes employés dans le RIA31, le référentiel IA éthique et responsable de l'INR."
 tableOfContents: false
+head:
+  - tag: title
+    content: "Glossaire de l'IA responsable : sigles et termes | RIA31"
 ---
 
 ## CCDC

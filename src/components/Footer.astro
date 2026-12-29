@@ -1,5 +1,6 @@
 ---
 import Pagination from '@astrojs/starlight/components/Pagination.astro';
+import LastUpdated from '@astrojs/starlight/components/LastUpdated.astro';
 
 const { locale, editUrl, id } = Astro.locals.starlightRoute;
 const t = (fr: string, en: string) => (locale === 'en' ? en : fr);
@@ -15,6 +16,7 @@ const v2 = /^(en\/)?v2\/./.test(id);
       <a class="ria-bouton" href={editUrl}>{t('Modifier cette page', 'Edit this page')}</a>
     </p>
   )}
+  <LastUpdated />
   <Pagination />
   <div class="signature">
     <a href="https://institutnr.org"><img class="ria-logo" src="/logo-inr.svg" alt="Institut du Numérique Responsable" width="130" height="40" loading="lazy" /></a>

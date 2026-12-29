@@ -3,6 +3,9 @@ title: Méthode
 description: "Mode d'emploi du RIA31 : structure du référentiel, lecture d'un critère, calcul du score de conformité."
 editUrl: false
 tableOfContents: false
+head:
+  - tag: title
+    content: "Méthode d'évaluation d'une IA responsable | RIA31"
 ---
 
 :::note
