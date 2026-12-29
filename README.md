@@ -38,21 +38,7 @@ La V1 vient des données de l'ancien site et la V2 du classeur du groupe de trav
 
 Budget par page : 100 Ko transférés et 10 requêtes au plus. Nous mesurons le site avec [nr-analysis-cli](https://github.com/Institut-du-Numerique-Responsable/nr-analysis-cli), l'outil d'audit de l'INR (RGESN, GR491, Web Sustainability Guidelines).
 
-| Mesure du 29 décembre 2026, sept pages du site en ligne | Résultat |
-|---|---|
-| Note d'écoconception | 86 sur 100 (B) |
-| EcoIndex | 72 sur 100 (B) |
-| Fiche de critère | 6 requêtes, 40 Ko transférés |
-
-Pour refaire la mesure, installez l'outil d'après son README, puis :
-
-```sh
-nr analyse --url https://ref-ia.isit-europe.org/ --recursive --depth 1 --max_pages 10
-```
-
-Avant les corrections du même jour (mode sombre déclaré, animations réduites, cache des pages), la note était de 82.
-
-L'outil relève encore quatre points : les scripts et styles en ligne du thème Starlight, des logos SVG sans `srcset` (une image vectorielle n'en a pas besoin), la compression gzip et l'absence d'ETags. L'hébergement mutualisé d'OVH n'envoie ni Brotli ni ETags, malgré `public/.htaccess`.
+Le [rapport d'écoconception](src/content/docs/ecoconception.md) donne les résultats, les points restants et la façon de refaire la mesure. Il est publié à l'adresse <https://ref-ia.isit-europe.org/ecoconception/>.
 
 Citation : Institut du Numérique Responsable et contributeurs, *nr-analysis-cli*, version 2.2.0, 2026, licence AGPL-3.0, <https://github.com/Institut-du-Numerique-Responsable/nr-analysis-cli>.
 
