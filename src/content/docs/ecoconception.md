@@ -14,7 +14,7 @@ L'INR a audité ce site avec [nr-analysis-cli](https://github.com/Institut-du-Nu
 | Axe | Avant | Après |
 |---|---|---|
 | Écoconception (37 règles) | 82 sur 100 (B) | 86 sur 100 (B) |
-| EcoIndex | 75 sur 100 (B) | 75 sur 100 (B) |
+| EcoIndex | 75 sur 100 (B) | 74 sur 100 (B) |
 | Accessibilité (17 contrôles automatiques) | 100 sur 100 (A) | 100 sur 100 (A) |
 | Performance du serveur (7 contrôles) | 62 sur 100 (C) | 71 sur 100 (C) |
 | Sécurité (14 contrôles) | 65 sur 100 (C) | 65 sur 100 (C) |
@@ -29,16 +29,16 @@ L'outil compte les fichiers reçus jusqu'à la fin du chargement initial. Un nav
 
 | Page | EcoIndex | Éléments (DOM) | Selon l'outil | Chargement complet |
 |---|---|---|---|---|
-| [Accueil](/) | 82 (A) | 238 | 6 requêtes, 40 Ko | 10 requêtes, 96 Ko |
-| [Accueil en anglais](/en/) | 82 (A) | 233 | 6 requêtes, 40 Ko | 10 requêtes, 93 Ko |
-| [Critères de la V1](/v1/) | 68 (B) | 565 | 7 requêtes, 46 Ko | 10 requêtes, 73 Ko |
-| [Critères de la V2](/v2/) | 60 (C) | 814 | 7 requêtes, 47 Ko | 10 requêtes, 75 Ko |
-| [Fiche STR-1.01 de la V1](/v1/str-1-01/) | 79 (A) | 295 | 6 requêtes, 38 Ko | 9 requêtes, 66 Ko |
-| [Fiche STR-1.04 de la V2](/v2/str-1-04/) | 74 (B) | 430 | 6 requêtes, 40 Ko | 10 requêtes, 96 Ko |
-| [Méthode](/methode/) | 69 (B) | 544 | 6 requêtes, 44 Ko | 9 requêtes, 72 Ko |
-| [Glossaire](/glossaire/) | 73 (B) | 438 | 6 requêtes, 40 Ko | 9 requêtes, 70 Ko |
-| [Questions fréquentes](/faq/) | 79 (A) | 294 | 6 requêtes, 39 Ko | 9 requêtes, 67 Ko |
-| [Contribuer](/contribuer/) | 79 (A) | 299 | 6 requêtes, 38 Ko | 9 requêtes, 66 Ko |
+| [Accueil](/) | 82 (A) | 236 | 6 requêtes, 40 Ko | 10 requêtes, 97 Ko |
+| [Accueil en anglais](/en/) | 82 (A) | 236 | 6 requêtes, 40 Ko | 10 requêtes, 93 Ko |
+| [Critères de la V1](/v1/) | 68 (B) | 568 | 7 requêtes, 46 Ko | 10 requêtes, 73 Ko |
+| [Critères de la V2](/v2/) | 60 (C) | 825 | 7 requêtes, 48 Ko | 10 requêtes, 75 Ko |
+| [Fiche STR-1.01 de la V1](/v1/str-1-01/) | 79 (A) | 298 | 6 requêtes, 38 Ko | 9 requêtes, 66 Ko |
+| [Fiche STR-1.04 de la V2](/v2/str-1-04/) | 73 (B) | 436 | 6 requêtes, 40 Ko | 10 requêtes, 97 Ko |
+| [Méthode](/methode/) | 69 (B) | 547 | 6 requêtes, 45 Ko | 9 requêtes, 72 Ko |
+| [Glossaire](/glossaire/) | 73 (B) | 441 | 6 requêtes, 42 Ko | 9 requêtes, 70 Ko |
+| [Questions fréquentes](/faq/) | 79 (A) | 297 | 6 requêtes, 39 Ko | 9 requêtes, 67 Ko |
+| [Contribuer](/contribuer/) | 79 (A) | 310 | 6 requêtes, 39 Ko | 9 requêtes, 66 Ko |
 
 Notre budget est de 100 Ko et 10 requêtes par page. Les dix pages le respectent, mais trois d'entre elles dépassent 90 Ko.
 
@@ -54,7 +54,7 @@ La seconde mesure confirme les trois corrections.
 
 ## Points restants
 
-- **Liste des critères de la V2** : 814 éléments, au-dessus du seuil de 800 que recommande l'outil. C'est la page la moins bien notée à l'EcoIndex.
+- **Liste des critères de la V2** : 825 éléments, au-dessus du seuil de 800 que recommande l'outil. C'est la page la moins bien notée à l'EcoIndex.
 - **Scripts et styles dans les pages** : une partie vient du thème Starlight, une partie de notre mesure d'audience. L'outil préfère des fichiers séparés et minifiés.
 - **ETags** : ces étiquettes évitent de retélécharger un fichier inchangé. Nous les avons activées dans la configuration, mais le serveur ne les envoie pas.
 - **Compression** : le serveur envoie du gzip. Nous avons aussi demandé Brotli, plus efficace, sans effet à ce jour.
@@ -70,11 +70,7 @@ La seconde mesure confirme les trois corrections.
 
 ## Refaire la mesure
 
-Installez l'outil d'après [son guide](https://github.com/Institut-du-Numerique-Responsable/nr-analysis-cli/blob/main/docs/guide.md). Écrivez les adresses des pages dans `urls.txt`, une par ligne, puis lancez :
-
-```sh
-nr analyse urls.txt
-```
+Installez l'outil d'après [son guide](https://github.com/Institut-du-Numerique-Responsable/nr-analysis-cli/blob/main/docs/guide.md). Écrivez les adresses des pages dans `urls.txt`, une par ligne, puis lancez `nr analyse urls.txt`.
 
 ## Citer l'outil
 

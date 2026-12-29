@@ -128,5 +128,6 @@ test("rapport d'écoconception : lié en pied de page, outil cité", () => {
   for (const p of ['', 'en/']) {
     assert.ok(lire(p).includes(`href="/${p}ecoconception/"`), p);
     assert.match(lire(`${p}ecoconception`), /nr-analysis-cli<\/em>, version 2\.2\.0/, p);
+    assert.ok(!lire(`${p}ecoconception`).includes('/_astro/ec.'), `${p} : un bloc de code ajoute deux requêtes et dépasse le budget`);
   }
 });
