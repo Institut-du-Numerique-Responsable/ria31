@@ -77,6 +77,21 @@ Le 22 décembre 2026. La V2 demandait de définir des critères de sécurité, s
 - **À valider** : tout le texte est nouveau. L'ANSSI n'a pas relu ces critères.
 - **À compléter** : difficulté, fréquence de vérification, impacts et ODD.
 
+## STR-6.02 à STR-6.04 : compléments sur les effets de l'IA sur le travail
+
+Le 29 décembre 2026. Une psychologue du travail a proposé des compléments pour trois fiches. Ils entrent dans les rubriques existantes : acteurs, comment tester, indicateurs et limites.
+
+| Fiche | Ajouts |
+|---|---|
+| [STR-6.02](/v2/str-6-02/) | Acteurs, trois tests, deux indicateurs, une limite |
+| [STR-6.03](/v2/str-6-03/) | Acteurs, quatre tests, trois indicateurs, deux limites |
+| [STR-6.04](/v2/str-6-04/) | Acteurs, trois tests, deux indicateurs, une limite |
+
+- **Correction** : la formulation complète de STR-6.03 finissait par deux points d'interrogation.
+- **Sources** : code du travail, articles [R. 4121-2](https://code.travail.gouv.fr/code-du-travail/r4121-2) et [L. 2312-8](https://code.travail.gouv.fr/code-du-travail/l2312-8) ; INRS, [brochure ED 6403](https://www.inrs.fr/media.html?refINRS=ED+6403) ; LaborIA, [guide du déploiement de l'IA au travail](https://www.laboria.ai/wp-content/uploads/2025/03/LaborIA-Explorer-Guide-du-deploiement-de-l%CA%BCIA-au-travail_Mars-2025.pdf) (mars 2025), page 17.
+- **À valider** : tout le texte ajouté est nouveau.
+- **À compléter** : difficulté, fréquence de vérification, impacts et ODD. La liste des acteurs n'a pas de valeur pour les représentants du personnel ni pour le service de prévention et de santé au travail.
+
 ## Famille Stratégie en langage simple
 
 Le 22 décembre 2026. Nous avons réécrit quinze fiches : question, pourquoi, exemple et, sauf pour STR-6.07 et STR-6.08, test. Nous avons aussi simplifié les questions par thème, les indicateurs et les limites de 31 fiches. Les exemples sont inventés.

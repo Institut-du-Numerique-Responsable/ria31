@@ -16,6 +16,7 @@ Le groupe de travail IA de l'INR écrit le référentiel. Merci à toutes les pe
 - Geraldine Bailleul
 - Florence Amardeih
 - Guillaume Gallon
+- [Imène El Shabrawy](https://www.linkedin.com/in/imeneelshabrawy/), psychologue du travail
 
 ## Votre nom ici
 
