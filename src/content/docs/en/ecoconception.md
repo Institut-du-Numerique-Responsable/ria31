@@ -5,56 +5,59 @@ editUrl: false
 tableOfContents: false
 ---
 
-Measured on 29 December 2026, on ten pages of the live website.
+Measured on 29 December 2026 on ten pages of the live website, before and after a series of fixes.
 
 The INR audited this website with [nr-analysis-cli](https://github.com/Institut-du-Numerique-Responsable/nr-analysis-cli), version 2.2.0. This free tool checks web pages against the RGESN, GR491 and the Web Sustainability Guidelines. The INR publishes both the tool and this website: this report is a self-assessment.
 
 ## Results
 
-| Area | Average score |
-|---|---|
-| Ecodesign (37 rules) | 82 out of 100 (B) |
-| EcoIndex | 75 out of 100 (B) |
-| Accessibility (17 automatic checks) | 100 out of 100 (A) |
-| Server performance (7 checks) | 62 out of 100 (C) |
-| Security (14 checks) | 65 out of 100 (C) |
+| Area | Before | After |
+|---|---|---|
+| Ecodesign (37 rules) | 82 out of 100 (B) | 86 out of 100 (B) |
+| EcoIndex | 75 out of 100 (B) | 75 out of 100 (B) |
+| Accessibility (17 automatic checks) | 100 out of 100 (A) | 100 out of 100 (A) |
+| Server performance (7 checks) | 62 out of 100 (C) | 71 out of 100 (C) |
+| Security (14 checks) | 65 out of 100 (C) | 65 out of 100 (C) |
 
 The accessibility score covers 17 automatic checks. It is not a compliance rate for the RGAA, the French accessibility standard.
 
 ## Page by page
 
-The tool counts the files received until the initial load ends. A browser then requests more: search, icons, audience measurement. We therefore added a second measurement, scrolling each page to the bottom with an empty cache.
+This table gives the measurement made after the fixes.
+
+The tool counts the files received until the initial load ends. A browser then requests more: search, icons, audience measurement. The last column gives the total, after scrolling each page to the bottom with an empty cache.
 
 | Page | EcoIndex | Elements (DOM) | According to the tool | Full load |
 |---|---|---|---|---|
-| [Home, in French](/) | 82 (A) | 232 | 6 requests, 40 KB | 10 requests, 96 KB |
-| [Home, in English](/en/) | 82 (A) | 232 | 6 requests, 40 KB | 10 requests, 93 KB |
-| [V1 criteria](/v1/) | 68 (B) | 564 | 6 requests, 45 KB | 10 requests, 73 KB |
-| [V2 criteria](/v2/) | 60 (C) | 813 | 6 requests, 47 KB | 10 requests, 75 KB |
-| [V1 criterion STR-1.01](/v1/str-1-01/) | 79 (A) | 294 | 6 requests, 38 KB | 9 requests, 66 KB |
-| [V2 criterion STR-1.04](/v2/str-1-04/) | 74 (B) | 429 | 6 requests, 40 KB | 10 requests, 96 KB |
-| [Method](/methode/) | 69 (B) | 543 | 6 requests, 44 KB | 9 requests, 72 KB |
-| [Glossary](/glossaire/) | 73 (B) | 437 | 6 requests, 40 KB | 9 requests, 67 KB |
-| [FAQ](/faq/) | 79 (A) | 293 | 6 requests, 39 KB | 9 requests, 67 KB |
-| [Contribute](/contribuer/) | 79 (A) | 298 | 6 requests, 38 KB | 9 requests, 66 KB |
+| [Home, in French](/) | 82 (A) | 238 | 6 requests, 40 KB | 10 requests, 96 KB |
+| [Home, in English](/en/) | 82 (A) | 233 | 6 requests, 40 KB | 10 requests, 93 KB |
+| [V1 criteria](/v1/) | 68 (B) | 565 | 7 requests, 46 KB | 10 requests, 73 KB |
+| [V2 criteria](/v2/) | 60 (C) | 814 | 7 requests, 47 KB | 10 requests, 75 KB |
+| [V1 criterion STR-1.01](/v1/str-1-01/) | 79 (A) | 295 | 6 requests, 38 KB | 9 requests, 66 KB |
+| [V2 criterion STR-1.04](/v2/str-1-04/) | 74 (B) | 430 | 6 requests, 40 KB | 10 requests, 96 KB |
+| [Method](/methode/) | 69 (B) | 544 | 6 requests, 44 KB | 9 requests, 72 KB |
+| [Glossary](/glossaire/) | 73 (B) | 438 | 6 requests, 40 KB | 9 requests, 70 KB |
+| [FAQ](/faq/) | 79 (A) | 294 | 6 requests, 39 KB | 9 requests, 67 KB |
+| [Contribute](/contribuer/) | 79 (A) | 299 | 6 requests, 38 KB | 9 requests, 66 KB |
 
 Except for the English home page, we measured the French pages. Our budget is 100 KB and 10 requests per page. All ten pages meet it, but three of them exceed 90 KB.
 
 ## Fixes
 
-The tool found three defects that we fixed in the code after the measurement:
+After the first measurement, we fixed three points:
 
 - **Dark mode**: pages declare their light and dark modes to the browser.
 - **Animations**: the website turns transitions off if your system asks for reduced motion.
-- **Cache**: the server configuration asks for ETags and keeps pages for ten minutes, so your browser avoids downloading an unchanged file again.
+- **Cache**: your browser keeps a page for ten minutes without downloading it again.
 
-The tool validates the first two on a local copy of the website. The third depends on the host: only a new online measurement will confirm it. The scores above predate these fixes.
+The second measurement confirms all three fixes.
 
 ## Remaining issues
 
-- **V2 criteria list**: 813 elements, above the threshold of 800 that the tool recommends. This page has the lowest EcoIndex.
+- **V2 criteria list**: 814 elements, above the threshold of 800 that the tool recommends. This page has the lowest EcoIndex.
 - **Scripts and styles inside pages**: some come from the Starlight theme, some from our audience measurement. The tool prefers separate, minified files.
-- **Compression**: the server sends gzip. Brotli would reduce the weight further, if the host offers it.
+- **ETags**: these tags avoid downloading an unchanged file again. We enabled them in the configuration, but the server does not send them.
+- **Compression**: the server sends gzip. We also asked for Brotli, which compresses better, with no effect so far.
 - **Logos without `srcset`**: we keep this choice, because an SVG image adapts to any size.
 
 ## Limits
