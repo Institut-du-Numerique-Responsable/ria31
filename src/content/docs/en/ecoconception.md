@@ -14,7 +14,7 @@ The INR audited this website with [nr-analysis-cli](https://github.com/Institut-
 | Area | Before | After |
 |---|---|---|
 | Ecodesign (37 rules) | 82 out of 100 (B) | 86 out of 100 (B) |
-| EcoIndex | 75 out of 100 (B) | 75 out of 100 (B) |
+| EcoIndex | 75 out of 100 (B) | 74 out of 100 (B) |
 | Accessibility (17 automatic checks) | 100 out of 100 (A) | 100 out of 100 (A) |
 | Server performance (7 checks) | 62 out of 100 (C) | 71 out of 100 (C) |
 | Security (14 checks) | 65 out of 100 (C) | 65 out of 100 (C) |
@@ -29,16 +29,16 @@ The tool counts the files received until the initial load ends. A browser then r
 
 | Page | EcoIndex | Elements (DOM) | According to the tool | Full load |
 |---|---|---|---|---|
-| [Home, in French](/) | 82 (A) | 238 | 6 requests, 40 KB | 10 requests, 96 KB |
-| [Home, in English](/en/) | 82 (A) | 233 | 6 requests, 40 KB | 10 requests, 93 KB |
-| [V1 criteria](/v1/) | 68 (B) | 565 | 7 requests, 46 KB | 10 requests, 73 KB |
-| [V2 criteria](/v2/) | 60 (C) | 814 | 7 requests, 47 KB | 10 requests, 75 KB |
-| [V1 criterion STR-1.01](/v1/str-1-01/) | 79 (A) | 295 | 6 requests, 38 KB | 9 requests, 66 KB |
-| [V2 criterion STR-1.04](/v2/str-1-04/) | 74 (B) | 430 | 6 requests, 40 KB | 10 requests, 96 KB |
-| [Method](/methode/) | 69 (B) | 544 | 6 requests, 44 KB | 9 requests, 72 KB |
-| [Glossary](/glossaire/) | 73 (B) | 438 | 6 requests, 40 KB | 9 requests, 70 KB |
-| [FAQ](/faq/) | 79 (A) | 294 | 6 requests, 39 KB | 9 requests, 67 KB |
-| [Contribute](/contribuer/) | 79 (A) | 299 | 6 requests, 38 KB | 9 requests, 66 KB |
+| [Home, in French](/) | 82 (A) | 236 | 6 requests, 40 KB | 10 requests, 97 KB |
+| [Home, in English](/en/) | 82 (A) | 236 | 6 requests, 40 KB | 10 requests, 93 KB |
+| [V1 criteria](/v1/) | 68 (B) | 568 | 7 requests, 46 KB | 10 requests, 73 KB |
+| [V2 criteria](/v2/) | 60 (C) | 825 | 7 requests, 48 KB | 10 requests, 75 KB |
+| [V1 criterion STR-1.01](/v1/str-1-01/) | 79 (A) | 298 | 6 requests, 38 KB | 9 requests, 66 KB |
+| [V2 criterion STR-1.04](/v2/str-1-04/) | 73 (B) | 436 | 6 requests, 40 KB | 10 requests, 97 KB |
+| [Method](/methode/) | 69 (B) | 547 | 6 requests, 45 KB | 9 requests, 72 KB |
+| [Glossary](/glossaire/) | 73 (B) | 441 | 6 requests, 42 KB | 9 requests, 70 KB |
+| [FAQ](/faq/) | 79 (A) | 297 | 6 requests, 39 KB | 9 requests, 67 KB |
+| [Contribute](/contribuer/) | 79 (A) | 310 | 6 requests, 39 KB | 9 requests, 66 KB |
 
 Except for the English home page, we measured the French pages. Our budget is 100 KB and 10 requests per page. All ten pages meet it, but three of them exceed 90 KB.
 
@@ -54,7 +54,7 @@ The second measurement confirms all three fixes.
 
 ## Remaining issues
 
-- **V2 criteria list**: 814 elements, above the threshold of 800 that the tool recommends. This page has the lowest EcoIndex.
+- **V2 criteria list**: 825 elements, above the threshold of 800 that the tool recommends. This page has the lowest EcoIndex.
 - **Scripts and styles inside pages**: some come from the Starlight theme, some from our audience measurement. The tool prefers separate, minified files.
 - **ETags**: these tags avoid downloading an unchanged file again. We enabled them in the configuration, but the server does not send them.
 - **Compression**: the server sends gzip. We also asked for Brotli, which compresses better, with no effect so far.
@@ -70,11 +70,7 @@ The second measurement confirms all three fixes.
 
 ## Repeat the measurement
 
-Install the tool by following [its guide](https://github.com/Institut-du-Numerique-Responsable/nr-analysis-cli/blob/main/docs/guide.en.md). Write the page addresses in `urls.txt`, one per line, then run:
-
-```sh
-nr analyse urls.txt --language en
-```
+Install the tool by following [its guide](https://github.com/Institut-du-Numerique-Responsable/nr-analysis-cli/blob/main/docs/guide.en.md). Write the page addresses in `urls.txt`, one per line, then run `nr analyse urls.txt --language en`.
 
 ## Cite the tool
 
