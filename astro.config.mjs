@@ -27,6 +27,8 @@ export default defineConfig({
         ...(SITE_MATOMO ? [{ tag: 'script', content: scriptMesure(SITE_MATOMO) }] : []),
       ],
       pagination: false,
+      // Date du dernier commit de chaque page, affichée en pied de page et donnée aux moteurs.
+      lastUpdated: true,
       customCss: ['./src/styles/ria.css'],
       routeMiddleware: './src/routeData.ts',
       components: {
