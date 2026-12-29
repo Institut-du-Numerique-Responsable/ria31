@@ -24,7 +24,7 @@ export const onRequest = defineRouteMiddleware(async (context) => {
       if (attrs?.name === 'description' || attrs?.property === 'og:description') attrs.content = court(description, 155);
     }
     if (!masquee) {
-      const donnees = donneesStructurees({ chemin: context.url.pathname.replace(/\/?$/, '/'), titre, description, langue: en ? 'en' : 'fr', critere, faq: id === 'faq' ? route.entry.body : undefined });
+      const donnees = donneesStructurees({ chemin: context.url.pathname.replace(/\/?$/, '/'), titre, description, langue: en ? 'en' : 'fr', critere, faq: id === 'faq' ? route.entry.body : undefined, glossaire: id === 'glossaire' ? route.entry.body : undefined, modifie: route.lastUpdated });
       route.head.push({ tag: 'script', attrs: { type: 'application/ld+json' }, content: donnees });
     }
   };
