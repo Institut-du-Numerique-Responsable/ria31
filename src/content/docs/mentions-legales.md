@@ -123,10 +123,6 @@ Le site vise le niveau AA du RGAA. Personne n'a encore réalisé d'audit : l'INR
 
 L'INR veut un site léger : des pages statiques, les polices du système, et au plus 100 Ko et 10 requêtes par page.
 
-Nous mesurons le site avec [nr-analysis-cli](https://github.com/Institut-du-Numerique-Responsable/nr-analysis-cli), version 2.2.0. Cet outil libre de l'INR audite l'écoconception et l'accessibilité de pages web, d'après le RGESN, le GR491 et les Web Sustainability Guidelines. Le 29 décembre 2026, sur sept pages du site en ligne, il donne :
+Nous mesurons le site avec [nr-analysis-cli](https://github.com/Institut-du-Numerique-Responsable/nr-analysis-cli), version 2.2.0. Cet outil libre de l'INR audite l'écoconception et l'accessibilité de pages web, d'après le RGESN, le GR491 et les Web Sustainability Guidelines.
 
-- une note d'écoconception de 82 sur 100 (B) ;
-- un EcoIndex de 73 sur 100 (B) ;
-- pour une fiche de critère, 6 requêtes et 40 Ko transférés.
-
-Une mesure automatique ne remplace pas un audit complet.
+Le [rapport d'écoconception](/ecoconception/) donne les notes, le poids des pages et les points restants.
