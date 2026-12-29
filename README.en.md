@@ -43,6 +43,20 @@ V1 comes from the data of the old site and V2 from the working group's workbook.
 | `tests/` | Checks run before each publication |
 | `docs/` | [Design](docs/2026-12-22-refonte-ria31-conception.md), [specifications](docs/specifications.md), [open points for V2](docs/points-ouverts-v2.md), [points noted during the import](docs/import-points-a-verifier.md) |
 
+## Ecodesign
+
+Budget per page: 100 KB transferred and 10 requests at most. We measure the site with [nr-analysis-cli](https://github.com/Institut-du-Numerique-Responsable/nr-analysis-cli), the INR's audit tool (RGESN, GR491, Web Sustainability Guidelines).
+
+The [ecodesign report](src/content/docs/en/ecoconception.md) gives the results, the remaining issues and the way to repeat the measurement. You can read it online at <https://ref-ia.isit-europe.org/en/ecoconception/>.
+
+Citation: Institut du Numérique Responsable and contributors, *nr-analysis-cli*, version 2.2.0, 2026, AGPL-3.0 licence, <https://github.com/Institut-du-Numerique-Responsable/nr-analysis-cli>.
+
+## Search engines
+
+Each page has a unique title and description, a canonical address, schema.org data and its update date, taken from git. The site publishes a sitemap (`sitemap-index.xml`) and a summary for AI engines (`llms.txt`). Section 10 of the [specifications](docs/specifications.md) gives the rules (in French), and `tests/contenu.test.ts` checks them.
+
+Does a criterion cite a law, a standard or a guide? Open its address, then add the document to `src/lib/references.ts`: the sheets that cite it will show it.
+
 ## Run the site locally
 
 Node 22.23.4 or later.
@@ -63,6 +77,16 @@ To publish by hand, create the SSH access with `scripts/configurer-ssh.sh`, then
 CIBLE=inr_guide_IA/html sh scripts/deployer.sh              # dry run
 CIBLE=inr_guide_IA/html sh scripts/deployer.sh --appliquer  # actual upload
 ```
+
+### Publication fails with “Host key verification failed”
+
+The OVH server presents an SSH key that differs from the one in [`.github/serveur-ovh`](.github/serveur-ovh). The workflow then refuses to send the site.
+
+1. Read the fingerprint the server presents: `ssh-keyscan -t ed25519 ssh.cluster127.hosting.ovh.net | ssh-keygen -lf -`.
+2. Ask OVH to confirm this fingerprint, through a support request in the customer area. OVH rejects emails sent to its support.
+3. Replace the content of `.github/serveur-ovh` with the output of `ssh-keyscan`, in a *pull request* that gives the source and date of the confirmation.
+
+On 29 December 2026, the repository administrator accepted the new key without this confirmation (#18): two networks saw the same fingerprint, `SHA256:E1y0T3c0QFW5CArGdANNbJSP6R695tT7PA/vsQ/tE2Y`. OVH has yet to confirm it.
 
 ## Contributors
 
