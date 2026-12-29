@@ -24,8 +24,20 @@ test('fiche STR-1.04', () => {
   assert.ok(!h.includes('Travail en cours'));
 });
 test('fiche anglaise non traduite : avertissement, texte français, libellés anglais', () => {
-  const h = lire('en/v2/str-1-06');
+  const h = lire('en/v1/str-1-06');
   for (const t of ['not available in your language yet', 'red team', 'Difficulty']) assert.ok(h.includes(t), t);
+});
+test('fiche anglaise traduite : texte anglais, bandeau de relecture, références gardées', () => {
+  const h = lire('en/v2/str-6-03');
+  for (const t of ['Draft translation', 'How to test', 'refINRS=ED+6403', 'hreflang="fr"']) assert.ok(h.includes(t), t);
+  for (const t of ['not available in your language yet', 'Comment tester']) assert.ok(!h.includes(t), t);
+});
+test('les 82 fiches de la V2 ont une traduction anglaise de même structure', () => {
+  for (const f of noms('src/content/docs/v2', '.md')) {
+    const [fr, en] = ['', 'en/'].map((l) => readFileSync(`src/content/docs/${l}v2/${f}.md`, 'utf8'));
+    assert.equal(en.match(/^## /gm)?.length, fr.match(/^## /gm)?.length, f);
+    assert.match(en, /^traduction: "(a-relire|validee)"$/m, f);
+  }
 });
 test('la version publiée ne propose pas de modification', () => assert.ok(!lire('v1/str-1-04').includes('edit/main')));
 test('les listes mènent à toutes les fiches', () => {
@@ -49,8 +61,8 @@ test('la licence figure sur chaque type de page', () => {
   for (const p of ['', 'en', 'v1', 'v2/str-1-04', 'methode', 'glossaire']) assert.ok(lire(p).includes('rel="license"'), p);
 });
 test('moteurs de recherche : V1 et V2 visibles, pages non traduites masquées', () => {
-  for (const p of ['', 'v1', 'v1/str-1-04', 'v2', 'v2/str-1-04', 'methode', 'en']) assert.ok(!lire(p).includes('noindex'), p);
-  for (const p of ['en/v2/str-1-04', 'en/v1/str-1-04', 'en/methode', 'en/v1', 'en/v2']) assert.ok(lire(p).includes('noindex'), p);
+  for (const p of ['', 'v1', 'v1/str-1-04', 'v2', 'v2/str-1-04', 'methode', 'en', 'en/v2', 'en/v2/str-1-04']) assert.ok(!lire(p).includes('noindex'), p);
+  for (const p of ['en/v1/str-1-04', 'en/methode', 'en/v1']) assert.ok(lire(p).includes('noindex'), p);
 });
 test('référencement : titres, descriptions, plan du site et données structurées', () => {
   const plan = [...readFileSync('dist/sitemap-0.xml', 'utf8').matchAll(/<loc>https:\/\/[^/]+\/(.*?)<\/loc>/g)].map((m) => m[1].replace(/\/$/, ''));
