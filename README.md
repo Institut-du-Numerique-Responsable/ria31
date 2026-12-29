@@ -34,6 +34,14 @@ La V1 vient des données de l'ancien site et la V2 du classeur du groupe de trav
 | `tests/` | Contrôles lancés avant chaque publication |
 | `docs/` | [Conception](docs/2026-12-22-refonte-ria31-conception.md), [spécifications](docs/specifications.md), [points ouverts de la V2](docs/points-ouverts-v2.md), [points relevés pendant l'import](docs/import-points-a-verifier.md) |
 
+## Écoconception
+
+Budget par page : 100 Ko transférés et 10 requêtes au plus. Nous mesurons le site avec [nr-analysis-cli](https://github.com/Institut-du-Numerique-Responsable/nr-analysis-cli), l'outil d'audit de l'INR (RGESN, GR491, Web Sustainability Guidelines).
+
+Le [rapport d'écoconception](src/content/docs/ecoconception.md) donne les résultats, les points restants et la façon de refaire la mesure. Il est publié à l'adresse <https://ref-ia.isit-europe.org/ecoconception/>.
+
+Citation : Institut du Numérique Responsable et contributeurs, *nr-analysis-cli*, version 2.2.0, 2026, licence AGPL-3.0, <https://github.com/Institut-du-Numerique-Responsable/nr-analysis-cli>.
+
 ## Lancer le site en local
 
 Node 22.23.4 ou plus.

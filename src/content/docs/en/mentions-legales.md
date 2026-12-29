@@ -118,3 +118,11 @@ RIA31 is a voluntary framework. It does not replace legal advice and does not pr
 ## Accessibility
 
 The website aims for level AA of the RGAA, the French accessibility standard. Nobody has audited it yet, so the INR cannot state a compliance rate. If a page causes you difficulty, write to [contact@institutnr.org](mailto:contact@institutnr.org) to report it or to receive the content in another form.
+
+## Ecodesign
+
+The INR wants a light website: static pages, system fonts, and at most 100 KB and 10 requests per page.
+
+We measure the website with [nr-analysis-cli](https://github.com/Institut-du-Numerique-Responsable/nr-analysis-cli), version 2.2.0. This free INR tool audits the ecodesign and accessibility of web pages, based on the RGESN, GR491 and the Web Sustainability Guidelines.
+
+The [ecodesign report](/en/ecoconception/) gives the scores, the page weights and the remaining issues.

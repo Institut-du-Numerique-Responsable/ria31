@@ -124,3 +124,9 @@ test('accueil : dix requêtes au plus', () => {
   const fichiers = new Set([...h.matchAll(/(?:src|href)="(\/[^"]+\.(?:js|css|svg|webp))"/g)].map((m) => m[1]));
   assert.ok(fichiers.size + 3 <= 10, [...fichiers].join(' ')); // + la page, le module de recherche et la mesure d'audience
 });
+test("rapport d'écoconception : lié en pied de page, outil cité", () => {
+  for (const p of ['', 'en/']) {
+    assert.ok(lire(p).includes(`href="/${p}ecoconception/"`), p);
+    assert.match(lire(`${p}ecoconception`), /nr-analysis-cli<\/em>, version 2\.2\.0/, p);
+  }
+});

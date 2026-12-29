@@ -3,6 +3,9 @@ title: Questions fréquentes
 description: "RIA31 : à quoi il sert, qui peut l'utiliser, son lien avec l'AI Act, le GR491 et le RGESN, sa licence et sa V2."
 editUrl: false
 tableOfContents: false
+head:
+  - tag: title
+    content: "Questions fréquentes sur le référentiel d'IA responsable | RIA31"
 ---
 
 ## Qu'est-ce que le RIA31 ?

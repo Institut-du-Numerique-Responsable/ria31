@@ -118,3 +118,11 @@ Le RIA31 est un référentiel volontaire. Il ne remplace pas un avis juridique e
 ## Accessibilité
 
 Le site vise le niveau AA du RGAA. Personne n'a encore réalisé d'audit : l'INR ne peut donc pas annoncer de taux de conformité. Si une page vous pose une difficulté, écrivez à [contact@institutnr.org](mailto:contact@institutnr.org) pour la signaler ou recevoir le contenu sous une autre forme.
+
+## Écoconception
+
+L'INR veut un site léger : des pages statiques, les polices du système, et au plus 100 Ko et 10 requêtes par page.
+
+Nous mesurons le site avec [nr-analysis-cli](https://github.com/Institut-du-Numerique-Responsable/nr-analysis-cli), version 2.2.0. Cet outil libre de l'INR audite l'écoconception et l'accessibilité de pages web, d'après le RGESN, le GR491 et les Web Sustainability Guidelines.
+
+Le [rapport d'écoconception](/ecoconception/) donne les notes, le poids des pages et les points restants.
