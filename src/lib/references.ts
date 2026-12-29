@@ -24,6 +24,11 @@ export const REFERENCES: Reference[] = [
   { nom: ['Adversarial Robustness Toolbox', 'Adversarial Robustness Toolbox'], url: 'https://github.com/Trusted-AI/adversarial-robustness-toolbox', motif: /\bART \(/ },
   { nom: ["Charte IA responsable de l'INR", 'INR responsible AI charter'], url: 'https://charter.isit-europe.org/', motif: /INR met à disposition.*charte/ },
   { nom: ["MOOC de l'INR", 'INR online courses'], url: 'https://www.academie-nr.org/', motif: /MOOC INR/ },
+  // Quatre adresses ouvertes le 29 décembre 2026.
+  { nom: ['Code du travail, article R. 4121-2 (mise à jour du document unique)', 'French Labour Code, article R. 4121-2 (updating the risk assessment document)'], url: 'https://code.travail.gouv.fr/code-du-travail/r4121-2', motif: /\bDUERP\b/ },
+  { nom: ["Guide du déploiement de l'IA au travail (LaborIA, mars 2025)", 'Guide to deploying AI at work (LaborIA, March 2025)'], url: 'https://www.laboria.ai/wp-content/uploads/2025/03/LaborIA-Explorer-Guide-du-deploiement-de-l%CA%BCIA-au-travail_Mars-2025.pdf', motif: /\bDUERP\b/ },
+  { nom: ["Évaluer les facteurs de risques psychosociaux : l'outil RPS-DU (INRS, ED 6403)", 'Assessing psychosocial risk factors: the RPS-DU tool (INRS, ED 6403)'], url: 'https://www.inrs.fr/media.html?refINRS=ED+6403', motif: /risques psychosociaux/i },
+  { nom: ['Code du travail, article L. 2312-8 (consultation du comité social et économique)', 'French Labour Code, article L. 2312-8 (works council consultation)'], url: 'https://code.travail.gouv.fr/code-du-travail/l2312-8', motif: /comité social et économique/i },
 ];
 
 export const referencesCitees = (texte: string) => REFERENCES.filter(({ motif }) => motif.test(texte));

@@ -4,6 +4,6 @@ famille: "strategie"
 recommandation: "STR-6"
 statut: "publie"
 themes: ["socio-ethique"]
-acteurs: []
+acteurs: ["manager", "rh", "metier"]
 odd: []
 impacts: []
