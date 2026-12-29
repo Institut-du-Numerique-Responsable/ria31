@@ -9,16 +9,16 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   const en = route.locale === 'en';
   const id = route.id.replace(/^en\//, '');
   // Brouillons et pages non traduites : hors des moteurs de recherche.
-  // Les listes anglaises affichent encore les questions en français.
+  // La liste anglaise de la V1 affiche encore les questions en français.
   const brouillon = (await getCollection('criteres')).some((c) => c.id === id && c.data.statut === 'brouillon');
-  const masquee = brouillon || route.isFallback || (en && /^v[12]$/.test(id));
+  const masquee = brouillon || route.isFallback || (en && id === 'v1');
   if (masquee) {
     route.head.push({ tag: 'meta', attrs: { name: 'robots', content: 'noindex, follow' }, content: '' });
   }
   const titres = new Map((await getCollection('docs')).map((d) => [d.id, d.data.title]));
   // Pas de lien hreflang vers une page anglaise qui affiche le texte français.
   const accueil = id === '' || id === 'index' || id === 'en';
-  if (!accueil && (/^v[12]$/.test(id) || !titres.has(`en/${id}`))) route.head = route.head.filter(({ attrs }) => !attrs?.hreflang);
+  if (!accueil && (id === 'v1' || !titres.has(`en/${id}`))) route.head = route.head.filter(({ attrs }) => !attrs?.hreflang);
   const decrire = (titre: string, description: string, critere?: { code: string; famille: string; version: string }) => {
     for (const { attrs } of route.head) {
       if (attrs?.name === 'description' || attrs?.property === 'og:description') attrs.content = court(description, 155);

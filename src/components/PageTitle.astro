@@ -27,7 +27,9 @@ const champs: [string, string][] = critere
 const p = langue === 'en' ? '/en' : '';
 const origines = await Promise.all((critere?.issu_de_v1 ?? []).map(async (nom) => ({ nom, code: (await getEntry('criteres', `v1/${nom}`))!.data.code })));
 const glossaire = critere ? (await render((await getEntry('docs', 'glossaire'))!)).headings : [];
-const texte = `${route.entry.data.title}\n${route.entry.body ?? ''}`;
+// Les motifs des références et du glossaire sont français : on lit la fiche française.
+const source = (critere && langue === 'en' && (await getEntry('docs', id))) || route.entry;
+const texte = `${source.data.title}\n${source.body ?? ''}`;
 const termes = termesPresents(texte, glossaire);
 const references = critere ? referencesCitees(`${texte}${critere.ia_act ? ' IA Act' : ''}${critere.afnor_spec ? ' AFNOR SPEC' : ''}`) : [];
 // Le wiki lié est en français : pas de lien depuis les fiches anglaises.
@@ -52,6 +54,9 @@ const sommaire = ['methode', 'glossaire', 'faq', 'contribuer', 'journal-v2'].inc
       <p class="ria-reco" lang="fr">{critere.recommandation} : <a href={`${langue === 'en' ? '/en' : ''}/${critere.version}/#${critere.recommandation.toLowerCase()}`}>{reco}</a></p>
       {critere.statut === 'brouillon' && (
         <p class="ria-bandeau">{t('Travail en cours : le groupe de travail IA de l’INR n’a pas encore validé ce critère.', 'Work in progress: the INR AI working group has not approved this criterion yet.')}</p>
+      )}
+      {route.entry.data.traduction === 'a-relire' && (
+        <p class="ria-bandeau">Draft translation: a native English speaker has not reviewed it yet. The French text is the reference.</p>
       )}
       <dl class="ria-champs">
         {champs.map(([nom, valeur]) => (

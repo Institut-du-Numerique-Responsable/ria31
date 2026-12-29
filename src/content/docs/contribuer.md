@@ -54,7 +54,14 @@ Laissez vide un champ que vous ne connaissez pas. Ne changez pas le statut : le 
 
 ## Traduire une fiche
 
-Copiez la fiche française dans `src/content/docs/en/v2/`, sous le même nom, puis traduisez le texte. Une fiche sans traduction s'affiche en français avec un avertissement.
+Les 82 fiches de la V2 ont une traduction anglaise dans `src/content/docs/en/v2/`, sous le même nom que la fiche française. Le français reste la référence.
+
+Chaque traduction porte un champ `traduction` :
+
+- `a-relire` : personne n'a encore relu le texte. La fiche anglaise l'indique dans un bandeau.
+- `validee` : une personne dont l'anglais est la langue a relu le texte. Elle seule change ce champ.
+
+Vous corrigez une fiche française ? Corrigez aussi sa traduction, ou signalez-la dans votre proposition. Une fiche sans traduction s'affiche en français avec un avertissement.
 
 ## Vos droits
 

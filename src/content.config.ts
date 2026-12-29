@@ -25,6 +25,6 @@ const critereSchema = z.strictObject({
 });
 
 export const collections = {
-  docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
+  docs: defineCollection({ loader: docsLoader(), schema: docsSchema({ extend: z.object({ traduction: z.enum(['a-relire', 'validee']).optional() }) }) }),
   criteres: defineCollection({ loader: glob({ pattern: '**/*.yaml', base: './src/content/criteres' }), schema: critereSchema }),
 };
