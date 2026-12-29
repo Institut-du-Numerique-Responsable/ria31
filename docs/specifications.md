@@ -1,6 +1,6 @@
 # RIA31 : spécifications
 
-Version du 22 décembre 2026. La [conception](2026-12-22-refonte-ria31-conception.md) explique les choix ; ce document fixe les règles à appliquer.
+Version du 29 décembre 2026. La [conception](2026-12-22-refonte-ria31-conception.md) explique les choix ; ce document fixe les règles à appliquer.
 
 ## 1. Utilisateurs
 
@@ -31,9 +31,9 @@ Version du 22 décembre 2026. La [conception](2026-12-22-refonte-ria31-conceptio
 
 ## 3. Versions du référentiel
 
-- **Version 1** : 41 critères et 13 recommandations. Figée, affichée par défaut. Codes d'origine conservés.
-- **Version 2** : 82 critères et 23 recommandations. En préparation, avec un bandeau sur chaque fiche.
-- L'adoption de la V2 par le GT inverse l'affichage par défaut. La version 1 reste en archive.
+- **Version 1** : 41 critères et 13 recommandations. Figée, conservée pour l'historique. Codes d'origine conservés. Les liens de l'ancien site y mènent toujours.
+- **Version 2** : 82 critères et 23 recommandations. L'accueil, le menu et `llms.txt` la présentent depuis le 29 décembre 2026, sur décision de l'administrateur INR.
+- Le GT n'a pas encore validé la V2 : chaque fiche garde son bandeau et son statut. Seul le GT passe un critère à `valide`.
 
 ## 4. Données d'un critère
 
@@ -64,7 +64,7 @@ Un champ facultatif absent s'affiche « à compléter » dans la V2.
 
 ### Textes traduits
 
-Un fichier Markdown par critère et par langue. Le titre est la question du critère. Sections, dans cet ordre : Pourquoi, Comment tester, Questions par thème, Indicateurs, Limites, Cas d'usage, Avis n° 7 du CNPEN. Une section sans contenu est omise.
+Un fichier Markdown par critère et par langue. Le titre est la question du critère. Sections, dans cet ordre : Pourquoi, Exemple, Comment tester, Questions par thème, Indicateurs, Limites, Cas d'usage, Avis n° 7 du CNPEN, Recommandations de l'ANSSI, Formulation complète. Une section sans contenu est omise.
 
 | Emplacement | Adresse |
 |---|---|
@@ -73,9 +73,19 @@ Un fichier Markdown par critère et par langue. Le titre est la question du crit
 
 ### Traductions
 
-- Le traducteur saisit `a-relire` ou `validee`.
-- Le site calcule « à traduire » si le fichier manque, et « à mettre à jour » si le texte français a changé depuis la traduction. Chaque traduction garde pour cela une empreinte du texte français.
+- Le traducteur saisit `a-relire` ou `validee` dans le champ `traduction` de la fiche. Une fiche `a-relire` affiche un bandeau.
+- Une fiche sans traduction s'affiche en français avec un avertissement, et les moteurs de recherche ne l'indexent pas.
+- Pas encore construit : l'état « à mettre à jour », calculé quand le texte français change après la traduction. Chaque traduction garderait pour cela une empreinte du texte français. D'ici là, la personne qui corrige une fiche française corrige aussi sa traduction.
+- État au 29 décembre 2026 : les 82 fiches de la V2 sont traduites en anglais et toutes `a-relire`. La V1 et les pages (méthode, glossaire, questions fréquentes, contribution) restent en français.
 - Langues au lancement : français et anglais. Ajouter une langue demande une ligne de configuration, un dossier et les libellés de l'interface.
+
+### Documents de référence
+
+`src/lib/references.ts` liste les textes cités par les critères : règlements, guides, normes. Chaque entrée a un nom en français et en anglais, une adresse et un motif. Une fiche affiche le document quand son texte français contient le motif.
+
+- Ouvrir l'adresse avant de l'ajouter, et noter la date dans le commentaire du fichier.
+- Ne pas citer un document que personne n'a lu : le site engage l'INR sur ses sources.
+- La fiche anglaise reprend les documents de la fiche française.
 
 ### Icônes des ODD
 
@@ -151,3 +161,21 @@ GitHub refuse une modification de `main` sans relecture ni contrôles réussis. 
 4. Langues au lancement : français et anglais proposés.
 5. Durée de conservation des messages du formulaire.
 6. Personnes à citer, avec leur accord.
+
+## 10. Référencement
+
+`src/routeData.ts` et `src/lib/seo.ts` produisent les balises lues par les moteurs de recherche et les moteurs d'IA. Les contrôles de `tests/contenu.test.ts` vérifient chaque règle.
+
+| Élément | Règle |
+|---|---|
+| Titre de page | 65 caractères au plus, unique. Une fiche : `STR-1.04 (V2) : question… \| RIA31`. Une page peut fixer le sien dans son en-tête (`head`, balise `title`) sans changer le titre affiché |
+| Description | 160 caractères au plus, unique |
+| Indexation | `noindex` pour un brouillon, une page non traduite et la V1 en anglais |
+| Langues | Liens `hreflang` seulement vers une traduction qui existe |
+| Données structurées | schema.org : organisation, site, page, fil d'Ariane d'une fiche, questions fréquentes, termes du glossaire. Seulement des faits visibles sur la page |
+| Date de mise à jour | Date du dernier commit du fichier, affichée en pied de page, dans les données structurées et dans le plan du site. Le workflow récupère tout l'historique git (`fetch-depth: 0`) pour la calculer |
+| Plan du site | `sitemap-index.xml`, sans les pages `noindex` (`src/lib/plan-du-site.ts`) |
+| `llms.txt` | Sommaire de la V2 en texte brut, produit par `src/pages/llms.txt.ts` |
+| Robots | `public/robots.txt` autorise tous les robots, dont ceux des moteurs d'IA |
+
+Non mesuré dans le dépôt : positions, clics et liens entrants. L'INR les suit dans la Search Console et dans Matomo.

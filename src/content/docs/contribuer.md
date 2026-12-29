@@ -52,6 +52,12 @@ Ajoutez une ligne au [journal des corrections](/journal-v2/), dans `src/content/
 
 Laissez vide un champ que vous ne connaissez pas. Ne changez pas le statut : le groupe de travail s'en charge.
 
+## Citer un document de référence
+
+Votre texte cite une loi, une norme ou un guide ? Ajoutez le document à `src/lib/references.ts` : son nom en français et en anglais, son adresse, et le mot qui le désigne dans les fiches. Chaque fiche qui emploie ce mot affiche alors le lien.
+
+Ouvrez l'adresse avant de l'ajouter. Ne citez pas un document que vous n'avez pas lu.
+
 ## Traduire une fiche
 
 Les 82 fiches de la V2 ont une traduction anglaise dans `src/content/docs/en/v2/`, sous le même nom que la fiche française. Le français reste la référence.

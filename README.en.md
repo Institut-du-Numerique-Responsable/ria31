@@ -11,8 +11,8 @@
 
 The Institut du Numérique Responsable (INR) and its AI working group publish RIA31 at **[ref-ia.isit-europe.org](https://ref-ia.isit-europe.org)**. Do you design, buy or assess an AI service? RIA31 gives you criteria to check and tests to check them with.
 
-- **V1**: 41 published criteria. This version is frozen.
-- **V2**: 82 published criteria, open to your proposals.
+- **V2**: 82 criteria, open to your proposals. The site shows it first. The working group has not approved it yet.
+- **V1**: 41 criteria. This version is frozen and stays online for the record.
 
 ## Collaborate
 

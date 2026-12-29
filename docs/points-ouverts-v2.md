@@ -20,6 +20,25 @@ Les corrections déjà faites sont dans le [journal public](https://ref-ia.isit-
 - Famille Expérience utilisateur réécrite en langage simple le 22 décembre 2026 : questions et exemples à valider.
 - Famille Socle technologique réécrite en langage simple le 22 décembre 2026 : questions, exemples et tests à valider.
 
+### STR-6.02 à STR-6.04, effets de l'IA sur le travail
+
+Une psychologue du travail a proposé le 29 décembre 2026 les tests, indicateurs et limites de ces trois fiches. Reste à décider :
+
+- Ajouter deux acteurs à la liste des spécifications : représentants du personnel et service de prévention et de santé au travail (SPST). L'autrice y est favorable.
+- « Quand vérifier » : elle suggère « à chaque mise à jour ». Le champ `recurrence` des trois fiches reste vide.
+- Les quatre documents de référence ajoutés (Code du travail R. 4121-2 et L. 2312-8, guide LaborIA, INRS ED 6403) : à confirmer.
+
+### Présentation de la V2
+
+- L'accueil, le menu et `llms.txt` présentent la V2 depuis le 29 décembre 2026, avant sa validation par le GT. À confirmer ou à inverser.
+- 13 critères de la V2 n'ont aucun acteur : le choix d'un rôle sur l'accueil ne les montre pas.
+- La page de la V1 s'intitule encore « Les 41 critères du RIA31 », et la méthode décrit la V1.
+
+### Traduction anglaise
+
+- Les 82 fiches anglaises de la V2 sont `a-relire`. Une personne dont l'anglais est la langue doit les relire avant de passer le champ à `validee`.
+- Méthode, glossaire, questions fréquentes et guide de contribution : pas de traduction.
+
 ### Faits à vérifier
 
 - CAD-5.01 et CAD-6.01 : nouveau « Pourquoi » sans source, à compléter. Le RGESN de mai 2024 ne parle pas de détection des biais.

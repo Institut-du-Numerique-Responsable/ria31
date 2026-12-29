@@ -68,6 +68,7 @@ test('référencement : titres, descriptions, plan du site et données structur�
   const plan = [...readFileSync('dist/sitemap-0.xml', 'utf8').matchAll(/<loc>https:\/\/[^/]+\/(.*?)<\/loc>/g)].map((m) => m[1].replace(/\/$/, ''));
   assert.equal(plan.filter((p) => p.startsWith('v1/')).length, 41);
   assert.equal(plan.filter((p) => p.startsWith('v2/')).length, 82);
+  assert.equal(readFileSync('dist/sitemap-0.xml', 'utf8').match(/<lastmod>\d{4}-\d\d-\d\d<\/lastmod>/g)?.length, plan.length);
   const vus = { titre: new Set(), description: new Set() };
   for (const p of plan) {
     const h = lire(p);
@@ -83,9 +84,9 @@ test('référencement : titres, descriptions, plan du site et données structur�
   assert.equal(vus.titre.size, plan.length);
   assert.equal(vus.description.size, plan.length);
 });
-test('llms.txt : les 41 critères publiés, aucune fiche de la V2', () => {
+test('llms.txt : les 82 critères de la V2, aucune fiche de la V1', () => {
   const liens = [...readFileSync('dist/llms.txt', 'utf8').matchAll(/\/(v[12])\/[a-z][^/]*\//g)].map((m) => m[1]);
-  assert.deepEqual([liens.length, liens.includes('v2')], [41, false]);
+  assert.deepEqual([liens.length, liens.includes('v1')], [82, false]);
 });
 test('mentions légales accessibles depuis chaque type de page', () => {
   for (const p of ['', 'v1', 'v1/str-1-04', 'v2/str-1-04', 'glossaire', 'en']) assert.match(lire(p), /href="(\/en)?\/mentions-legales\/"/, p);
