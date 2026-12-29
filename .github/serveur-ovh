@@ -1,1 +1,2 @@
-ssh.cluster127.hosting.ovh.net ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIP4YaM7x4xrlCVfCqju3gIYq7V2jJDjOOgYfaSQs8WfF
+# ssh.cluster127.hosting.ovh.net:22 SSH-2.0-OpenSSH_9.2p1
+ssh.cluster127.hosting.ovh.net ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDiynI1FmYWxpK/rIRuPXTLoR7NmAHhWXUHFHzGxxfEN
