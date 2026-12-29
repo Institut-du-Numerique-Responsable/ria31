@@ -34,6 +34,26 @@ La V1 vient des données de l'ancien site et la V2 du classeur du groupe de trav
 | `tests/` | Contrôles lancés avant chaque publication |
 | `docs/` | [Conception](docs/2026-12-22-refonte-ria31-conception.md), [spécifications](docs/specifications.md), [points ouverts de la V2](docs/points-ouverts-v2.md), [points relevés pendant l'import](docs/import-points-a-verifier.md) |
 
+## Écoconception
+
+Budget par page : 100 Ko transférés et 10 requêtes au plus. Nous mesurons le site avec [nr-analysis-cli](https://github.com/Institut-du-Numerique-Responsable/nr-analysis-cli), l'outil d'audit de l'INR (RGESN, GR491, Web Sustainability Guidelines).
+
+| Mesure du 29 décembre 2026, sept pages du site en ligne | Résultat |
+|---|---|
+| Note d'écoconception | 82 sur 100 (B) |
+| EcoIndex | 73 sur 100 (B) |
+| Fiche de critère | 6 requêtes, 40 Ko transférés |
+
+Pour refaire la mesure, installez l'outil d'après son README, puis :
+
+```sh
+nr analyse --url https://ref-ia.isit-europe.org/ --recursive --depth 1 --max_pages 10
+```
+
+L'outil relève encore trois points que nous gardons : les scripts et styles en ligne du thème Starlight, des logos SVG sans `srcset` (une image vectorielle n'en a pas besoin) et la compression gzip quand l'hébergeur n'offre pas Brotli.
+
+Citation : Institut du Numérique Responsable et contributeurs, *nr-analysis-cli*, version 2.2.0, 2026, licence AGPL-3.0, <https://github.com/Institut-du-Numerique-Responsable/nr-analysis-cli>.
+
 ## Lancer le site en local
 
 Node 22.23.4 ou plus.
