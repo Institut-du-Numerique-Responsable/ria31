@@ -22,8 +22,8 @@ Version du 29 décembre 2026. La [conception](2026-12-22-refonte-ria31-conceptio
 | F4 | Changer de langue | Le lecteur reste sur la même fiche. |
 | F5 | Lire une fiche non traduite | Le texte français s'affiche avec un avertissement. |
 | F6 | Modifier une fiche | Le lien ouvre le bon fichier sur GitHub. |
-| F7 | Proposer sans compte | Le code du critère est prérempli ; le GT reçoit un courriel. |
-| F8 | Télécharger | CSV, JSON et Excel, avec format et poids affichés. |
+| F7 | Proposer sans compte | Le code du critère est prérempli ; le GT reçoit un courriel. Pas encore construit : le site donne l'adresse du GT. |
+| F8 | Télécharger | CSV, JSON et Excel, avec format et poids affichés. Pas encore construit. |
 | F9 | Suivre un ancien lien | `?id=STR-1_01` ouvre la fiche correspondante de la version 1. `?famille=STRATEGIE&reco=STR-1` ouvre la recommandation. |
 | F10 | Consulter le glossaire | Chaque terme a un lien direct. |
 | F11 | Lire la méthode | Le texte du GT (version 1.21, juin 2024) est une page du site, sans les noms des contributeurs. |
@@ -125,9 +125,11 @@ Règles :
 3. Un relecteur du GT décide. Il explique ses refus.
 4. L'acceptation déclenche la publication.
 
-GitHub refuse une modification de `main` sans relecture ni contrôles réussis. Sur l'offre gratuite, l'INR doit rendre le dépôt public pour activer cette protection et GitHub Pages.
+GitHub refuse une modification de `main` sans relecture ni contrôles réussis. Un administrateur peut passer outre. Le dépôt est public. Le workflow `publier.yml` envoie le site sur l'hébergement OVH de l'INR.
 
 ### Formulaire sans compte
+
+Pas encore construit. Règles à appliquer le jour où l'INR le demande :
 
 - Champs : code du critère, proposition (3 000 caractères au plus), courriel facultatif.
 - Hébergé par l'INR, sans service tiers ni base de données. Le message part par courriel au GT.
@@ -150,8 +152,12 @@ GitHub refuse une modification de `main` sans relecture ni contrôles réussis. 
 - Champs et valeurs autorisées, code unique dans une version.
 - Chaque fiche a ses données, et chaque donnée a sa fiche française.
 - Liens internes valides.
-- Budget de poids et de requêtes.
-- Aucun classeur versionné.
+- Dix requêtes au plus sur l'accueil.
+
+Sans contrôle automatique :
+
+- Le poids des pages et les requêtes des autres pages : les mesurer avec nr-analysis-cli, comme l'explique le [rapport d'écoconception](../src/content/docs/ecoconception.md).
+- L'absence de classeur : `.gitignore` écarte les fichiers `.xlsx`, aucun test ne le vérifie.
 
 ## 9. Décisions attendues de l'INR
 
