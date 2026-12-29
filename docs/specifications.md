@@ -33,7 +33,7 @@ Version du 29 décembre 2026. La [conception](2026-12-22-refonte-ria31-conceptio
 
 - **Version 1** : 41 critères et 13 recommandations. Figée, conservée pour l'historique. Codes d'origine conservés. Les liens de l'ancien site y mènent toujours.
 - **Version 2** : 82 critères et 23 recommandations. L'accueil, le menu et `llms.txt` la présentent depuis le 29 décembre 2026, sur décision de l'administrateur INR.
-- Le GT n'a pas encore validé la V2 : chaque fiche garde son bandeau et son statut. Seul le GT passe un critère à `valide`.
+- Le GT n'a pas encore validé la V2. Une fiche affiche son statut : « Publié » tant que le GT ne l'a pas passée à `valide`. Seule une fiche `brouillon` porte un bandeau « Travail en cours ». L'accueil rappelle que la V2 attend sa validation.
 
 ## 4. Données d'un critère
 
