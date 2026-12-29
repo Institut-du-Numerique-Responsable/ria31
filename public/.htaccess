@@ -55,11 +55,19 @@ RewriteRule ^(en/)?v2/str-1-02-4/?$ /$1v2/str-1-02-2/ [L,R=301]
 Options -Indexes
 ErrorDocument 404 /404.html
 
+# Le navigateur revalide un fichier inchangé sans le retélécharger.
+FileETag MTime Size
+
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
 <IfModule mod_deflate.c>
   AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript application/json image/svg+xml
 </IfModule>
 <IfModule mod_expires.c>
   ExpiresActive On
+  # Pages : dix minutes, pour qu'une correction publiée arrive vite.
+  ExpiresByType text/html "access plus 10 minutes"
   ExpiresByType image/webp "access plus 1 month"
   ExpiresByType image/svg+xml "access plus 1 month"
   ExpiresByType text/css "access plus 1 year"

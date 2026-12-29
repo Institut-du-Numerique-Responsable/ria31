@@ -20,6 +20,8 @@ export default defineConfig({
       },
       editLink: { baseUrl: 'https://github.com/Institut-du-Numerique-Responsable/ria31/edit/main/' },
       head: [
+        // Le thème a un mode clair et un mode sombre : le navigateur le sait avant de lire le CSS.
+        { tag: 'meta', attrs: { name: 'color-scheme', content: 'light dark' } },
         { tag: 'meta', attrs: { property: 'og:image', content: 'https://ref-ia.isit-europe.org/partage.png' } },
         { tag: 'meta', attrs: { property: 'og:image:alt', content: "RIA31, référentiel IA éthique et responsable de l'INR" } },
         ...(SITE_MATOMO ? [{ tag: 'script', content: scriptMesure(SITE_MATOMO) }] : []),

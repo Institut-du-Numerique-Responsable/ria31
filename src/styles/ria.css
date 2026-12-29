@@ -36,3 +36,7 @@ header.header { border-top: 4px solid var(--sl-color-accent); }
 .content-panel:has(+ .content-panel .accueil) { display: none; }
 .content-panel:has(.accueil) { border-top: 0; padding-top: 0; }
 .pagination-links .link-title { font-size: var(--sl-text-base); }
+/* Réglage « réduire les animations » du système : aucune transition. */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition-duration: 0s !important; animation-duration: 0s !important; scroll-behavior: auto !important; }
+}
