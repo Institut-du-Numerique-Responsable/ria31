@@ -10,11 +10,11 @@ head:
 
 ## Qu'est-ce que le RIA31 ?
 
-Le RIA31 est le référentiel d'[IA éthique et responsable](https://fr.wiki.isit-europe.org/nr/IA_Responsable) de l'Institut du Numérique Responsable (INR). Il réunit 41 critères répartis en cinq familles : stratégie, cadrage projet, expérience utilisateur, interface utilisateur et socle technologique. Chaque critère pose une question, explique pourquoi elle compte et indique comment la vérifier.
+Le RIA31 est le référentiel d'[IA éthique et responsable](https://fr.wiki.isit-europe.org/nr/IA_Responsable) de l'Institut du Numérique Responsable (INR). Sa V2 réunit 82 critères répartis en cinq familles : stratégie, cadrage projet, expérience utilisateur, interface utilisateur et socle technologique. Chaque critère pose une question, explique pourquoi elle compte et indique comment la vérifier.
 
 ## Pourquoi s'appelle-t-il RIA31 s'il compte 41 critères ?
 
-Le nom vient de « Référentiel IA » et des 31 critères annoncés par la méthode de juin 2024. La version publiée en compte 41. Le nom n'a pas changé.
+Le nom vient de « Référentiel IA » et des 31 critères annoncés par la méthode de juin 2024. La V1 en compte 41 et la V2 82. Le nom n'a pas changé.
 
 ## À qui s'adresse le RIA31 ?
 

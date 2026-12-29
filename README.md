@@ -11,8 +11,8 @@
 
 L'Institut du Numérique Responsable (INR) et son groupe de travail IA publient le RIA31 sur **[ref-ia.isit-europe.org](https://ref-ia.isit-europe.org)**. Vous concevez, achetez ou évaluez un service d'IA ? Le RIA31 vous donne des critères à vérifier et des tests pour le faire.
 
-- **V1** : 41 critères publiés. Cette version est figée.
-- **V2** : 82 critères publiés, ouverts à vos propositions.
+- **V2** : 82 critères, ouverts à vos propositions. Le site la présente en premier. Le groupe de travail ne l'a pas encore validée.
+- **V1** : 41 critères. Cette version est figée et reste en ligne pour l'historique.
 
 ## Collaborer
 
@@ -51,6 +51,12 @@ Le [rapport d'écoconception](src/content/docs/ecoconception.md) donne les résu
 
 Citation : Institut du Numérique Responsable et contributeurs, *nr-analysis-cli*, version 2.2.0, 2026, licence AGPL-3.0, <https://github.com/Institut-du-Numerique-Responsable/nr-analysis-cli>.
 
+## Référencement
+
+Chaque page porte un titre et une description uniques, une adresse canonique, des données schema.org et sa date de mise à jour, tirée de git. Le site publie un plan (`sitemap-index.xml`) et un sommaire pour les moteurs d'IA (`llms.txt`). Les [spécifications](docs/specifications.md) donnent les règles au point 10, et `tests/contenu.test.ts` les vérifie.
+
+Un critère cite une loi, une norme ou un guide ? Ajoutez le document à `src/lib/references.ts` après avoir ouvert son adresse : les fiches qui le citent l'afficheront.
+
 ## Lancer le site en local
 
 Node 22.23.4 ou plus.
@@ -71,6 +77,16 @@ Pour publier à la main, créez l'accès SSH avec `scripts/configurer-ssh.sh`, p
 CIBLE=inr_guide_IA/html sh scripts/deployer.sh              # essai à blanc
 CIBLE=inr_guide_IA/html sh scripts/deployer.sh --appliquer  # envoi réel
 ```
+
+### La publication échoue avec « Host key verification failed »
+
+Le serveur d'OVH présente une autre clé SSH que celle du fichier [`.github/serveur-ovh`](.github/serveur-ovh). Le workflow refuse alors d'envoyer le site.
+
+1. Relevez l'empreinte présentée : `ssh-keyscan -t ed25519 ssh.cluster127.hosting.ovh.net | ssh-keygen -lf -`.
+2. Demandez à OVH de confirmer cette empreinte, par une demande d'assistance dans l'espace client. OVH rejette les courriels envoyés à son support.
+3. Remplacez le contenu de `.github/serveur-ovh` par la sortie de `ssh-keyscan`, dans une *pull request* qui donne la source et la date de la confirmation.
+
+Le 29 décembre 2026, l'administrateur du dépôt a accepté la nouvelle clé sans cette confirmation (#18) : deux réseaux voyaient la même empreinte, `SHA256:E1y0T3c0QFW5CArGdANNbJSP6R695tT7PA/vsQ/tE2Y`. La confirmation d'OVH reste à obtenir.
 
 ## Contributeurs
 

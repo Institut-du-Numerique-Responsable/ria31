@@ -7,11 +7,11 @@ import { ACTEURS, FAMILLES, ODD, libelle, type Langue } from '../lib/vocabulaire
 const langue: Langue = Astro.locals.starlightRoute.locale === 'en' ? 'en' : 'fr';
 const t = (fr: string, en: string) => (langue === 'en' ? en : fr);
 const p = langue === 'en' ? '/en' : '';
-const v1 = (await getCollection('criteres', (c) => c.data.version === 'v1')).map((c) => c.data);
-const roles = ACTEURS.map((a) => ({ a, n: v1.filter((c) => c.acteurs.includes(a)).length })).filter((x) => x.n)
+const v2 = (await getCollection('criteres', (c) => c.data.version === 'v2')).map((c) => c.data);
+const roles = ACTEURS.map((a) => ({ a, n: v2.filter((c) => c.acteurs.includes(a)).length })).filter((x) => x.n)
   .sort((x, y) => libelle('acteurs', x.a, langue).localeCompare(libelle('acteurs', y.a, langue), langue));
-const familles = FAMILLES.map((f) => ({ f, n: v1.filter((c) => c.famille === f).length }));
-const compte = Object.fromEntries(ODD.map((n) => [n, v1.filter((c) => c.odd.includes(Number(n))).length]).filter(([, n]) => n));
+const familles = FAMILLES.map((f) => ({ f, n: v2.filter((c) => c.famille === f).length }));
+const compte = Object.fromEntries(ODD.map((n) => [n, v2.filter((c) => c.odd.includes(Number(n))).length]).filter(([, n]) => n));
 const fiches = (await getCollection('criteres', (c) => c.data.version === 'v1')).map((c) => c.id.replace('v1/', ''));
 // Textes français du GT, repris de l'ancien site. L'anglais reste à relire.
 const descriptions: Record<string, [string, string]> = {
@@ -27,15 +27,15 @@ const descriptions: Record<string, [string, string]> = {
   <section class="tete">
     <div>
       <h1 id="_top">{t('Vérifiez que votre service d’IA est responsable', 'Check that your AI service is responsible')}</h1>
-      <p>{t('Le RIA31 réunit 41 critères, avec un test pour chacun. Commencez par ceux qui concernent votre métier.', 'RIA31 brings together 41 criteria to check and test. Start with the ones that match your job.')}</p>
-      <form action={`${p}/v1/`}>
+      <p>{t(`Le RIA31 réunit ${v2.length} critères, avec un test pour chacun. Commencez par ceux qui concernent votre métier.`, `RIA31 brings together ${v2.length} criteria to check and test. Start with the ones that match your job.`)}</p>
+      <form action={`${p}/v2/`}>
         <label for="role">{t('Votre rôle', 'Your role')}</label>
         <select id="role" name="acteur">
           {roles.map(({ a, n }) => <option value={a}>{libelle('acteurs', a, langue)} ({n})</option>)}
         </select>
         <button class="ria-bouton">{t('Voir mes critères', 'Show my criteria')}</button>
       </form>
-      <p><a href={`${p}/v1/`}>{t('Parcourir les 41 critères', 'Browse all 41 criteria')}</a></p>
+      <p><a href={`${p}/v2/`}>{t(`Parcourir les ${v2.length} critères`, `Browse all ${v2.length} criteria`)}</a></p>
     </div>
     {/* Tracés du logo INR, de l'arc extérieur à l'arc intérieur. Ne pas les redessiner ni les tourner. */}
     <svg viewBox="290 35.5 142 130" aria-hidden="true">
@@ -48,7 +48,7 @@ const descriptions: Record<string, [string, string]> = {
     <ul class="familles">
       {familles.map(({ f, n }, i) => (
         <li class={`f${i}`}>
-          <a href={`${p}/v1/?famille=${f}`}>{libelle('familles', f, langue)}</a>
+          <a href={`${p}/v2/?famille=${f}`}>{libelle('familles', f, langue)}</a>
           <span>{t(...descriptions[f])}</span>
           <strong>{n} {t('critères', 'criteria')}</strong>
         </li>
@@ -59,12 +59,12 @@ const descriptions: Record<string, [string, string]> = {
   <section>
     <h2>{t('Les objectifs de développement durable concernés', 'Related Sustainable Development Goals')}</h2>
     <p class="intro">{t('Choisissez un objectif de l’ONU pour voir les critères qui s’y rattachent.', 'Pick a UN goal to see the criteria linked to it.')}</p>
-    <Odd odd={Object.keys(compte).map(Number)} version="v1" langue={langue} compte={compte} />
+    <Odd odd={Object.keys(compte).map(Number)} version="v2" langue={langue} compte={compte} />
   </section>
 
   <section>
     <h2>{t('Qu’est-ce que le RIA31 ?', 'What is RIA31?')}</h2>
-    <p class="intro">{t('Le RIA31 est le référentiel d’IA éthique et responsable de l’Institut du Numérique Responsable (INR). Il sert à vérifier un service d’IA, de la stratégie du projet jusqu’au code, avec 41 critères répartis en cinq familles. Il complète le GR491, le guide de conception responsable de services numériques de l’INR.', 'RIA31 is the ethical and responsible AI framework of the Institut du Numérique Responsable (INR). It helps you check an AI service, from project strategy to code, with 41 criteria in five families. It complements GR491, the INR handbook on responsible digital service design.')}</p>
+    <p class="intro">{t(`Le RIA31 est le référentiel d’IA éthique et responsable de l’Institut du Numérique Responsable (INR). Il sert à vérifier un service d’IA, de la stratégie du projet jusqu’au code, avec ${v2.length} critères répartis en cinq familles. Il complète le GR491, le guide de conception responsable de services numériques de l’INR.`, `RIA31 is the ethical and responsible AI framework of the Institut du Numérique Responsable (INR). It helps you check an AI service, from project strategy to code, with ${v2.length} criteria in five families. It complements GR491, the INR handbook on responsible digital service design.`)}</p>
     <p class="intro">{t('Vous pouvez le consulter et le réutiliser gratuitement, sous licence CC BY-SA 4.0.', 'You can read and reuse it free of charge, under the CC BY-SA 4.0 licence.')}</p>
   </section>
 
@@ -72,6 +72,7 @@ const descriptions: Record<string, [string, string]> = {
     <h2>{t('Participez à la V2', 'Help write V2')}</h2>
     <p>{t('La V2 compte 82 critères, écrits en langage simple avec un exemple chacun. Elle ajoute la gouvernance, l’hébergement, l’accessibilité et les effets de l’IA sur le travail. Lisez-la et proposez vos corrections.', 'V2 has 82 criteria, written in plain language with an example each. It adds governance, hosting, accessibility and the effects of AI on work. Read it and suggest corrections.')} <a href={`${p}/contribuer/`}>{t('Lisez le guide', 'Read the guide (in French)')}</a></p>
     <a class="ria-bouton" href={`${p}/v2/`}>{t('Lire la V2', 'Read V2')}</a>
+    <p class="v1">{t('Le groupe de travail n’a pas encore validé la V2.', 'The working group has not approved V2 yet.')} <a href={`${p}/v1/`}>{t('La V1 et ses 41 critères restent consultables', 'V1 and its 41 criteria remain available')}</a></p>
   </section>
 
   <p>{t('Un sigle inconnu ?', 'Unknown acronym?')} <a href={`${p}/glossaire/`}>{t('Consultez le glossaire', 'Check the glossary')}</a> {t('Besoin du mode d’emploi ?', 'Need the instructions?')} <a href={`${p}/methode/`}>{t('Lisez la méthode', 'Read the method')}</a> {t('Une autre question ?', 'Another question?')} <a href={`${p}/faq/`}>{t('Consultez la FAQ', 'Check the FAQ (in French)')}</a></p>
@@ -124,6 +125,7 @@ const descriptions: Record<string, [string, string]> = {
   .intro { max-width: 46rem; margin-bottom: 1rem; }
   .v2 { padding: 1.75rem; background: var(--ria-fond); border-radius: 0.25rem; }
   .v2 p { max-width: 42rem; margin-bottom: 1.25rem; }
+  .v2 .v1 { margin: 1.25rem 0 0; }
   @media (min-width: 50rem) {
     .tete { grid-template-columns: 1.4fr 1fr; padding-block: 4rem; }
     svg { width: 100%; }

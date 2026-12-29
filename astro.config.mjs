@@ -38,9 +38,9 @@ export default defineConfig({
       },
       sidebar: [
         { label: 'Accueil', translations: { en: 'Home' }, link: '/' },
-        { label: 'Version publiée', translations: { en: 'Published version' }, slug: 'v1' },
         { label: 'Critères de la V2', translations: { en: 'V2 criteria' }, slug: 'v2' },
         { label: 'Journal de la V2', translations: { en: 'V2 change log' }, slug: 'journal-v2' },
+        { label: 'Version 1 (historique)', translations: { en: 'Version 1 (history)' }, slug: 'v1' },
         { label: 'Méthode', translations: { en: 'Method' }, slug: 'methode' },
         { label: 'Glossaire', translations: { en: 'Glossary' }, slug: 'glossaire' },
         { label: 'Questions fréquentes', translations: { en: 'FAQ' }, slug: 'faq' },
