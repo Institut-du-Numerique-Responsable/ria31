@@ -10,6 +10,13 @@ export const REFERENCES: Reference[] = [
   { nom: ['Règlement européen sur les données (Data Act)', 'EU Data Act'], url: 'https://eur-lex.europa.eu/eli/reg/2023/2854/oj/fra', motif: /\bData Act\b/i },
   { nom: ['Directive CSRD', 'CSRD directive'], url: 'https://eur-lex.europa.eu/eli/dir/2022/2464/oj/fra', motif: /\bCSRD\b/ },
   { nom: ["Directive européenne sur l'accessibilité", 'European Accessibility Act'], url: 'https://eur-lex.europa.eu/eli/dir/2019/882/oj/fra', motif: /directive européenne sur l'accessibilité/i },
+  // Trois adresses ouvertes le 31 décembre 2026.
+  { nom: ['European Accessibility Act (Commission européenne, en anglais)', 'European Accessibility Act (European Commission)'], url: 'https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/european-accessibility-act-eaa_en', motif: /directive européenne sur l'accessibilité/i },
+  { nom: ['Résumé de la directive 2019/882 (Parlement européen)', 'Summary of Directive (EU) 2019/882 (European Parliament, in French)'], url: 'https://oeil.europarl.europa.eu/oeil/fr/document-summary?id=1584985', motif: /directive européenne sur l'accessibilité/i },
+  { nom: ['Web Accessibility Directive, secteur public (Commission européenne, en anglais)', 'Web Accessibility Directive, public sector (European Commission)'], url: 'https://digital-strategy.ec.europa.eu/en/policies/web-accessibility', motif: /directive européenne sur l'accessibilité/i },
+  // Le 31 décembre 2026, ces deux sites n'ont pas livré leur contenu à nos outils : adresses non relues.
+  { nom: ['Directive 2016/2102, sites et applications du secteur public', 'Directive (EU) 2016/2102, public sector websites and apps'], url: 'https://eur-lex.europa.eu/eli/dir/2016/2102/oj/fra', motif: /directive européenne sur l'accessibilité/i },
+  { nom: ['La directive européenne « Accessibilité » (DGCCRF)', 'The European accessibility directive (DGCCRF, in French)'], url: 'https://www.economie.gouv.fr/dgccrf/les-fiches-pratiques/la-nouvelle-directive-europeenne-accessibilite-pour-des-produits-et-des-services-accessibles-aux-personnes-en-situation', motif: /directive européenne sur l'accessibilité/i },
   { nom: ['RGESN 2024', 'RGESN 2024'], url: 'https://ecoresponsable.numerique.gouv.fr/publications/referentiel-general-ecoconception/', motif: /\bRGESN\b/ },
   { nom: ['AFNOR SPEC 2314, IA frugale', 'AFNOR SPEC 2314, frugal AI'], url: 'https://www.boutique.afnor.org/fr-fr/norme/afnor-spec-2314/referentiel-general-pour-lia-frugale-mesurer-et-reduire-limpact-environneme/fa208976/421140', motif: /AFNOR SPEC/i },
   { nom: ['RGAA', 'RGAA'], url: 'https://accessibilite.numerique.gouv.fr/', motif: /\bRGAA\b/ },
