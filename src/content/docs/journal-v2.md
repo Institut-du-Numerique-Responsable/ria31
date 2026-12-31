@@ -853,6 +853,13 @@ Le 22 décembre 2026. Les questions font 150 caractères au plus. La fiche garde
 | [STR-6.05](/v2/str-6-05/) | Les utilisateurs disposent-ils d'un système d'alerte anonyme et sécurisé en cas d'atteinte aux droits fondamentaux ? |
 | [UX-1.03.2](/v2/ux-1-03-2/) | Chacun peut-il choisir librement de ne pas être soumis au profilage ou à des pratiques qui modifient son comportement ? |
 
+## BCK-1.01 : nom d'un outil
+
+Le 31 décembre 2026, dans la formulation complète de [BCK-1.01](/v2/bck-1-01/). La V1 garde la faute, car elle est figée.
+
+- **Avant** : Adversial Robustness Toolbox
+- **Après** : Adversarial Robustness Toolbox
+
 ## Signaler une erreur
 
 Une correction vous semble fausse ? Suivez le [guide de contribution](/contribuer/). La liste des [points encore ouverts](https://github.com/Institut-du-Numerique-Responsable/ria31/blob/main/docs/points-ouverts-v2.md) est sur GitHub.
