@@ -24,7 +24,7 @@ const LIBELLES = {
     'product-owner': ['Product owner', 'Product owner'],
     'product-manager': ['Product manager', 'Product manager'],
     manager: ['Manager', 'Manager'],
-    'rse-nr': ['Responsable RSE ou NR', 'CSR or digital sustainability lead'],
+    'rse-nr': ['Responsable RSE ou NR', 'CSR or Sustainable IT lead'],
     rh: ['Ressources humaines', 'Human resources'],
     dsi: ['DSI, responsable informatique', 'IT manager'],
     'equipe-projet': ['Équipe projet', 'Project team'],
