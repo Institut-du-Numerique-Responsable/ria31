@@ -2,149 +2,257 @@
   "v1": {
     "STR-1": {
       "famille": "strategie",
-      "titre": "Définir et valider les besoins et les enjeux du projet afin d'anticiper les impacts"
+      "titre": {
+        "fr": "Définir et valider les besoins et les enjeux du projet afin d'anticiper les impacts",
+        "en": "Define and validate the needs and issues of the project in order to anticipate the impacts"
+      }
     },
     "STR-2": {
       "famille": "strategie",
-      "titre": "Planifier, préparer et valider les éléments techniques et organisationnels du projet pour la conformité avec le Numérique Responsable"
+      "titre": {
+        "fr": "Planifier, préparer et valider les éléments techniques et organisationnels du projet pour la conformité avec le Numérique Responsable",
+        "en": "Plan, prepare and validate the technical and organisational elements of the project for compliance with Sustainable IT"
+      }
     },
     "CAD-1": {
       "famille": "cadrage",
-      "titre": "Organiser les ressources humaines projets pour permettre la prise en compte de la démarche NR"
+      "titre": {
+        "fr": "Organiser les ressources humaines projets pour permettre la prise en compte de la démarche NR",
+        "en": "Organise the project's human resources so that the Sustainable IT approach can be taken into account"
+      }
     },
     "CAD-2": {
       "famille": "cadrage",
-      "titre": "Organiser la méthodologie projet pour permettre d' appliquer une démarche NR"
+      "titre": {
+        "fr": "Organiser la méthodologie projet pour permettre d' appliquer une démarche NR",
+        "en": "Organise the project methodology so that a Sustainable IT approach can be applied"
+      }
     },
     "CAD-3": {
       "famille": "cadrage",
-      "titre": "Construire le périmètre du projet et valider la pertinence de chaque fonctionnalité"
+      "titre": {
+        "fr": "Construire le périmètre du projet et valider la pertinence de chaque fonctionnalité",
+        "en": "Build the scope of the project and validate the relevance of each feature"
+      }
     },
     "CAD-4": {
       "famille": "cadrage",
-      "titre": "Déterminer l'environnement technique dans lequel le projet sera construit et déployé en accord avec les principes NR"
+      "titre": {
+        "fr": "Déterminer l'environnement technique dans lequel le projet sera construit et déployé en accord avec les principes NR",
+        "en": "Determine the technical environment in which the project will be built and deployed, in line with Sustainable IT principles"
+      }
     },
     "UX-1": {
       "famille": "experience",
-      "titre": "Valeur : soyez transparent avec vos utilisateurs"
+      "titre": {
+        "fr": "Valeur : soyez transparent avec vos utilisateurs",
+        "en": "Value: be transparent with your users"
+      }
     },
     "FRT-1": {
       "famille": "interface",
-      "titre": "S'assurer que l'utilisation du service permet le contrôle des impacts"
+      "titre": {
+        "fr": "S'assurer que l'utilisation du service permet le contrôle des impacts",
+        "en": "Ensure that the use of the service allows its impacts to be controlled"
+      }
     },
     "BCK-1": {
       "famille": "socle",
-      "titre": "Utiliser les composants techniques qui améliorent les aspects NR, sécurité et performance"
+      "titre": {
+        "fr": "Utiliser les composants techniques qui améliorent les aspects NR, sécurité et performance",
+        "en": "Use technical components that improve Sustainable IT, security and performance"
+      }
     },
     "BCK-2": {
       "famille": "socle",
-      "titre": "Utiliser des principes de développement qui réduisent les impacts"
+      "titre": {
+        "fr": "Utiliser des principes de développement qui réduisent les impacts",
+        "en": "Use development principles that reduce impacts"
+      }
     },
     "BCK-3": {
       "famille": "socle",
-      "titre": "Mettre en place une méthodologie qui favorise la prise en compte des aspects NR"
+      "titre": {
+        "fr": "Mettre en place une méthodologie qui favorise la prise en compte des aspects NR",
+        "en": "Set up a methodology that encourages Sustainable IT to be taken into account"
+      }
     },
     "BCK-4": {
       "famille": "socle",
-      "titre": "Appliquer une démarche qui garantit les aspects NR"
+      "titre": {
+        "fr": "Appliquer une démarche qui garantit les aspects NR",
+        "en": "Apply an approach that guarantees Sustainable IT"
+      }
     },
     "BCK-5": {
       "famille": "socle",
-      "titre": "Gérer la vie des données"
+      "titre": {
+        "fr": "Gérer la vie des données",
+        "en": "Manage the life of the data"
+      }
     }
   },
   "v2": {
     "STR-1": {
       "famille": "strategie",
-      "titre": "Définir et valider les besoins et les enjeux du projet afin d'anticiper les impacts"
+      "titre": {
+        "fr": "Définir et valider les besoins et les enjeux du projet afin d'anticiper les impacts",
+        "en": "Define and validate the needs and issues of the project in order to anticipate the impacts"
+      }
     },
     "STR-2": {
       "famille": "strategie",
-      "titre": "Planifier, préparer et valider les éléments techniques et organisationnels du projet pour la conformité avec le Numérique Responsable"
+      "titre": {
+        "fr": "Planifier, préparer et valider les éléments techniques et organisationnels du projet pour la conformité avec le Numérique Responsable",
+        "en": "Plan, prepare and validate the technical and organisational elements of the project for compliance with Sustainable IT"
+      }
     },
     "STR-3": {
       "famille": "strategie",
-      "titre": "Garantir que les enjeux de cybersécurité sont en conformité avec la sensibilité du système d'IA"
+      "titre": {
+        "fr": "Garantir que les enjeux de cybersécurité sont en conformité avec la sensibilité du système d'IA",
+        "en": "Ensure that cybersecurity matches the sensitivity of the AI system"
+      }
     },
     "STR-4": {
       "famille": "strategie",
-      "titre": "Assurer tout au long du cycle de vie du système d'IA une gouvernance incluant l'ensemble des responsabilités et des compétences nécessaires (direction, métier, SI, sécurité, juridique ...)."
+      "titre": {
+        "fr": "Assurer tout au long du cycle de vie du système d'IA une gouvernance incluant l'ensemble des responsabilités et des compétences nécessaires (direction, métier, SI, sécurité, juridique ...).",
+        "en": "Ensure, throughout the life cycle of the AI system, governance that includes all the necessary responsibilities and skills (management, business teams, IT, security, legal ...)."
+      }
     },
     "STR-5": {
       "famille": "strategie",
-      "titre": "Définir le cadre des usages du système d'IA"
+      "titre": {
+        "fr": "Définir le cadre des usages du système d'IA",
+        "en": "Define the framework for the uses of the AI system"
+      }
     },
     "STR-6": {
       "famille": "strategie",
-      "titre": "Anticiper les impacts des SIA sur le travail"
+      "titre": {
+        "fr": "Anticiper les impacts des SIA sur le travail",
+        "en": "Anticipate the impacts of AI systems on work"
+      }
     },
     "CAD-1": {
       "famille": "cadrage",
-      "titre": "Organiser les ressources humaines projets pour permettre la prise en compte de la démarche NR"
+      "titre": {
+        "fr": "Organiser les ressources humaines projets pour permettre la prise en compte de la démarche NR",
+        "en": "Organise the project's human resources so that the Sustainable IT approach can be taken into account"
+      }
     },
     "CAD-2": {
       "famille": "cadrage",
-      "titre": "Organiser la méthodologie projet pour permettre d' appliquer une démarche NR"
+      "titre": {
+        "fr": "Organiser la méthodologie projet pour permettre d' appliquer une démarche NR",
+        "en": "Organise the project methodology so that a Sustainable IT approach can be applied"
+      }
     },
     "CAD-3": {
       "famille": "cadrage",
-      "titre": "Construire le périmètre du projet et valider la pertinence de chaque fonctionnalité"
+      "titre": {
+        "fr": "Construire le périmètre du projet et valider la pertinence de chaque fonctionnalité",
+        "en": "Build the scope of the project and validate the relevance of each feature"
+      }
     },
     "CAD-4": {
       "famille": "cadrage",
-      "titre": "Déterminer l'environnement technique dans lequel le projet sera construit et déployé en accord avec les principes NR"
+      "titre": {
+        "fr": "Déterminer l'environnement technique dans lequel le projet sera construit et déployé en accord avec les principes NR",
+        "en": "Determine the technical environment in which the project will be built and deployed, in line with Sustainable IT principles"
+      }
     },
     "CAD-5": {
       "famille": "cadrage",
-      "titre": "Évaluer systématiquement les biais potentiels dans les données et le modèle dès la phase de cadrage."
+      "titre": {
+        "fr": "Évaluer systématiquement les biais potentiels dans les données et le modèle dès la phase de cadrage.",
+        "en": "Systematically assess potential biases in the data and the model from the scoping phase onwards."
+      }
     },
     "CAD-6": {
       "famille": "cadrage",
-      "titre": "Maîtriser les impacts environnementaux des données de l'IA"
+      "titre": {
+        "fr": "Maîtriser les impacts environnementaux des données de l'IA",
+        "en": "Control the environmental impacts of AI data"
+      }
     },
     "CAD-7": {
       "famille": "cadrage",
-      "titre": "Réévaluer les choix de mise en oeuvre du système d'IA (taille du modèle, phase d'entrainement, pré et post traitements ...) à certains moments opportuns du projet (POC, bilan d'expérimentation, panel utilisateur, montée de version ...) afin de réduire la consommation de ressources."
+      "titre": {
+        "fr": "Réévaluer les choix de mise en oeuvre du système d'IA (taille du modèle, phase d'entrainement, pré et post traitements ...) à certains moments opportuns du projet (POC, bilan d'expérimentation, panel utilisateur, montée de version ...) afin de réduire la consommation de ressources.",
+        "en": "Reassess the implementation choices of the AI system (model size, training phase, pre- and post-processing ...) at suitable points in the project (POC, review of the experiment, user panel, version upgrade ...) in order to reduce the consumption of resources."
+      }
     },
     "CAD-8": {
       "famille": "cadrage",
-      "titre": "Évaluer les impacts environnementaux du passage à l'échelle d'un système d'IA."
+      "titre": {
+        "fr": "Évaluer les impacts environnementaux du passage à l'échelle d'un système d'IA.",
+        "en": "Assess the environmental impacts of scaling up an AI system."
+      }
     },
     "CAD-9": {
       "famille": "cadrage",
-      "titre": "Éviter d'imposer des spécifications additionnelles"
+      "titre": {
+        "fr": "Éviter d'imposer des spécifications additionnelles",
+        "en": "Avoid imposing additional specifications"
+      }
     },
     "UX-1": {
       "famille": "experience",
-      "titre": "Valeur : soyez transparent avec vos utilisateurs"
+      "titre": {
+        "fr": "Valeur : soyez transparent avec vos utilisateurs",
+        "en": "Value: be transparent with your users"
+      }
     },
     "FRT-1": {
       "famille": "interface",
-      "titre": "S'assurer que l'utilisation du service permet le contrôle des impacts"
+      "titre": {
+        "fr": "S'assurer que l'utilisation du service permet le contrôle des impacts",
+        "en": "Ensure that the use of the service allows its impacts to be controlled"
+      }
     },
     "FRT-2": {
       "famille": "interface",
-      "titre": "Concevoir une interface accessible pour tous les publics, y compris en situation de handicap."
+      "titre": {
+        "fr": "Concevoir une interface accessible pour tous les publics, y compris en situation de handicap.",
+        "en": "Design an interface that is accessible to all audiences, including people with disabilities."
+      }
     },
     "BCK-1": {
       "famille": "socle",
-      "titre": "Utiliser les composants techniques qui améliorent les aspects NR, sécurité et performance"
+      "titre": {
+        "fr": "Utiliser les composants techniques qui améliorent les aspects NR, sécurité et performance",
+        "en": "Use technical components that improve Sustainable IT, security and performance"
+      }
     },
     "BCK-2": {
       "famille": "socle",
-      "titre": "Utiliser des principes de développement qui réduisent les impacts"
+      "titre": {
+        "fr": "Utiliser des principes de développement qui réduisent les impacts",
+        "en": "Use development principles that reduce impacts"
+      }
     },
     "BCK-3": {
       "famille": "socle",
-      "titre": "Mettre en place une méthodologie qui favorise la prise en compte des aspects NR"
+      "titre": {
+        "fr": "Mettre en place une méthodologie qui favorise la prise en compte des aspects NR",
+        "en": "Set up a methodology that encourages Sustainable IT to be taken into account"
+      }
     },
     "BCK-4": {
       "famille": "socle",
-      "titre": "Appliquer une démarche qui garantit les aspects NR"
+      "titre": {
+        "fr": "Appliquer une démarche qui garantit les aspects NR",
+        "en": "Apply an approach that guarantees Sustainable IT"
+      }
     },
     "BCK-5": {
       "famille": "socle",
-      "titre": "Gérer la vie des données"
+      "titre": {
+        "fr": "Gérer la vie des données",
+        "en": "Manage the life of the data"
+      }
     }
   }
 }

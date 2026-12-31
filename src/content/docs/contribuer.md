@@ -48,7 +48,7 @@ Chaque critère a deux fichiers du même nom :
 - le texte, dans `src/content/docs/v2/`, par exemple `str-1-04.md` ;
 - la difficulté, les acteurs, les thèmes et les ODD, dans `src/content/criteres/v2/`, par exemple `str-1-04.yaml`.
 
-Ajoutez une ligne au [journal des corrections](/journal-v2/), dans `src/content/docs/journal-v2.md` : la date, le critère, le texte avant et le texte après.
+Ajoutez une ligne au [journal des corrections](/journal-v2/), dans `src/content/docs/journal-v2.md` et sa version anglaise `src/content/docs/en/journal-v2.md` : la date, le critère, le texte avant et le texte après.
 
 Laissez vide un champ que vous ne connaissez pas. Ne changez pas le statut : le groupe de travail s'en charge.
 
@@ -60,14 +60,14 @@ Ouvrez l'adresse avant de l'ajouter. Ne citez pas un document que vous n'avez pa
 
 ## Traduire une fiche
 
-Les 82 fiches de la V2 ont une traduction anglaise dans `src/content/docs/en/v2/`, sous le même nom que la fiche française. Le français reste la référence.
+Tout le site existe en français et en anglais. Les textes anglais sont dans `src/content/docs/en/`, sous le même nom que le fichier français. Le français reste la référence.
 
 Chaque traduction porte un champ `traduction` :
 
-- `a-relire` : personne n'a encore relu le texte. La fiche anglaise l'indique dans un bandeau.
+- `a-relire` : personne n'a encore relu le texte. La page anglaise l'indique dans un bandeau.
 - `validee` : une personne dont l'anglais est la langue a relu le texte. Elle seule change ce champ.
 
-Vous corrigez une fiche française ? Corrigez aussi sa traduction, ou signalez-la dans votre proposition. Une fiche sans traduction s'affiche en français avec un avertissement.
+Vous corrigez un texte français ? Corrigez aussi sa traduction, ou signalez-la dans votre proposition. Une page sans traduction s'affiche en français avec un avertissement.
 
 ## Vos droits
 

@@ -36,8 +36,8 @@ Une psychologue du travail a proposé le 29 décembre 2026 les tests, indicateur
 
 ### Traduction anglaise
 
-- Les 82 fiches anglaises de la V2 sont `a-relire`. Une personne dont l'anglais est la langue doit les relire avant de passer le champ à `validee`.
-- Méthode, glossaire, questions fréquentes et guide de contribution : pas de traduction.
+- Tous les textes anglais sont `a-relire` : fiches de la V1 et de la V2, méthode, glossaire, questions fréquentes, guide, contributeurs et journal. Une personne dont l'anglais est la langue doit les relire avant de passer le champ à `validee`. Relire aussi les titres des recommandations (`src/data/recommandations.json`).
+- FRT-1.04 (V1) : « les recherches sur les codes en filigranes doivent être simplifiées ». L'avis n° 7 du CNPEN demande de les intensifier. L'anglais suit le texte français, figé.
 
 ### Faits à vérifier
 

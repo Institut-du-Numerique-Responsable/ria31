@@ -12,7 +12,7 @@ const v2 = /^(en\/)?v2\/./.test(id);
   {editUrl && (
     <p class="proposer">
       <span>{v2 ? t('Une erreur, une meilleure formulation ? Le groupe de travail relit chaque proposition.', 'Found a mistake, or a clearer wording? The working group reviews each proposal.') : t('Une erreur dans cette page ?', 'Found a mistake on this page?')}</span>
-      <a href={`${p}/contribuer/`}>{t('Comment proposer', 'How to contribute (in French)')}</a>
+      <a href={`${p}/contribuer/`}>{t('Comment proposer', 'How to contribute')}</a>
       <a class="ria-bouton" href={editUrl}>{t('Modifier cette page', 'Edit this page')}</a>
     </p>
   )}

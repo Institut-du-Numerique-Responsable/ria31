@@ -9,16 +9,15 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   const en = route.locale === 'en';
   const id = route.id.replace(/^en\//, '');
   // Brouillons et pages non traduites : hors des moteurs de recherche.
-  // La liste anglaise de la V1 affiche encore les questions en français.
   const brouillon = (await getCollection('criteres')).some((c) => c.id === id && c.data.statut === 'brouillon');
-  const masquee = brouillon || route.isFallback || (en && id === 'v1');
+  const masquee = brouillon || route.isFallback;
   if (masquee) {
     route.head.push({ tag: 'meta', attrs: { name: 'robots', content: 'noindex, follow' }, content: '' });
   }
   const titres = new Map((await getCollection('docs')).map((d) => [d.id, d.data.title]));
   // Pas de lien hreflang vers une page anglaise qui affiche le texte français.
   const accueil = id === '' || id === 'index' || id === 'en';
-  if (!accueil && (id === 'v1' || !titres.has(`en/${id}`))) route.head = route.head.filter(({ attrs }) => !attrs?.hreflang);
+  if (!accueil && !titres.has(`en/${id}`)) route.head = route.head.filter(({ attrs }) => !attrs?.hreflang);
   // Copie : la balise vient de la configuration, commune à toutes les pages.
   if (en) route.head = route.head.map((b) => (b.attrs?.property === 'og:image:alt' ? { ...b, attrs: { ...b.attrs, content: 'RIA31, the ethical and responsible AI framework of the INR' } } : b));
   const decrire = (titre: string, description: string, critere?: { code: string; famille: string; version: string }) => {
