@@ -53,7 +53,7 @@ Citation : Institut du Numérique Responsable et contributeurs, *nr-analysis-cli
 
 ## Référencement
 
-Chaque page porte un titre et une description uniques, une adresse canonique, des données schema.org et sa date de mise à jour, tirée de git. Le site publie un plan (`sitemap-index.xml`) et un sommaire pour les moteurs d'IA (`llms.txt`). Les [spécifications](docs/specifications.md) donnent les règles au point 10, et `tests/contenu.test.ts` les vérifie.
+Chaque page porte un titre et une description uniques, une adresse canonique, des données schema.org et sa date de mise à jour, tirée de git. Le site publie un plan (`sitemap-index.xml`) et un sommaire pour les moteurs d'IA (`llms.txt` en français, `en/llms.txt` en anglais). Les [spécifications](docs/specifications.md) donnent les règles au point 10, et `tests/contenu.test.ts` les vérifie.
 
 Un critère cite une loi, une norme ou un guide ? Ajoutez le document à `src/lib/references.ts` après avoir ouvert son adresse : les fiches qui le citent l'afficheront.
 

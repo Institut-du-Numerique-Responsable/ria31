@@ -181,7 +181,7 @@ Sans contrôle automatique :
 | Données structurées | schema.org : organisation, site, page, fil d'Ariane d'une fiche, questions fréquentes, termes du glossaire. Seulement des faits visibles sur la page |
 | Date de mise à jour | Date du dernier commit du fichier, affichée en pied de page, dans les données structurées et dans le plan du site. Le workflow récupère tout l'historique git (`fetch-depth: 0`) pour la calculer |
 | Plan du site | `sitemap-index.xml`, sans les pages `noindex` (`src/lib/plan-du-site.ts`) |
-| `llms.txt` | Sommaire de la V2 en texte brut, produit par `src/pages/llms.txt.ts` |
+| `llms.txt` | Sommaire de la V2 en texte brut, en français (`/llms.txt`) et en anglais (`/en/llms.txt`), produit par `src/pages/[...langue]/llms.txt.ts` |
 | Robots | `public/robots.txt` autorise tous les robots, dont ceux des moteurs d'IA |
 
 Non mesuré dans le dépôt : positions, clics et liens entrants. L'INR les suit dans la Search Console et dans Matomo.
