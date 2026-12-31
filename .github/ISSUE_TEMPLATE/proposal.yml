@@ -1,0 +1,21 @@
+name: Propose a change or a criterion
+description: Correction of a V2 criterion sheet, or a new criterion.
+body:
+  - type: input
+    id: code
+    attributes:
+      label: Criterion code
+      description: For example STR-1.04. Leave empty for a new criterion.
+  - type: textarea
+    id: proposition
+    attributes:
+      label: Your proposal
+      description: For a new criterion, give the question, the reason, the test and the indicator.
+    validations:
+      required: true
+  - type: textarea
+    id: raison
+    attributes:
+      label: Reason and sources
+    validations:
+      required: true

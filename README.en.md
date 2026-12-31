@@ -16,12 +16,12 @@ The Institut du Numérique Responsable (INR) and its AI working group publish RI
 
 ## Collaborate
 
-The [contribution guide](https://ref-ia.isit-europe.org/contribuer/) describes each step. In short:
+The [contribution guide (in French)](https://ref-ia.isit-europe.org/contribuer/) describes each step. In short:
 
 | You want to | Do this |
 |---|---|
 | Correct a V2 criterion sheet | Open it on the site, choose “Modifier cette page” (edit this page), then send a *pull request* |
-| Propose a criterion | [Open a proposal](https://github.com/Institut-du-Numerique-Responsable/ria31/issues/new?template=proposition.yml) |
+| Propose a criterion | [Open a proposal](https://github.com/Institut-du-Numerique-Responsable/ria31/issues/new?template=proposal.yml) |
 | Take part without a GitHub account | Write to gtia (@) institutnr (.) org |
 
 A member of the working group reviews each proposal. Only a member of the group can approve a criterion.
@@ -41,7 +41,7 @@ V1 comes from the data of the old site and V2 from the working group's workbook.
 | `src/content/criteres/` | Data for each criterion |
 | `src/components/`, `src/lib/` | Home page, filters, glossary, references, data for search engines |
 | `tests/` | Checks run before each publication |
-| `docs/` | [Design](docs/2026-12-22-refonte-ria31-conception.md), [specifications](docs/specifications.md), [open points for V2](docs/points-ouverts-v2.md), [points noted during the import](docs/import-points-a-verifier.md) |
+| `docs/` | In French: [design](docs/2026-12-22-refonte-ria31-conception.md), [specifications](docs/specifications.md), [open points for V2](docs/points-ouverts-v2.md), [points noted during the import](docs/import-points-a-verifier.md) |
 
 ## Ecodesign
 
@@ -53,7 +53,7 @@ Citation: Institut du Numérique Responsable and contributors, *nr-analysis-cli*
 
 ## Search engines
 
-Each page has a unique title and description, a canonical address, schema.org data and its update date, taken from git. The site publishes a sitemap (`sitemap-index.xml`) and a summary for AI engines (`llms.txt`). Section 10 of the [specifications](docs/specifications.md) gives the rules (in French), and `tests/contenu.test.ts` checks them.
+Each page has a unique title and description, a canonical address, schema.org data and its update date, taken from git. The site publishes a sitemap (`sitemap-index.xml`) and a summary for AI engines (`llms.txt` in French, `en/llms.txt` in English). Section 10 of the [specifications](docs/specifications.md) gives the rules (in French), and `tests/contenu.test.ts` checks them.
 
 Does a criterion cite a law, a standard or a guide? Open its address, then add the document to `src/lib/references.ts`: the sheets that cite it will show it.
 

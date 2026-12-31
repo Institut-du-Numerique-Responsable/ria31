@@ -19,6 +19,8 @@ export const onRequest = defineRouteMiddleware(async (context) => {
   // Pas de lien hreflang vers une page anglaise qui affiche le texte français.
   const accueil = id === '' || id === 'index' || id === 'en';
   if (!accueil && (id === 'v1' || !titres.has(`en/${id}`))) route.head = route.head.filter(({ attrs }) => !attrs?.hreflang);
+  // Copie : la balise vient de la configuration, commune à toutes les pages.
+  if (en) route.head = route.head.map((b) => (b.attrs?.property === 'og:image:alt' ? { ...b, attrs: { ...b.attrs, content: 'RIA31, the ethical and responsible AI framework of the INR' } } : b));
   const decrire = (titre: string, description: string, critere?: { code: string; famille: string; version: string }) => {
     for (const { attrs } of route.head) {
       if (attrs?.name === 'description' || attrs?.property === 'og:description') attrs.content = court(description, 155);

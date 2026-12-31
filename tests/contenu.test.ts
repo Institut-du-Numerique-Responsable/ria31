@@ -85,8 +85,16 @@ test('référencement : titres, descriptions, plan du site et données structur�
   assert.equal(vus.description.size, plan.length);
 });
 test('llms.txt : les 82 critères de la V2, aucune fiche de la V1', () => {
-  const liens = [...readFileSync('dist/llms.txt', 'utf8').matchAll(/\/(v[12])\/[a-z][^/]*\//g)].map((m) => m[1]);
-  assert.deepEqual([liens.length, liens.includes('v1')], [82, false]);
+  for (const p of ['', 'en/']) {
+    const liens = [...readFileSync(`dist/${p}llms.txt`, 'utf8').matchAll(/isit-europe\.org\/((?:en\/)?v[12])\/[a-z][^/]*\//g)].map((m) => m[1]);
+    assert.deepEqual([liens.length, [...new Set(liens)]], [82, [`${p}v2`]]);
+  }
+});
+test('référencement : chaque langue garde ses propres liens et libellés', () => {
+  for (const [p, attendus] of [
+    ['en/v2/str-1-04', ['"name":"Criteria","item":"https://ref-ia.isit-europe.org/en/v2/"', 'the ethical and responsible AI framework of the INR', '"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.en"']],
+    ['v2/str-1-04', ['"name":"Critères","item":"https://ref-ia.isit-europe.org/v2/"', 'référentiel IA éthique et responsable de l', '"license":"https://creativecommons.org/licenses/by-sa/4.0/deed.fr"']],
+  ] as const) for (const t of attendus) assert.ok(lire(p).includes(t), `${p} ${t}`);
 });
 test('mentions légales accessibles depuis chaque type de page', () => {
   for (const p of ['', 'v1', 'v1/str-1-04', 'v2/str-1-04', 'glossaire', 'en']) assert.match(lire(p), /href="(\/en)?\/mentions-legales\/"/, p);
