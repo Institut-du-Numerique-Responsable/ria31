@@ -19,23 +19,23 @@ export async function GET({ site, params }: { site: URL; params: { langue?: stri
 - Contact: gtia (@) institutnr (.) org
 - This summary lists V2. It is still changing: the working group has not approved it yet.
 - Draft translation: a native English speaker has not reviewed it yet. The French text is the reference: ${lien('/llms.txt')}
-- V1 (41 criteria, in French) stays online for the record: ${lien('/v1/')}
+- V1 (41 criteria) stays online for the record: ${lien('/en/v1/')}
 
 ## Pages
 
 - [List of criteria](${lien('/en/v2/')})
-- [Method (in French)](${lien('/methode/')})
-- [Glossary (in French)](${lien('/glossaire/')})
-- [FAQ (in French)](${lien('/faq/')})
-- [Contribution guide (in French)](${lien('/contribuer/')})
-- [V2 change log (in French)](${lien('/journal-v2/')})` : `# RIA31, référentiel IA éthique et responsable
+- [Method](${lien('/en/methode/')})
+- [Glossary](${lien('/en/glossaire/')})
+- [FAQ](${lien('/en/faq/')})
+- [Contribution guide](${lien('/en/contribuer/')})
+- [V2 change log](${lien('/en/journal-v2/')})` : `# RIA31, référentiel IA éthique et responsable
 
 > ${v2.length} critères pour vérifier qu'un service d'IA est éthique et responsable, publiés par le groupe de travail IA de l'Institut du Numérique Responsable (INR).
 
 - Licence des textes : CC BY-SA 4.0
 - Contact : gtia (@) institutnr (.) org
 - Ce sommaire liste la V2. Elle évolue encore : le groupe de travail ne l'a pas encore validée.
-- Les fiches de la V2 existent en anglais, en traduction à relire : ${lien('/en/llms.txt')}
+- Le site existe aussi en anglais, en traduction à relire : ${lien('/en/llms.txt')}
 - La V1 (41 critères) reste en ligne pour l'historique : ${lien('/v1/')}
 
 ## Pages

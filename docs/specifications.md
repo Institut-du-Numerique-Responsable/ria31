@@ -76,12 +76,12 @@ Un fichier Markdown par critère et par langue. Le titre est la question du crit
 - Le traducteur saisit `a-relire` ou `validee` dans le champ `traduction` de la fiche. Une fiche `a-relire` affiche un bandeau.
 - Une fiche sans traduction s'affiche en français avec un avertissement, et les moteurs de recherche ne l'indexent pas.
 - Pas encore construit : l'état « à mettre à jour », calculé quand le texte français change après la traduction. Chaque traduction garderait pour cela une empreinte du texte français. D'ici là, la personne qui corrige une fiche française corrige aussi sa traduction.
-- État au 29 décembre 2026 : les 82 fiches de la V2 sont traduites en anglais et toutes `a-relire`. La V1 et les pages (méthode, glossaire, questions fréquentes, contribution) restent en français.
+- Tout le site existe en français et en anglais : V2, V1, titres des recommandations et pages. Un test vérifie que chaque texte français a sa traduction. État au 31 décembre 2026 : les textes anglais sont `a-relire`. Traduire la V1 ne modifie pas son texte français, qui reste figé.
 - Langues au lancement : français et anglais. Ajouter une langue demande une ligne de configuration, un dossier et les libellés de l'interface.
 
 ### Documents de référence
 
-`src/lib/references.ts` liste les textes cités par les critères : règlements, guides, normes. Chaque entrée a un nom en français et en anglais, une adresse et un motif. Une fiche affiche le document quand son texte français contient le motif.
+`src/lib/references.ts` liste les textes cités par les critères : règlements, guides, normes. Chaque entrée a un nom en français et en anglais, une adresse et un motif, et l'adresse de la version anglaise officielle si elle existe (`en`). Une fiche affiche le document quand son texte français contient le motif.
 
 - Ouvrir l'adresse avant de l'ajouter, et noter la date dans le commentaire du fichier.
 - Ne pas citer un document que personne n'a lu : le site engage l'INR sur ses sources.
@@ -176,7 +176,7 @@ Sans contrôle automatique :
 |---|---|
 | Titre de page | 65 caractères au plus, unique. Une fiche : `STR-1.04 (V2) : question… \| RIA31`. Une page peut fixer le sien dans son en-tête (`head`, balise `title`) sans changer le titre affiché |
 | Description | 160 caractères au plus, unique |
-| Indexation | `noindex` pour un brouillon, une page non traduite et la V1 en anglais |
+| Indexation | `noindex` pour un brouillon et une page non traduite |
 | Langues | Liens `hreflang` seulement vers une traduction qui existe |
 | Données structurées | schema.org : organisation, site, page, fil d'Ariane d'une fiche, questions fréquentes, termes du glossaire. Seulement des faits visibles sur la page |
 | Date de mise à jour | Date du dernier commit du fichier, affichée en pied de page, dans les données structurées et dans le plan du site. Le workflow récupère tout l'historique git (`fetch-depth: 0`) pour la calculer |

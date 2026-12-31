@@ -23,25 +23,37 @@ test('fiche STR-1.04', () => {
   assert.equal(h.match(/<h1/g)?.length, 1);
   assert.ok(!h.includes('Travail en cours'));
 });
-test('fiche anglaise non traduite : avertissement, texte français, libellés anglais', () => {
-  const h = lire('en/v1/str-1-06');
-  for (const t of ['not available in your language yet', 'red team', 'Difficulty']) assert.ok(h.includes(t), t);
-});
 test('fiche anglaise traduite : texte anglais, bandeau de relecture, références gardées', () => {
   const h = lire('en/v2/str-6-03');
   for (const t of ['Draft translation', 'How to test', 'refINRS=ED+6403', 'hreflang="fr"']) assert.ok(h.includes(t), t);
   for (const t of ['not available in your language yet', 'Comment tester']) assert.ok(!h.includes(t), t);
 });
-test('les 82 fiches de la V2 ont une traduction anglaise de même structure', () => {
-  for (const f of noms('src/content/docs/v2', '.md')) {
-    const [fr, en] = ['', 'en/'].map((l) => readFileSync(`src/content/docs/${l}v2/${f}.md`, 'utf8'));
-    assert.equal(en.match(/^## /gm)?.length, fr.match(/^## /gm)?.length, f);
-    assert.match(en, /^traduction: "(a-relire|validee)"$/m, f);
+test('chaque texte français a une traduction anglaise de même structure', () => {
+  const RACINE = 'src/content/docs';
+  const textes = ['', 'v1/', 'v2/'].flatMap((d) => readdirSync(`${RACINE}/${d}`).filter((f) => /\.mdx?$/.test(f)).map((f) => d + f));
+  assert.ok(textes.length > 130);
+  for (const f of textes) {
+    const [fr, en] = ['', 'en/'].map((l) => readFileSync(`${RACINE}/${l}${f}`, 'utf8'));
+    const niveaux = (s: string) => s.match(/^#+(?= )/gm);
+    assert.deepEqual(niveaux(en), niveaux(fr), f);
+    if (f.startsWith('v') && f.endsWith('.md')) assert.match(en, /^traduction: "(a-relire|validee)"$/m, f);
+  }
+});
+test('pages anglaises : ni texte français affiché, ni lien vers une page française', () => {
+  const pages = readdirSync('dist/en', { recursive: true, encoding: 'utf8' }).filter((f) => f.endsWith('index.html'));
+  assert.ok(pages.length > 130);
+  for (const f of pages) {
+    const h = readFileSync(`dist/en/${f}`, 'utf8');
+    assert.ok(!h.includes('not available in your language yet'), f);
+    const corps = h.slice(h.indexOf('<main'), h.indexOf('</main>'));
+    assert.ok(!/lang="fr"/.test(corps), f);
+    // Les mentions légales renvoient au texte français, qui prévaut. Le rapport d'écoconception cite les pages mesurées.
+    if (!/^(mentions-legales|ecoconception)/.test(f)) assert.deepEqual([...corps.matchAll(/href="(\/(?!en\/)[^"]*)"/g)].map((m) => m[1]), [], f);
   }
 });
 test('la version publiée ne propose pas de modification', () => assert.ok(!lire('v1/str-1-04').includes('edit/main')));
 test('les listes mènent à toutes les fiches', () => {
-  for (const [p, n] of [['v1', 41], ['v2', 82], ['en/v2', 82]] as const) {
+  for (const [p, n] of [['v1', 41], ['v2', 82], ['en/v1', 41], ['en/v2', 82]] as const) {
     const liens = [...lire(p).matchAll(/<li data-valeurs[^>]*>\s*<a href="([^"]+)"/g)].map((m) => m[1]);
     assert.equal(new Set(liens).size, n);
     for (const l of liens) assert.ok(existsSync(`dist${l}index.html`), l);
@@ -60,9 +72,8 @@ test('la méthode ne cite pas les contributeurs', () => assert.ok(!/contributeur
 test('la licence figure sur chaque type de page', () => {
   for (const p of ['', 'en', 'v1', 'v2/str-1-04', 'methode', 'glossaire']) assert.ok(lire(p).includes('rel="license"'), p);
 });
-test('moteurs de recherche : V1 et V2 visibles, pages non traduites masquées', () => {
-  for (const p of ['', 'v1', 'v1/str-1-04', 'v2', 'v2/str-1-04', 'methode', 'en', 'en/v2', 'en/v2/str-1-04']) assert.ok(!lire(p).includes('noindex'), p);
-  for (const p of ['en/v1/str-1-04', 'en/methode', 'en/v1']) assert.ok(lire(p).includes('noindex'), p);
+test('moteurs de recherche : V1 et V2 visibles dans les deux langues', () => {
+  for (const p of ['', 'v1', 'v1/str-1-04', 'v2', 'v2/str-1-04', 'methode', 'en', 'en/v2', 'en/v2/str-1-04', 'en/v1', 'en/v1/str-1-04', 'en/methode']) assert.ok(!lire(p).includes('noindex'), p);
 });
 test('référencement : titres, descriptions, plan du site et données structurées', () => {
   const plan = [...readFileSync('dist/sitemap-0.xml', 'utf8').matchAll(/<loc>https:\/\/[^/]+\/(.*?)<\/loc>/g)].map((m) => m[1].replace(/\/$/, ''));
@@ -101,16 +112,18 @@ test('mentions légales accessibles depuis chaque type de page', () => {
   for (const t of ['848 096 111', 'Directeur de la publication', 'OVH SAS', 'dpo@institutnr.org', 'Base légale', '395 jours', '14 jours']) assert.ok(lire('mentions-legales').includes(t), t);
 });
 test('les liens vers le glossaire ont une cible', () => {
-  const cible = lire('glossaire');
-  let fiches = 0;
-  for (const v of ['v1', 'v2']) {
-    for (const f of noms(`src/content/docs/${v}`, '.md')) {
-      const ancres = [...lire(`${v}/${f}`).matchAll(/href="\/glossaire\/#([^"]+)"/g)].map((m) => m[1]);
-      if (ancres.length) fiches++;
-      for (const a of ancres) assert.ok(cible.includes(`id="${a}"`), `${f} ${a}`);
+  for (const l of ['', 'en/']) {
+    const cible = lire(`${l}glossaire`);
+    let fiches = 0;
+    for (const v of ['v1', 'v2']) {
+      for (const f of noms(`src/content/docs/${v}`, '.md')) {
+        const ancres = [...lire(`${l}${v}/${f}`).matchAll(/href="(?:\/en)?\/glossaire\/#([^"]+)"/g)].map((m) => m[1]);
+        if (ancres.length) fiches++;
+        for (const a of ancres) assert.ok(cible.includes(`id="${a}"`), `${l}${f} ${a}`);
+      }
     }
+    assert.ok(fiches > 40, `${l || 'fr'} : ${fiches} fiches liées`);
   }
-  assert.ok(fiches > 40, `${fiches} fiches liées`);
 });
 test('FAQ : questions affichées et données structurées identiques', () => {
   const h = lire('faq');

@@ -29,7 +29,7 @@ const filtres = CLES.map((cle) => ({
   cle,
   valeurs: (VALEURS[cle] as readonly string[]).map((v) => ({ v, n: criteres.filter((c) => c.valeurs[cle].includes(v)).length })).filter((x) => x.n),
 })).filter((f) => f.valeurs.length > 1);
-const recos = Object.entries((recommandations as any)[version] as Record<string, { famille: string; titre: string }>);
+const recos = Object.entries((recommandations as any)[version] as Record<string, { famille: string; titre: Record<Langue, string> }>);
 ---
 
 <ria-liste class="not-content" data-un={t('critère affiché', 'criterion shown')} data-plusieurs={t('critères affichés', 'criteria shown')}>
@@ -52,7 +52,7 @@ const recos = Object.entries((recommandations as any)[version] as Record<string,
       <h2 id={famille}>{libelle('familles', famille, langue)}</h2>
       {recos.filter(([, r]) => r.famille === famille).map(([code, r]) => (
         <section>
-          <h3 id={code.toLowerCase()} lang="fr">{code}. {r.titre}</h3>
+          <h3 id={code.toLowerCase()}>{code}. {r.titre[langue]}</h3>
           <ul>
             {criteres.filter((c) => c.data.recommandation === code).map((c) => (
               <li data-valeurs={JSON.stringify(c.valeurs)}>

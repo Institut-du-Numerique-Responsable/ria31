@@ -16,11 +16,11 @@ The Institut du Numérique Responsable (INR) and its AI working group publish RI
 
 ## Collaborate
 
-The [contribution guide (in French)](https://ref-ia.isit-europe.org/contribuer/) describes each step. In short:
+The [contribution guide](https://ref-ia.isit-europe.org/en/contribuer/) describes each step. In short:
 
 | You want to | Do this |
 |---|---|
-| Correct a V2 criterion sheet | Open it on the site, choose “Modifier cette page” (edit this page), then send a *pull request* |
+| Correct a V2 criterion sheet | Open it on the site, choose “Edit this page”, then send a *pull request* |
 | Propose a criterion | [Open a proposal](https://github.com/Institut-du-Numerique-Responsable/ria31/issues/new?template=proposal.yml) |
 | Take part without a GitHub account | Write to gtia (@) institutnr (.) org |
 
@@ -37,7 +37,7 @@ V1 comes from the data of the old site and V2 from the working group's workbook.
 
 | Folder | Content |
 |---|---|
-| `src/content/docs/` | Texts of the sheets and pages, in French. The English is in `en/` |
+| `src/content/docs/` | Texts of the sheets and pages, in French. `en/` holds the English version of each one |
 | `src/content/criteres/` | Data for each criterion |
 | `src/components/`, `src/lib/` | Home page, filters, glossary, references, data for search engines |
 | `tests/` | Checks run before each publication |
@@ -90,7 +90,7 @@ On 29 December 2026, the repository administrator accepted the new key without t
 
 ## Contributors
 
-[gridboy](https://github.com/gridboy) and the INR's AI working group. The [contributors page](https://ref-ia.isit-europe.org/contributeurs/) thanks the people who gave their consent.
+[gridboy](https://github.com/gridboy) and the INR's AI working group. The [contributors page](https://ref-ia.isit-europe.org/en/contributeurs/) thanks the people who gave their consent.
 
 ## Licence
 
